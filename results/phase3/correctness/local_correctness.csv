@@ -1,0 +1,9 @@
+test_name,execution_mode,combiner_status,expected_vertex_count,actual_vertex_count,max_absolute_error,rank_sum,tolerance,status,notes
+test_fixture_preserves_documented_graph_semantics,native Windows Python reference suite,absent,7,7,,,,PASS,"Confirmed 9 directed edge records; duplicate 4->5, self-loop 4->4, dangling 5, isolated 6."
+test_global_dangling_mass_is_redistributed_to_every_vertex,native Windows Python reference suite,absent,7,7,,,1e-14,PASS,"Observed D=0.2857142857142857 and per-vertex dangling share approximately 0.0346938775510204."
+test_fixture_reference_matches_independent_calculation_per_vertex,native Windows Python reference suite,absent,7,7,5.551115123125783e-17,,1e-14,PASS,"Compared each of seven independently calculated ranks to the checked-in reference."
+test_reference_ranks_are_finite_nonnegative_and_conserve_rank,native Windows Python reference suite,absent,7,7,,0.9999999999999999,1e-14,PASS,"All seven calculated ranks are finite and nonnegative."
+test_all_dangling_reference_redistributes_all_rank,native Windows Python reference suite,absent,2,2,,1.0,1e-14,PASS,"Independent reference-model edge case only; not a production reducer test."
+test_single_dangling_vertex_reference,native Windows Python reference suite,absent,1,1,,,1e-14,PASS,"Independent reference-model edge case only; not a production reducer test."
+test_single_vertex_self_loop_is_not_dangling,native Windows Python reference suite,absent,1,1,,,1e-14,PASS,"Independent reference-model edge case only; not a production reducer test."
+actual_local_mapper_sort_reducer_pipeline,not executed,not present,7,,,,,BLOCKED,"No mapper, reducer, driver, or Streaming launcher is present; no production record contract is available."

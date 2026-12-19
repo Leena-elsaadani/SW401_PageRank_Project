@@ -1,0 +1,10 @@
+[
+  {
+    "dataset_id": "livejournal_100MB",
+    "path": "data/samples/livejournal_100MB.txt",
+    "bytes": 104857589,
+    "sha256": "1aca90f4a37fcb450fd0280d86e846bd97ab3100c6a3faf72f333dc3fe9cf5cf",
+    "processes": null,
+    "weak_manifest_entry": {}
+  }
+]

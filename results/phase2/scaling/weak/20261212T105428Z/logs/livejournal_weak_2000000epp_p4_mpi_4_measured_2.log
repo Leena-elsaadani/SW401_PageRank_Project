@@ -1,0 +1,33 @@
+$ mpirun -np 4 --bind-to core --map-by core /home/leena-wsl/SW401_Project/build/phase2/mpi_pagerank --graph /home/leena-wsl/SW401_Project/data/samples/weak_scaling/livejournal_weak_2000000epp_p4.txt --damping 0.85 --tol 1e-06 --max-iter 100
+--- stdout
+processes=4
+nodes=326574
+edges=8000054
+iterations=49
+error=8.8659590194519101e-07
+converged=true
+rank_sum=0.99999999999996492
+solver_seconds=0.31982097800000009
+load_seconds=2.767243149
+partition_seconds=0.38951492000000032
+communication_seconds=0.097283087999998408
+computation_seconds=0.26215264300000252
+local_edges_min=1466818
+local_edges_max=2614620
+ghost_vertices_total=612326
+peak_rss_kib=116968
+top_ranked_nodes:
+8737: 0.000540852462
+2914: 0.000485637966
+2409: 0.000319607594
+1220: 0.000308960441
+214406: 0.000299225933
+4494: 0.000284756635
+214538: 0.000263569935
+1382: 0.000242397784
+38283: 0.000228140175
+1772: 0.000225010561
+
+--- stderr
+
+--- exit_status=0 wall_seconds=4.140175

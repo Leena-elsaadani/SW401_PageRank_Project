@@ -1,0 +1,50 @@
+{
+  "timestamp_utc": "2026-12-12T10:43:28+00:00",
+  "run_id": "20261212T104328Z",
+  "host": "DESKTOP-R8BPFAM",
+  "placement": "single host; all MPI ranks share one machine (process scaling, not multi-node scaling)",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "wsl_detected": true,
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "physical_core_count": 6,
+  "logical_processor_count": 12,
+  "available_system_memory_bytes": 2521329664,
+  "toolchain": {
+    "cxx_version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "mpicxx_version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "mpirun_version": "mpirun (Open MPI) 4.1.6"
+  },
+  "compiler_flags": "-std=c++17 -O3 (benchmarks/phase2/scaling/benchmark_mpi.sh)",
+  "launcher": "mpirun",
+  "launcher_args": "--bind-to core --map-by core",
+  "git": {
+    "branch": "phase2/member1-graph-partitioning",
+    "commit": "b2ceac596041f90db00a3af49afd3b9e0ea21315",
+    "working_tree_dirty": true
+  },
+  "python": "3.12.3",
+  "configuration": {
+    "experiment": "strong",
+    "processes": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "openmp_threads": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "repetitions": 3,
+    "warmups": 1,
+    "seed": 4013,
+    "damping": 0.85,
+    "tolerance": 1e-06,
+    "max_iterations": 100,
+    "comparison_tolerance": 1e-06,
+    "verify": true,
+    "timing_boundary": "elapsed_seconds = solver iterations only, as reported by the executable (MPI_Wtime / steady_clock); process_wall_seconds = end-to-end including launch, load and partition"
+  }
+}

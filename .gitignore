@@ -29,3 +29,7 @@ build/
 /sequential_pagerank
 /openmp_pagerank
 /tests/test_pagerank
+
+# Local Phase 3 reference document (do not commit)
+SW401_Phase3_Four_Member_Implementation_Guide_UPDATED.docx
+SW401_Phase3_Four_Member_Implementation_Guide_UPDATED.docx:Zone.Identifier

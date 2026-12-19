@@ -1,0 +1,4 @@
+dataset_name,relative_path,file_size_bytes,logical_vertex_count,distinct_source_ids,distinct_target_ids,distinct_edge_vertex_ids,max_vertex_id,edge_count,sha256,sampling_method,validation_status
+livejournal_100MB,data/samples/livejournal_100MB.txt,104857589,4847571,110936,1500180,1503665,4847570,8015157,1aca90f4a37fcb450fd0280d86e846bd97ab3100c6a3faf72f333dc3fe9cf5cf,"Prefix of cleaned edge list: first complete edge records within 100 MiB target",PASS
+livejournal_500MB,data/samples/livejournal_500MB.txt,524287992,4847571,944409,3294148,3318569,4847570,37672977,0ffc2842637305c8f179e5ac4a663f2e09578f563747b2ffc6c3819c002c2adc,"Prefix of cleaned edge list: first complete edge records within 500 MiB target",PASS
+livejournal_clean,data/processed/livejournal_clean.txt,1011604076,4847571,4308452,4489240,4847571,4847570,68993773,0041227d781fd3b973c535a7d984c2104d5ccac983d276a7c5c10ffd172442d9,"Full cleaned edge list; no sampling",PASS

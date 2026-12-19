@@ -1,0 +1,15 @@
+{
+  "generator": "benchmarks/phase2/scaling/make_weak_scaling_datasets.cpp",
+  "method": "vertex-prefix induced subgraph; edge kept iff both endpoints < vertex_bound",
+  "nested_not_independent": true,
+  "input": "data/processed/livejournal_clean.txt",
+  "input_edges": 68993773,
+  "input_nodes_max_id_plus_one": 4847571,
+  "edges_per_process_target": 2000000,
+  "datasets": [
+    {"processes": 1, "path": "data/samples/weak_scaling/livejournal_weak_2000000epp_p1.txt", "vertex_bound": 104529, "nodes": 104529, "edges": 2000019, "target_edges": 2000000, "edges_per_process": 2000019.0, "nodes_per_process": 104529.0, "cut_edges_filtered": 11065436},
+    {"processes": 2, "path": "data/samples/weak_scaling/livejournal_weak_2000000epp_p2.txt", "vertex_bound": 183344, "nodes": 183344, "edges": 4000032, "target_edges": 4000000, "edges_per_process": 2000016.0, "nodes_per_process": 91672.0, "cut_edges_filtered": 15605444},
+    {"processes": 4, "path": "data/samples/weak_scaling/livejournal_weak_2000000epp_p4.txt", "vertex_bound": 326574, "nodes": 326574, "edges": 8000054, "target_edges": 8000000, "edges_per_process": 2000013.5, "nodes_per_process": 81643.5, "cut_edges_filtered": 19774376},
+    {"processes": 8, "path": "data/samples/weak_scaling/livejournal_weak_2000000epp_p8.txt", "vertex_bound": 598871, "nodes": 598871, "edges": 16000172, "target_edges": 16000000, "edges_per_process": 2000021.5, "nodes_per_process": 74858.9, "cut_edges_filtered": 23013766}
+  ]
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "dataset_id": "livejournal_weak_2000000epp_p1",
+    "path": "data/samples/weak_scaling/livejournal_weak_2000000epp_p1.txt",
+    "bytes": 24125904,
+    "sha256": "77b518535e6b0fb4c45a31f92af6c4c659c3ca903f784eaa297f1f08d05d3df0",
+    "processes": 1,
+    "weak_manifest_entry": {
+      "processes": 1,
+      "path": "data/samples/weak_scaling/livejournal_weak_2000000epp_p1.txt",
+      "vertex_bound": 104529,
+      "nodes": 104529,
+      "edges": 2000019,
+      "target_edges": 2000000,
+      "edges_per_process": 2000019.0,
+      "nodes_per_process": 104529.0,
+      "cut_edges_filtered": 11065436
+    }
+  },
+  {
+    "dataset_id": "livejournal_weak_2000000epp_p2",
+    "path": "data/samples/weak_scaling/livejournal_weak_2000000epp_p2.txt",
+    "bytes": 50915085,
+    "sha256": "5252aed8a2a26bde3749f86e562313f711d75c5f5ee53f66b173aa1444fb2796",
+    "processes": 2,
+    "weak_manifest_entry": {
+      "processes": 2,
+      "path": "data/samples/weak_scaling/livejournal_weak_2000000epp_p2.txt",
+      "vertex_bound": 183344,
+      "nodes": 183344,
+      "edges": 4000032,
+      "target_edges": 4000000,
+      "edges_per_process": 2000016.0,
+      "nodes_per_process": 91672.0,
+      "cut_edges_filtered": 15605444
+    }
+  },
+  {
+    "dataset_id": "livejournal_weak_2000000epp_p4",
+    "path": "data/samples/weak_scaling/livejournal_weak_2000000epp_p4.txt",
+    "bytes": 105318017,
+    "sha256": "07ae5d77474c27dd8949f15b9221cc51e9a9b1650a5b2e4bf5a56a0b8c0dc259",
+    "processes": 4,
+    "weak_manifest_entry": {
+      "processes": 4,
+      "path": "data/samples/weak_scaling/livejournal_weak_2000000epp_p4.txt",
+      "vertex_bound": 326574,
+      "nodes": 326574,
+      "edges": 8000054,
+      "target_edges": 8000000,
+      "edges_per_process": 2000013.5,
+      "nodes_per_process": 81643.5,
+      "cut_edges_filtered": 19774376
+    }
+  },
+  {
+    "dataset_id": "livejournal_weak_2000000epp_p8",
+    "path": "data/samples/weak_scaling/livejournal_weak_2000000epp_p8.txt",
+    "bytes": 214831645,
+    "sha256": "a3638c0219323a648a842bd626009a3e25947fca35cfd52cbbba9d911cb8904c",
+    "processes": 8,
+    "weak_manifest_entry": {
+      "processes": 8,
+      "path": "data/samples/weak_scaling/livejournal_weak_2000000epp_p8.txt",
+      "vertex_bound": 598871,
+      "nodes": 598871,
+      "edges": 16000172,
+      "target_edges": 16000000,
+      "edges_per_process": 2000021.5,
+      "nodes_per_process": 74858.9,
+      "cut_edges_filtered": 23013766
+    }
+  }
+]

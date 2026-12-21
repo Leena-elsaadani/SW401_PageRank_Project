@@ -29,6 +29,10 @@ processes, shuffle and writing output. Conversion, input inspection, upload
 and result verification are excluded. The timing scopes differ, so these
 values cannot establish a distributed speedup.
 
+![Measured times for all three inputs and four implementations.](phase3/screenshots/runtime.png)
+
+*Measured times for all three inputs and four implementations.*
+
 ## Correctness
 
 The driver checks the rank sum within 1e-8, contiguous vertex IDs and a
@@ -38,6 +42,14 @@ independently checks every resulting rank against the Phase 1 solver with
 a 1e-12 absolute tolerance. The largest observed difference was 1.09e-17 on the full graph. OpenMP and MPI also passed the per-vertex check.
 The fixture tests additionally checked three successive updates with both
 combiner settings and convergence on an all-dangling graph.
+
+![Pipeline tests and maximum rank errors against the sequential reference.](phase3/screenshots/validation.png)
+
+*Pipeline tests and maximum rank errors against the sequential reference.*
+
+![Five completed local jobs and seven output vertices](phase3/screenshots/jobs.png)
+
+*Five completed local Hadoop jobs and the seven fixture vertices with the combiner enabled.*
 
 ## Combiner experiment
 
@@ -56,6 +68,10 @@ the mapper emits the same 16 records in both runs. The 79 ms timing
 difference from one tiny pair is insufficient to establish a runtime benefit.
 Local shuffle bytes do not measure traffic between machines. Hadoop omitted
 failed-task counters from the [job summaries](../results/phase3/job_summaries.txt), so those fields are NA.
+
+![Local Hadoop counters with the combiner disabled and enabled.](phase3/screenshots/combiner.png)
+
+*Local Hadoop counters with the combiner disabled and enabled.*
 
 ## Limits and cluster handoff
 

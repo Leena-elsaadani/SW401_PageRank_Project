@@ -1,0 +1,13 @@
+dataset,model,workers,iterations,scope,seconds,rank_sum,status
+livejournal_100MB,Serial,1,1,solver,0.108,0.99999999990854493,measured
+livejournal_100MB,OpenMP,4,1,solver,0.088999999999999996,0.99999999995079714,measured
+livejournal_100MB,MPI,4,1,solver,0.02862307099999839,1.0000000000178859,measured
+livejournal_100MB,Hadoop,,1,job,47.450664,0.99999999989743033,"measured (local, 2 reducers, combiner off)"
+livejournal_500MB,Serial,1,1,solver,0.30299999999999999,0.99999999999305034,measured
+livejournal_500MB,OpenMP,4,1,solver,0.20100000000000001,1.0000000000427745,measured
+livejournal_500MB,MPI,4,1,solver,0.060675669000005428,1.0000000000052867,measured
+livejournal_500MB,Hadoop,,1,job,160.377754,0.99999999993555238,"measured (local, 2 reducers, combiner off)"
+livejournal_clean,Serial,1,1,solver,0.66200000000000003,1.0000000000098412,measured
+livejournal_clean,OpenMP,4,1,solver,0.42299999999999999,1.0000000000096589,measured
+livejournal_clean,MPI,4,1,solver,0.13945926099998474,1.0000000000007776,measured
+livejournal_clean,Hadoop,,1,job,276.619026,1.0000000000006474,"measured (local, 2 reducers, combiner off)"

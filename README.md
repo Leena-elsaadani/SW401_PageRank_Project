@@ -182,3 +182,10 @@ All team members contribute to the implementation, testing, performance evaluati
 
 **Project:** PageRank on LiveJournal  
 **Course:** SW401 – Parallel and Distributed Systems
+
+## Phase 3 — Hadoop Streaming
+
+[Member 4 build, test and cluster instructions](scripts/phase3/README.md) cover the
+C++ tasks, global dangling mass, optional combiner, convergence and four-model
+comparison. The [experiment report](report/phase3_member4_streaming.md) explains
+the timing scopes and what the local Hadoop runs establish.

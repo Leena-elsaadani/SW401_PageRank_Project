@@ -60,10 +60,12 @@ def job(args, source, destination, mode, n, mass, log):
                 "-input", source, "-output", destination]
     if mode == "on":
         command += ["-combiner", "combiner"]
-    with log.open("w") as stream:
+    # LocalJobRunner creates executable symlinks in the working directory.
+    with tempfile.TemporaryDirectory(dir=TASKS) as sandbox, log.open("w") as stream:
         print(shlex.join(command), file=stream, flush=True)
         start = time.monotonic()
-        subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True)
+        subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True,
+                       cwd=sandbox if args.local else None)
         duration = time.monotonic() - start
     summary = log.read_text().rsplit("Counters:", 1)[-1]
     counters = dict(re.findall(r"^\s*([A-Za-z ]+?)\s*=\s*(\d+)\s*$", summary, re.M))
@@ -87,6 +89,8 @@ def main():
     initial, structure, initial_mass = inspect_state([args.input])
     source = str(args.input.resolve())
     root = args.output.rstrip("/")
+    if not root:
+        parser.error("a fresh output directory is required")
     if args.local:
         Path(root).mkdir(parents=True, exist_ok=False)
         root = str(Path(root).resolve())

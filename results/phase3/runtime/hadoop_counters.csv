@@ -1,0 +1,4 @@
+environment,input,combiner,reducers,step,vertices,dangling_mass,L1,seconds,Map output records,Combine input records,Combine output records,Reduce input records,Reduce shuffle bytes,Spilled Records,Failed map tasks,Failed reduce tasks
+local,livejournal_100MB.tsv,off,2,1,4847571,0.977115136511643,0.02992212123981469,47.450664,12862728,0,0,12862728,510347414,34086200,NA,NA
+local,livejournal_500MB.tsv,off,2,1,4847571,0.8051789235541876,0.20983882457139533,160.377754,42520548,0,0,42520548,1732648536,123761940,NA,NA
+local,livejournal_clean.tsv,off,2,1,4847571,0.11121425555266298,0.7657405697814871,276.619026,73841344,0,0,73841344,3049771422,221524032,NA,NA

@@ -1,0 +1,3 @@
+environment,input,combiner,reducers,step,vertices,dangling_mass,L1,seconds,Map output records,Combine input records,Combine output records,Reduce input records,Reduce shuffle bytes,Spilled Records,Failed map tasks,Failed reduce tasks
+local,tiny_graph_nodes.tsv,off,2,1,7,0.2857142857142857,0.43367346938775503,2.381951,16,0,0,16,469,32,NA,NA
+local,tiny_graph_nodes.tsv,on,2,1,7,0.2857142857142857,0.433673469387755,2.302517,16,16,13,13,389,26,NA,NA

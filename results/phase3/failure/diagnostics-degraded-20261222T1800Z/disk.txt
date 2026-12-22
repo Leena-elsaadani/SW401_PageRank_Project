@@ -1,0 +1,2 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop4       32G   27G  3.3G  89% /workspaces

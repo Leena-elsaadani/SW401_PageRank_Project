@@ -1,0 +1,2 @@
+environment,input,combiner,reducers,step,vertices,dangling_mass,L1,seconds,Map output records,Combine input records,Combine output records,Reduce input records,Reduce shuffle bytes,Spilled Records,Failed map tasks,Failed reduce tasks
+HDFS,tiny_graph_nodes.tsv,off,2,1,7,0.2857142857142857,0.43367346938775503,32.971302,16,0,0,16,481,32,NA,NA

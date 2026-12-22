@@ -1,0 +1,51 @@
+FSCK started by root (auth:SIMPLE) from /172.18.0.4 for path /sw401/phase3/input/livejournal_clean.txt at Tue Dec 22 17:38:38 UTC 2026
+
+/sw401/phase3/input/livejournal_clean.txt 1011604076 bytes, replicated: replication=3, 8 block(s):  OK
+0. BP-1196103029-172.18.0.4-1797960843401:blk_1073741825_1001 len=134217728 Live_repl=3  [DatanodeInfoWithStorage[172.18.0.3:9866,DS-da61dc6e-ca77-4048-b36d-f397293b5f60,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-791708fd-c750-47d7-9b22-ccdc96a2d386,DISK], DatanodeInfoWithStorage[172.18.0.2:9866,DS-81a36c8b-39e1-4209-aa0f-a6c8021f8a7c,DISK]]
+1. BP-1196103029-172.18.0.4-1797960843401:blk_1073741826_1002 len=134217728 Live_repl=3  [DatanodeInfoWithStorage[172.18.0.6:9866,DS-791708fd-c750-47d7-9b22-ccdc96a2d386,DISK], DatanodeInfoWithStorage[172.18.0.3:9866,DS-da61dc6e-ca77-4048-b36d-f397293b5f60,DISK], DatanodeInfoWithStorage[172.18.0.2:9866,DS-81a36c8b-39e1-4209-aa0f-a6c8021f8a7c,DISK]]
+2. BP-1196103029-172.18.0.4-1797960843401:blk_1073741827_1003 len=134217728 Live_repl=3  [DatanodeInfoWithStorage[172.18.0.3:9866,DS-da61dc6e-ca77-4048-b36d-f397293b5f60,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-791708fd-c750-47d7-9b22-ccdc96a2d386,DISK], DatanodeInfoWithStorage[172.18.0.2:9866,DS-81a36c8b-39e1-4209-aa0f-a6c8021f8a7c,DISK]]
+3. BP-1196103029-172.18.0.4-1797960843401:blk_1073741828_1004 len=134217728 Live_repl=3  [DatanodeInfoWithStorage[172.18.0.3:9866,DS-da61dc6e-ca77-4048-b36d-f397293b5f60,DISK], DatanodeInfoWithStorage[172.18.0.2:9866,DS-81a36c8b-39e1-4209-aa0f-a6c8021f8a7c,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-791708fd-c750-47d7-9b22-ccdc96a2d386,DISK]]
+4. BP-1196103029-172.18.0.4-1797960843401:blk_1073741829_1005 len=134217728 Live_repl=3  [DatanodeInfoWithStorage[172.18.0.3:9866,DS-da61dc6e-ca77-4048-b36d-f397293b5f60,DISK], DatanodeInfoWithStorage[172.18.0.2:9866,DS-81a36c8b-39e1-4209-aa0f-a6c8021f8a7c,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-791708fd-c750-47d7-9b22-ccdc96a2d386,DISK]]
+5. BP-1196103029-172.18.0.4-1797960843401:blk_1073741830_1006 len=134217728 Live_repl=3  [DatanodeInfoWithStorage[172.18.0.2:9866,DS-81a36c8b-39e1-4209-aa0f-a6c8021f8a7c,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-791708fd-c750-47d7-9b22-ccdc96a2d386,DISK], DatanodeInfoWithStorage[172.18.0.3:9866,DS-da61dc6e-ca77-4048-b36d-f397293b5f60,DISK]]
+6. BP-1196103029-172.18.0.4-1797960843401:blk_1073741831_1007 len=134217728 Live_repl=3  [DatanodeInfoWithStorage[172.18.0.3:9866,DS-da61dc6e-ca77-4048-b36d-f397293b5f60,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-791708fd-c750-47d7-9b22-ccdc96a2d386,DISK], DatanodeInfoWithStorage[172.18.0.2:9866,DS-81a36c8b-39e1-4209-aa0f-a6c8021f8a7c,DISK]]
+7. BP-1196103029-172.18.0.4-1797960843401:blk_1073741832_1008 len=72079980 Live_repl=3  [DatanodeInfoWithStorage[172.18.0.2:9866,DS-81a36c8b-39e1-4209-aa0f-a6c8021f8a7c,DISK], DatanodeInfoWithStorage[172.18.0.6:9866,DS-791708fd-c750-47d7-9b22-ccdc96a2d386,DISK], DatanodeInfoWithStorage[172.18.0.3:9866,DS-da61dc6e-ca77-4048-b36d-f397293b5f60,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			0
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	1011604076 B
+ Total files:	1
+ Total blocks (validated):	8 (avg. block size 126450509 B)
+ Minimally replicated blocks:	8 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	2
+ Average block replication:	3.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Tue Dec 22 17:38:38 UTC 2026 in 4 milliseconds
+
+
+The filesystem under path '/sw401/phase3/input/livejournal_clean.txt' is HEALTHY

@@ -1,0 +1,4 @@
+timestamp_utc,event,evidence
+2026-12-22T17:50:57Z,T0,"baseline: fsck_before_failure.txt, 3 live workers"
+2026-12-22T17:52:56Z,T1,"job running: application_1797961798977_0002 input=/sw401/phase3/failure-1797961808/input.tsv output=/sw401/phase3/failure-1797961808/off-001"
+2026-12-22T17:53:18Z,T2,"docker compose kill worker1 (DataNode + NodeManager); ApplicationMaster on worker2"

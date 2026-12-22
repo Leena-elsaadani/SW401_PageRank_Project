@@ -1,0 +1,231 @@
+1797957359 exec_create: bash -c cd /workspace && yarn node -list 2>/dev/null cluster-namenode-1 <no value>
+1797957359 exec_start: bash -c cd /workspace && yarn node -list 2>/dev/null cluster-namenode-1 <no value>
+1797957382 exec_die cluster-namenode-1 0
+1797957388 exec_create: bash -c cd /workspace && hdfs dfsadmin -report 2>/dev/null cluster-namenode-1 <no value>
+1797957388 exec_start: bash -c cd /workspace && hdfs dfsadmin -report 2>/dev/null cluster-namenode-1 <no value>
+1797957390 exec_die cluster-namenode-1 0
+1797957391 exec_create: bash -c cd /workspace && yarn node -list 2>/dev/null cluster-namenode-1 <no value>
+1797957391 exec_start: bash -c cd /workspace && yarn node -list 2>/dev/null cluster-namenode-1 <no value>
+1797957392 exec_die cluster-namenode-1 0
+1797957392 exec_create: mapred --daemon start historyserver cluster-resourcemanager-1 <no value>
+1797957392 exec_start: mapred --daemon start historyserver cluster-resourcemanager-1 <no value>
+1797957392 exec_die cluster-resourcemanager-1 1
+1797957393 exec_create: bash -c cd /workspace && hadoop version; java -version 2>&1; g++ --version | head -1; python3 --version; echo $STREAMING_JAR; hdfs getconf -confKey fs.defaultFS; yarn node -list 2>/dev/null cluster-namenode-1 <no value>
+1797957393 exec_start: bash -c cd /workspace && hadoop version; java -version 2>&1; g++ --version | head -1; python3 --version; echo $STREAMING_JAR; hdfs getconf -confKey fs.defaultFS; yarn node -list 2>/dev/null cluster-namenode-1 <no value>
+1797957396 exec_die cluster-namenode-1 0
+1797957852 exec_create: bash -c cd /workspace && hdfs dfs -mkdir -p /sw401/phase3/input && hdfs dfs -put -f data/processed/livejournal_clean.txt data/samples/livejournal_100MB.txt data/samples/livejournal_500MB.txt /sw401/phase3/input/ cluster-namenode-1 <no value>
+1797957852 exec_start: bash -c cd /workspace && hdfs dfs -mkdir -p /sw401/phase3/input && hdfs dfs -put -f data/processed/livejournal_clean.txt data/samples/livejournal_100MB.txt data/samples/livejournal_500MB.txt /sw401/phase3/input/ cluster-namenode-1 <no value>
+1797957917 exec_die cluster-namenode-1 0
+1797957918 exec_create: bash -c cd /workspace && hdfs dfs -ls /sw401/phase3/input; hdfs dfs -stat '%n %b bytes' '/sw401/phase3/input/*' cluster-namenode-1 <no value>
+1797957918 exec_start: bash -c cd /workspace && hdfs dfs -ls /sw401/phase3/input; hdfs dfs -stat '%n %b bytes' '/sw401/phase3/input/*' cluster-namenode-1 <no value>
+1797957926 exec_die cluster-namenode-1 0
+1797957997 exec_create: bash -c cd /workspace && hdfs dfs -setrep -w 2 /sw401/phase3/input/livejournal_clean.txt cluster-namenode-1 <no value>
+1797957997 exec_start: bash -c cd /workspace && hdfs dfs -setrep -w 2 /sw401/phase3/input/livejournal_clean.txt cluster-namenode-1 <no value>
+1797958002 exec_die cluster-namenode-1 0
+1797958002 exec_create: bash -c cd /workspace && hdfs fsck /sw401/phase3/input/livejournal_clean.txt -files -blocks -locations cluster-namenode-1 <no value>
+1797958002 exec_start: bash -c cd /workspace && hdfs fsck /sw401/phase3/input/livejournal_clean.txt -files -blocks -locations cluster-namenode-1 <no value>
+1797958005 exec_die cluster-namenode-1 0
+1797958005 exec_create: bash -c cd /workspace && hdfs dfs -setrep -w 3 /sw401/phase3/input/livejournal_clean.txt cluster-namenode-1 <no value>
+1797958005 exec_start: bash -c cd /workspace && hdfs dfs -setrep -w 3 /sw401/phase3/input/livejournal_clean.txt cluster-namenode-1 <no value>
+1797958027 exec_die cluster-namenode-1 0
+1797958028 exec_create: bash -c cd /workspace && hdfs fsck /sw401/phase3/input/livejournal_clean.txt -files -blocks -locations cluster-namenode-1 <no value>
+1797958028 exec_start: bash -c cd /workspace && hdfs fsck /sw401/phase3/input/livejournal_clean.txt -files -blocks -locations cluster-namenode-1 <no value>
+1797958033 exec_die cluster-namenode-1 0
+1797958033 exec_create: bash -c cd /workspace && hdfs dfsadmin -report cluster-namenode-1 <no value>
+1797958033 exec_start: bash -c cd /workspace && hdfs dfsadmin -report cluster-namenode-1 <no value>
+1797958036 exec_die cluster-namenode-1 0
+1797958121 exec_create: bash -c cd /workspace && hdfs dfs -setrep -w 2 /sw401/phase3/input cluster-namenode-1 <no value>
+1797958121 exec_start: bash -c cd /workspace && hdfs dfs -setrep -w 2 /sw401/phase3/input cluster-namenode-1 <no value>
+1797958133 exec_die cluster-namenode-1 0
+1797958134 exec_create: bash -c cd /workspace && bash scripts/phase3/build_streaming.sh && g++ -std=c++17 -O3 src/sequential/{graph,pagerank}.cpp src/hadoop/verify.cpp -o build/phase3/verify cluster-namenode-1 <no value>
+1797958134 exec_start: bash -c cd /workspace && bash scripts/phase3/build_streaming.sh && g++ -std=c++17 -O3 src/sequential/{graph,pagerank}.cpp src/hadoop/verify.cpp -o build/phase3/verify cluster-namenode-1 <no value>
+1797958138 exec_die cluster-namenode-1 0
+1797958138 exec_create: bash -c cd /workspace && bash scripts/phase3/run_streaming.sh data/phase3/fixtures/tiny_graph_nodes.tsv /sw401/phase3/tiny-1797958120 --reducers 2 --evidence build/phase3/tiny-1797958120 --expected data/phase3/fixtures/expected_one_iteration.tsv cluster-namenode-1 <no value>
+1797958138 exec_start: bash -c cd /workspace && bash scripts/phase3/run_streaming.sh data/phase3/fixtures/tiny_graph_nodes.tsv /sw401/phase3/tiny-1797958120 --reducers 2 --evidence build/phase3/tiny-1797958120 --expected data/phase3/fixtures/expected_one_iteration.tsv cluster-namenode-1 <no value>
+1797958185 exec_die cluster-namenode-1 0
+1797958185 exec_create: bash -c cd /workspace && build/phase3/prepare 4847571 68993773 < data/processed/livejournal_clean.txt > build/phase3/full.tmp && mv build/phase3/full.tmp build/phase3/full.tsv cluster-namenode-1 <no value>
+1797958185 exec_start: bash -c cd /workspace && build/phase3/prepare 4847571 68993773 < data/processed/livejournal_clean.txt > build/phase3/full.tmp && mv build/phase3/full.tmp build/phase3/full.tsv cluster-namenode-1 <no value>
+1797958209 exec_die cluster-namenode-1 0
+1797958209 exec_create: bash -c cd /workspace && hdfs fsck /sw401 -files -blocks -locations cluster-namenode-1 <no value>
+1797958209 exec_start: bash -c cd /workspace && hdfs fsck /sw401 -files -blocks -locations cluster-namenode-1 <no value>
+1797958213 exec_die cluster-namenode-1 0
+1797958213 exec_create: bash -c cd /workspace && bash scripts/phase3/run_streaming.sh build/phase3/full.tsv /sw401/phase3/failure-1797958120 --reducers 2 --evidence build/phase3/evidence-1797958120 cluster-namenode-1 <no value>
+1797958213 exec_start: bash -c cd /workspace && bash scripts/phase3/run_streaming.sh build/phase3/full.tsv /sw401/phase3/failure-1797958120 --reducers 2 --evidence build/phase3/evidence-1797958120 cluster-namenode-1 <no value>
+1797958308 die cluster-resourcemanager-1 143
+1797958327 exec_create: bash -c cd /workspace && yarn applicationattempt -list application_1797957380400_0002 2>/dev/null cluster-namenode-1 <no value>
+1797958327 exec_start: bash -c cd /workspace && yarn applicationattempt -list application_1797957380400_0002 2>/dev/null cluster-namenode-1 <no value>
+1797959037 exec_create: yarn application -list cluster-namenode-1 <no value>
+1797959037 exec_start: yarn application -list cluster-namenode-1 <no value>
+1797959201 exec_create: yarn application -status application_1797957380400_0002 cluster-namenode-1 <no value>
+1797959201 exec_start: yarn application -status application_1797957380400_0002 cluster-namenode-1 <no value>
+1797959264 start cluster-resourcemanager-1 <no value>
+1797959265 exec_create: mapred --daemon start historyserver cluster-resourcemanager-1 <no value>
+1797959265 exec_start: mapred --daemon start historyserver cluster-resourcemanager-1 <no value>
+1797959265 exec_die cluster-resourcemanager-1 1
+1797959271 exec_create: bash -c cd /workspace && hdfs dfs -setrep -w 2 /sw401/phase3/input cluster-namenode-1 <no value>
+1797959271 exec_start: bash -c cd /workspace && hdfs dfs -setrep -w 2 /sw401/phase3/input cluster-namenode-1 <no value>
+1797959279 exec_die cluster-namenode-1 0
+1797959279 exec_create: bash -c cd /workspace && bash scripts/phase3/build_streaming.sh && g++ -std=c++17 -O3 src/sequential/{graph,pagerank}.cpp src/hadoop/verify.cpp -o build/phase3/verify cluster-namenode-1 <no value>
+1797959279 exec_start: bash -c cd /workspace && bash scripts/phase3/build_streaming.sh && g++ -std=c++17 -O3 src/sequential/{graph,pagerank}.cpp src/hadoop/verify.cpp -o build/phase3/verify cluster-namenode-1 <no value>
+1797959286 exec_die cluster-namenode-1 255
+1797959287 exec_die cluster-namenode-1 127
+1797959287 exec_die cluster-namenode-1 0
+1797959288 exec_create: bash -c cd /workspace && bash scripts/phase3/run_streaming.sh data/phase3/fixtures/tiny_graph_nodes.tsv /sw401/phase3/tiny-1797959270 --reducers 2 --evidence build/phase3/tiny-1797959270 --expected data/phase3/fixtures/expected_one_iteration.tsv cluster-namenode-1 <no value>
+1797959288 exec_start: bash -c cd /workspace && bash scripts/phase3/run_streaming.sh data/phase3/fixtures/tiny_graph_nodes.tsv /sw401/phase3/tiny-1797959270 --reducers 2 --evidence build/phase3/tiny-1797959270 --expected data/phase3/fixtures/expected_one_iteration.tsv cluster-namenode-1 <no value>
+1797959305 exec_die cluster-namenode-1 1
+1797959309 exec_die cluster-namenode-1 1
+1797959347 exec_die cluster-namenode-1 0
+1797959347 exec_create: bash -c cd /workspace && hdfs fsck /sw401 -files -blocks -locations cluster-namenode-1 <no value>
+1797959347 exec_start: bash -c cd /workspace && hdfs fsck /sw401 -files -blocks -locations cluster-namenode-1 <no value>
+1797959351 exec_die cluster-namenode-1 0
+1797959351 exec_create: bash -c cd /workspace && bash scripts/phase3/run_streaming.sh build/phase3/full.tsv /sw401/phase3/failure-1797959270 --reducers 2 --evidence build/phase3/evidence-1797959270 cluster-namenode-1 <no value>
+1797959351 exec_start: bash -c cd /workspace && bash scripts/phase3/run_streaming.sh build/phase3/full.tsv /sw401/phase3/failure-1797959270 --reducers 2 --evidence build/phase3/evidence-1797959270 cluster-namenode-1 <no value>
+1797959436 die cluster-worker3-1 143
+1797959476 exec_create: bash -c cd /workspace && yarn applicationattempt -list application_1797959284795_0002 2>/dev/null cluster-namenode-1 <no value>
+1797959476 exec_start: bash -c cd /workspace && yarn applicationattempt -list application_1797959284795_0002 2>/dev/null cluster-namenode-1 <no value>
+1797959486 die cluster-resourcemanager-1 143
+1797960337 exec_create: yarn application -status application_1797959284795_0002 cluster-namenode-1 <no value>
+1797960337 exec_start: yarn application -status application_1797959284795_0002 cluster-namenode-1 <no value>
+1797960698 exec_die cluster-namenode-1 1
+1797960809 kill cluster-namenode-1 <no value>
+1797960809 kill cluster-worker2-1 <no value>
+1797960809 kill cluster-worker1-1 <no value>
+1797960810 destroy cluster-worker3-1 <no value>
+1797960810 destroy cluster-resourcemanager-1 <no value>
+1797960810 exec_die cluster-namenode-1 137
+1797960810 exec_die cluster-namenode-1 137
+1797960810 stop cluster-namenode-1 <no value>
+1797960810 die cluster-namenode-1 143
+1797960810 destroy cluster-namenode-1 <no value>
+1797960819 kill cluster-worker2-1 <no value>
+1797960819 kill cluster-worker1-1 <no value>
+1797960820 stop cluster-worker2-1 <no value>
+1797960820 die cluster-worker2-1 137
+1797960820 stop cluster-worker1-1 <no value>
+1797960820 die cluster-worker1-1 137
+1797960820 destroy cluster-worker2-1 <no value>
+1797960820 destroy cluster-worker1-1 <no value>
+1797960825 create cluster-worker1-1 <no value>
+1797960825 create cluster-resourcemanager-1 <no value>
+1797960825 create cluster-namenode-1 <no value>
+1797960825 create cluster-worker3-1 <no value>
+1797960826 create cluster-worker2-1 <no value>
+1797960826 start cluster-worker3-1 <no value>
+1797960826 start cluster-worker1-1 <no value>
+1797960826 start cluster-namenode-1 <no value>
+1797960827 start cluster-resourcemanager-1 <no value>
+1797960827 start cluster-worker2-1 <no value>
+1797960828 exec_create: mapred --daemon start historyserver cluster-resourcemanager-1 <no value>
+1797960828 exec_start: mapred --daemon start historyserver cluster-resourcemanager-1 <no value>
+1797960828 exec_die cluster-resourcemanager-1 1
+1797960834 exec_create: bash -c cd /workspace && hdfs dfs -setrep -w 2 /sw401/phase3/input cluster-namenode-1 <no value>
+1797960834 exec_start: bash -c cd /workspace && hdfs dfs -setrep -w 2 /sw401/phase3/input cluster-namenode-1 <no value>
+1797960857 exec_die cluster-namenode-1 1
+1797960903 exec_create: bash -c cd /workspace && hdfs dfs -setrep -w 2 /sw401/phase3/input cluster-namenode-1 <no value>
+1797960903 exec_start: bash -c cd /workspace && hdfs dfs -setrep -w 2 /sw401/phase3/input cluster-namenode-1 <no value>
+1797960906 exec_die cluster-namenode-1 1
+1797960942 exec_create: hdfs dfsadmin -safemode leave cluster-namenode-1 <no value>
+1797960942 exec_start: hdfs dfsadmin -safemode leave cluster-namenode-1 <no value>
+1797960944 exec_die cluster-namenode-1 0
+1797960953 exec_create: bash -c cd /workspace && hdfs dfs -mkdir -p /sw401/phase3/input && hdfs dfs -put -f data/processed/livejournal_clean.txt data/samples/livejournal_100MB.txt data/samples/livejournal_500MB.txt /sw401/phase3/input/ cluster-namenode-1 <no value>
+1797960953 exec_start: bash -c cd /workspace && hdfs dfs -mkdir -p /sw401/phase3/input && hdfs dfs -put -f data/processed/livejournal_clean.txt data/samples/livejournal_100MB.txt data/samples/livejournal_500MB.txt /sw401/phase3/input/ cluster-namenode-1 <no value>
+1797961016 exec_die cluster-namenode-1 0
+1797961016 exec_create: bash -c cd /workspace && hdfs dfs -ls /sw401/phase3/input; hdfs dfs -stat '%n %b bytes' '/sw401/phase3/input/*' cluster-namenode-1 <no value>
+1797961016 exec_start: bash -c cd /workspace && hdfs dfs -ls /sw401/phase3/input; hdfs dfs -stat '%n %b bytes' '/sw401/phase3/input/*' cluster-namenode-1 <no value>
+1797961024 exec_die cluster-namenode-1 0
+1797961024 exec_create: bash -c cd /workspace && hdfs dfs -setrep -w 2 /sw401/phase3/input/livejournal_clean.txt cluster-namenode-1 <no value>
+1797961024 exec_start: bash -c cd /workspace && hdfs dfs -setrep -w 2 /sw401/phase3/input/livejournal_clean.txt cluster-namenode-1 <no value>
+1797961027 exec_die cluster-namenode-1 0
+1797961027 exec_create: bash -c cd /workspace && hdfs fsck /sw401/phase3/input/livejournal_clean.txt -files -blocks -locations cluster-namenode-1 <no value>
+1797961027 exec_start: bash -c cd /workspace && hdfs fsck /sw401/phase3/input/livejournal_clean.txt -files -blocks -locations cluster-namenode-1 <no value>
+1797961030 exec_die cluster-namenode-1 0
+1797961030 exec_create: bash -c cd /workspace && hdfs dfs -setrep -w 3 /sw401/phase3/input/livejournal_clean.txt cluster-namenode-1 <no value>
+1797961030 exec_start: bash -c cd /workspace && hdfs dfs -setrep -w 3 /sw401/phase3/input/livejournal_clean.txt cluster-namenode-1 <no value>
+1797961113 exec_die cluster-namenode-1 0
+1797961113 exec_create: bash -c cd /workspace && hdfs fsck /sw401/phase3/input/livejournal_clean.txt -files -blocks -locations cluster-namenode-1 <no value>
+1797961113 exec_start: bash -c cd /workspace && hdfs fsck /sw401/phase3/input/livejournal_clean.txt -files -blocks -locations cluster-namenode-1 <no value>
+1797961119 exec_die cluster-namenode-1 0
+1797961119 exec_create: bash -c cd /workspace && hdfs dfsadmin -report cluster-namenode-1 <no value>
+1797961119 exec_start: bash -c cd /workspace && hdfs dfsadmin -report cluster-namenode-1 <no value>
+1797961122 exec_die cluster-namenode-1 0
+1797961157 exec_create: hdfs dfs -setrep -w 2 /sw401/phase3/input/livejournal_clean.txt cluster-namenode-1 <no value>
+1797961157 exec_start: hdfs dfs -setrep -w 2 /sw401/phase3/input/livejournal_clean.txt cluster-namenode-1 <no value>
+1797961170 exec_die cluster-namenode-1 0
+1797961170 exec_create: bash -c cd /workspace && hdfs dfs -setrep -w 2 /sw401/phase3/input cluster-namenode-1 <no value>
+1797961170 exec_start: bash -c cd /workspace && hdfs dfs -setrep -w 2 /sw401/phase3/input cluster-namenode-1 <no value>
+1797961173 exec_die cluster-namenode-1 0
+1797961173 exec_create: bash -c cd /workspace && bash scripts/phase3/build_streaming.sh && g++ -std=c++17 -O3 src/sequential/{graph,pagerank}.cpp src/hadoop/verify.cpp -o build/phase3/verify cluster-namenode-1 <no value>
+1797961173 exec_start: bash -c cd /workspace && bash scripts/phase3/build_streaming.sh && g++ -std=c++17 -O3 src/sequential/{graph,pagerank}.cpp src/hadoop/verify.cpp -o build/phase3/verify cluster-namenode-1 <no value>
+1797961178 exec_die cluster-namenode-1 0
+1797961178 exec_create: bash -c cd /workspace && bash scripts/phase3/run_streaming.sh data/phase3/fixtures/tiny_graph_nodes.tsv /sw401/phase3/tiny-1797961170 --reducers 2 --evidence build/phase3/tiny-1797961170 --expected data/phase3/fixtures/expected_one_iteration.tsv cluster-namenode-1 <no value>
+1797961178 exec_start: bash -c cd /workspace && bash scripts/phase3/run_streaming.sh data/phase3/fixtures/tiny_graph_nodes.tsv /sw401/phase3/tiny-1797961170 --reducers 2 --evidence build/phase3/tiny-1797961170 --expected data/phase3/fixtures/expected_one_iteration.tsv cluster-namenode-1 <no value>
+1797961225 exec_die cluster-namenode-1 0
+1797961225 exec_create: bash -c cd /workspace && hdfs fsck /sw401 -files -blocks -locations cluster-namenode-1 <no value>
+1797961225 exec_start: bash -c cd /workspace && hdfs fsck /sw401 -files -blocks -locations cluster-namenode-1 <no value>
+1797961228 exec_die cluster-namenode-1 0
+1797961228 exec_create: bash -c cd /workspace && bash scripts/phase3/run_streaming.sh build/phase3/full.tsv /sw401/phase3/failure-1797961170 --reducers 2 --evidence build/phase3/evidence-1797961170 cluster-namenode-1 <no value>
+1797961228 exec_start: bash -c cd /workspace && bash scripts/phase3/run_streaming.sh build/phase3/full.tsv /sw401/phase3/failure-1797961170 --reducers 2 --evidence build/phase3/evidence-1797961170 cluster-namenode-1 <no value>
+1797961306 die cluster-resourcemanager-1 143
+1797961330 exec_create: bash -c cd /workspace && yarn applicationattempt -list application_1797960871513_0002 2>/dev/null cluster-namenode-1 <no value>
+1797961330 exec_start: bash -c cd /workspace && yarn applicationattempt -list application_1797960871513_0002 2>/dev/null cluster-namenode-1 <no value>
+1797961598 exec_create: hdfs dfsadmin -report cluster-namenode-1 <no value>
+1797961598 exec_start: hdfs dfsadmin -report cluster-namenode-1 <no value>
+1797961600 exec_create: yarn application -list -appStates ALL cluster-namenode-1 <no value>
+1797961600 exec_start: yarn application -list -appStates ALL cluster-namenode-1 <no value>
+1797961604 exec_die cluster-namenode-1 0
+1797961787 start cluster-resourcemanager-1 <no value>
+1797961805 exec_die cluster-namenode-1 127
+1797961805 exec_create: hdfs dfs -setrep -w 2 /sw401/phase3/input/livejournal_clean.txt cluster-namenode-1 <no value>
+1797961805 exec_start: hdfs dfs -setrep -w 2 /sw401/phase3/input/livejournal_clean.txt cluster-namenode-1 <no value>
+1797961808 exec_die cluster-namenode-1 0
+1797961808 exec_create: bash -c cd /workspace && hdfs dfs -setrep -w 2 /sw401/phase3/input cluster-namenode-1 <no value>
+1797961808 exec_start: bash -c cd /workspace && hdfs dfs -setrep -w 2 /sw401/phase3/input cluster-namenode-1 <no value>
+1797961811 exec_die cluster-namenode-1 0
+1797961811 exec_create: bash -c cd /workspace && bash scripts/phase3/build_streaming.sh && g++ -std=c++17 -O3 src/sequential/{graph,pagerank}.cpp src/hadoop/verify.cpp -o build/phase3/verify cluster-namenode-1 <no value>
+1797961811 exec_start: bash -c cd /workspace && bash scripts/phase3/build_streaming.sh && g++ -std=c++17 -O3 src/sequential/{graph,pagerank}.cpp src/hadoop/verify.cpp -o build/phase3/verify cluster-namenode-1 <no value>
+1797961813 exec_die cluster-namenode-1 1
+1797961816 exec_die cluster-namenode-1 0
+1797961816 exec_create: bash -c cd /workspace && bash scripts/phase3/run_streaming.sh data/phase3/fixtures/tiny_graph_nodes.tsv /sw401/phase3/tiny-1797961808 --reducers 2 --evidence build/phase3/tiny-1797961808 --expected data/phase3/fixtures/expected_one_iteration.tsv cluster-namenode-1 <no value>
+1797961816 exec_start: bash -c cd /workspace && bash scripts/phase3/run_streaming.sh data/phase3/fixtures/tiny_graph_nodes.tsv /sw401/phase3/tiny-1797961808 --reducers 2 --evidence build/phase3/tiny-1797961808 --expected data/phase3/fixtures/expected_one_iteration.tsv cluster-namenode-1 <no value>
+1797961829 exec_die cluster-namenode-1 1
+1797961857 exec_die cluster-namenode-1 0
+1797961857 exec_create: bash -c cd /workspace && hdfs fsck /sw401 -files -blocks -locations cluster-namenode-1 <no value>
+1797961857 exec_start: bash -c cd /workspace && hdfs fsck /sw401 -files -blocks -locations cluster-namenode-1 <no value>
+1797961861 exec_die cluster-namenode-1 0
+1797961861 exec_create: bash -c cd /workspace && bash scripts/phase3/run_streaming.sh build/phase3/full.tsv /sw401/phase3/failure-1797961808 --reducers 2 --evidence build/phase3/evidence-1797961808 cluster-namenode-1 <no value>
+1797961861 exec_start: bash -c cd /workspace && bash scripts/phase3/run_streaming.sh build/phase3/full.tsv /sw401/phase3/failure-1797961808 --reducers 2 --evidence build/phase3/evidence-1797961808 cluster-namenode-1 <no value>
+1797961940 die cluster-worker3-1 143
+1797961978 exec_create: bash -c cd /workspace && yarn applicationattempt -list application_1797961798977_0002 2>/dev/null cluster-namenode-1 <no value>
+1797961978 exec_start: bash -c cd /workspace && yarn applicationattempt -list application_1797961798977_0002 2>/dev/null cluster-namenode-1 <no value>
+1797961989 exec_die cluster-namenode-1 0
+1797961989 exec_create: bash -c cd /workspace && yarn container -list appattempt_1797961798977_0002_000001 2>/dev/null cluster-namenode-1 <no value>
+1797961989 exec_start: bash -c cd /workspace && yarn container -list appattempt_1797961798977_0002_000001 2>/dev/null cluster-namenode-1 <no value>
+1797961997 exec_die cluster-namenode-1 0
+1797961997 kill cluster-worker1-1 <no value>
+1797961998 die cluster-worker1-1 137
+1797961999 exec_create: bash -c cd /workspace && hdfs fsck /sw401 -files -blocks -locations cluster-namenode-1 <no value>
+1797961999 exec_start: bash -c cd /workspace && hdfs fsck /sw401 -files -blocks -locations cluster-namenode-1 <no value>
+1797962005 exec_die cluster-namenode-1 0
+1797962006 exec_create: bash -c cd /workspace && hdfs dfsadmin -report 2>/dev/null cluster-namenode-1 <no value>
+1797962006 exec_start: bash -c cd /workspace && hdfs dfsadmin -report 2>/dev/null cluster-namenode-1 <no value>
+1797962010 exec_die cluster-namenode-1 0
+1797962231 exec_create: hdfs dfsadmin -report cluster-namenode-1 <no value>
+1797962231 exec_start: hdfs dfsadmin -report cluster-namenode-1 <no value>
+1797962237 exec_die cluster-namenode-1 0
+1797962271 exec_die cluster-namenode-1 1
+1797962271 exec_create: hdfs dfsadmin -report cluster-namenode-1 <no value>
+1797962271 exec_start: hdfs dfsadmin -report cluster-namenode-1 <no value>
+1797962274 exec_die cluster-namenode-1 0
+1797962288 start cluster-worker3-1 <no value>
+1797962289 exec_create: hdfs dfsadmin -report cluster-namenode-1 <no value>
+1797962289 exec_start: hdfs dfsadmin -report cluster-namenode-1 <no value>
+1797962294 exec_die cluster-namenode-1 0
+1797962452 exec_create: hdfs dfs -ls -R /sw401/phase3/input cluster-namenode-1 <no value>
+1797962452 exec_start: hdfs dfs -ls -R /sw401/phase3/input cluster-namenode-1 <no value>
+1797962456 exec_die cluster-namenode-1 0
+1797962456 exec_create: hdfs dfsadmin -report cluster-namenode-1 <no value>
+1797962456 exec_start: hdfs dfsadmin -report cluster-namenode-1 <no value>
+1797962458 exec_die cluster-namenode-1 0
+1797962458 exec_create: yarn node -list cluster-namenode-1 <no value>
+1797962458 exec_start: yarn node -list cluster-namenode-1 <no value>
+1797962460 exec_die cluster-namenode-1 0

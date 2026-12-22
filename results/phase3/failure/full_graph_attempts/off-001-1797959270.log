@@ -1,0 +1,150 @@
+hadoop jar /opt/hadoop/share/hadoop/tools/lib/hadoop-streaming-3.4.2.jar -D mapreduce.job.name=PageRank-off -D mapreduce.job.reduces=2 -D mapreduce.output.fileoutputformat.compress=false -files /workspace/build/phase3/mapper,/workspace/build/phase3/reducer -mapper mapper -reducer 'reducer 4847571 0.11121425555266298' -input /sw401/phase3/failure-1797959270/input.tsv -output /sw401/phase3/failure-1797959270/off-001
+packageJobJar: [/tmp/hadoop-unjar4342074085885396724/] [] /tmp/streamjob12237257783076026111.jar tmpDir=null
+2026-12-22 17:10:09,018 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at resourcemanager/172.18.0.6:8032
+2026-12-22 17:10:09,343 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at resourcemanager/172.18.0.6:8032
+2026-12-22 17:10:10,354 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797959284795_0002
+2026-12-22 17:10:10,771 INFO mapred.FileInputFormat: Total input files to process : 1
+2026-12-22 17:10:10,849 INFO mapreduce.JobSubmitter: number of splits:5
+2026-12-22 17:10:11,330 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797959284795_0002
+2026-12-22 17:10:11,330 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-22 17:10:11,617 INFO conf.Configuration: resource-types.xml not found
+2026-12-22 17:10:11,618 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-12-22 17:10:11,691 INFO impl.YarnClientImpl: Submitted application application_1797959284795_0002
+2026-12-22 17:10:11,729 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797959284795_0002/
+2026-12-22 17:10:11,730 INFO mapreduce.Job: Running job: job_1797959284795_0002
+2026-12-22 17:10:20,982 INFO mapreduce.Job: Job job_1797959284795_0002 running in uber mode : false
+2026-12-22 17:10:20,986 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-22 17:10:54,820 INFO mapreduce.Job:  map 3% reduce 0%
+2026-12-22 17:11:03,114 INFO mapreduce.Job:  map 6% reduce 0%
+2026-12-22 17:11:05,225 INFO mapreduce.Job:  map 7% reduce 0%
+2026-12-22 17:11:06,243 INFO mapreduce.Job:  map 8% reduce 0%
+2026-12-22 17:11:07,268 INFO mapreduce.Job:  map 9% reduce 0%
+2026-12-22 17:11:12,337 INFO mapreduce.Job:  map 10% reduce 0%
+2026-12-22 17:11:19,723 INFO mapreduce.Job:  map 12% reduce 0%
+2026-12-22 17:11:21,849 INFO mapreduce.Job:  map 13% reduce 0%
+2026-12-22 17:11:25,014 INFO mapreduce.Job:  map 14% reduce 0%
+2026-12-22 17:11:29,301 INFO mapreduce.Job:  map 15% reduce 0%
+2026-12-22 17:11:32,351 INFO mapreduce.Job:  map 16% reduce 0%
+2026-12-22 17:11:37,429 INFO mapreduce.Job:  map 17% reduce 0%
+2026-12-22 17:11:38,474 INFO mapreduce.Job:  map 18% reduce 0%
+2026-12-22 17:11:39,515 INFO mapreduce.Job:  map 20% reduce 0%
+2026-12-22 17:11:41,564 INFO mapreduce.Job:  map 21% reduce 0%
+2026-12-22 17:11:48,686 INFO mapreduce.Job:  map 22% reduce 0%
+2026-12-22 17:11:51,723 INFO mapreduce.Job:  map 24% reduce 0%
+2026-12-22 17:11:53,799 INFO mapreduce.Job:  map 25% reduce 0%
+2026-12-22 17:11:54,814 INFO mapreduce.Job:  map 26% reduce 0%
+2026-12-22 17:12:02,030 INFO mapreduce.Job:  map 27% reduce 0%
+2026-12-22 17:12:08,207 INFO mapreduce.Job:  map 28% reduce 0%
+2026-12-22 17:12:09,240 INFO mapreduce.Job:  map 29% reduce 0%
+2026-12-22 17:12:10,277 INFO mapreduce.Job:  map 31% reduce 0%
+2026-12-22 17:12:13,330 INFO mapreduce.Job:  map 32% reduce 0%
+2026-12-22 17:12:20,556 INFO mapreduce.Job:  map 33% reduce 0%
+2026-12-22 17:12:22,596 INFO mapreduce.Job:  map 34% reduce 0%
+2026-12-22 17:12:28,919 INFO mapreduce.Job:  map 36% reduce 0%
+2026-12-22 17:12:32,022 INFO mapreduce.Job:  map 37% reduce 0%
+2026-12-22 17:12:34,086 INFO mapreduce.Job:  map 38% reduce 0%
+2026-12-22 17:12:38,155 INFO mapreduce.Job:  map 39% reduce 0%
+2026-12-22 17:12:40,234 INFO mapreduce.Job:  map 40% reduce 0%
+2026-12-22 17:12:44,333 INFO mapreduce.Job:  map 41% reduce 0%
+2026-12-22 17:12:49,516 INFO mapreduce.Job:  map 42% reduce 0%
+2026-12-22 17:12:52,600 INFO mapreduce.Job:  map 43% reduce 0%
+2026-12-22 17:12:55,646 INFO mapreduce.Job:  map 44% reduce 0%
+2026-12-22 17:12:57,667 INFO mapreduce.Job:  map 45% reduce 0%
+2026-12-22 17:12:58,683 INFO mapreduce.Job:  map 47% reduce 0%
+2026-12-22 17:13:02,734 INFO mapreduce.Job:  map 48% reduce 0%
+2026-12-22 17:13:04,759 INFO mapreduce.Job:  map 49% reduce 0%
+2026-12-22 17:13:07,800 INFO mapreduce.Job:  map 50% reduce 0%
+2026-12-22 17:13:08,812 INFO mapreduce.Job:  map 51% reduce 0%
+2026-12-22 17:13:10,836 INFO mapreduce.Job:  map 52% reduce 0%
+2026-12-22 17:13:14,921 INFO mapreduce.Job:  map 53% reduce 0%
+2026-12-22 17:13:16,959 INFO mapreduce.Job:  map 55% reduce 0%
+2026-12-22 17:13:19,987 INFO mapreduce.Job:  map 56% reduce 0%
+2026-12-22 17:13:23,014 INFO mapreduce.Job:  map 58% reduce 0%
+2026-12-22 17:13:27,105 INFO mapreduce.Job:  map 59% reduce 0%
+2026-12-22 17:13:29,151 INFO mapreduce.Job:  map 60% reduce 0%
+2026-12-22 17:13:32,202 INFO mapreduce.Job:  map 61% reduce 0%
+2026-12-22 17:13:33,232 INFO mapreduce.Job:  map 62% reduce 0%
+2026-12-22 17:13:35,255 INFO mapreduce.Job:  map 63% reduce 0%
+2026-12-22 17:13:38,314 INFO mapreduce.Job:  map 65% reduce 0%
+2026-12-22 17:13:44,419 INFO mapreduce.Job:  map 66% reduce 0%
+2026-12-22 17:13:50,474 INFO mapreduce.Job:  map 67% reduce 0%
+2026-12-22 17:13:51,479 INFO mapreduce.Job:  map 68% reduce 0%
+2026-12-22 17:13:56,563 INFO mapreduce.Job:  map 70% reduce 0%
+2026-12-22 17:13:57,576 INFO mapreduce.Job:  map 71% reduce 0%
+2026-12-22 17:14:02,678 INFO mapreduce.Job:  map 72% reduce 0%
+2026-12-22 17:14:04,732 INFO mapreduce.Job:  map 73% reduce 0%
+2026-12-22 17:14:05,745 INFO mapreduce.Job: Task Id : attempt_1797959284795_0002_m_000002_0, Status : FAILED
+Error: org.apache.hadoop.util.DiskChecker$DiskErrorException: Could not find any valid local directory for output/attempt_1797959284795_0002_m_000002_0/file.out with requested size 644307499 on host worker2/172.18.0.4 as the max capacity in any directory ( /tmp/hadoop-root/nm-local-dir/usercache/root/appcache/application_1797959284795_0002 ) is 555474944
+	at org.apache.hadoop.fs.LocalDirAllocator$AllocatorPerContext.getLocalPathForWrite(LocalDirAllocator.java:572)
+	at org.apache.hadoop.fs.LocalDirAllocator.getLocalPathForWrite(LocalDirAllocator.java:171)
+	at org.apache.hadoop.fs.LocalDirAllocator.getLocalPathForWrite(LocalDirAllocator.java:152)
+	at org.apache.hadoop.mapred.YarnOutputFiles.getOutputFileForWrite(YarnOutputFiles.java:82)
+	at org.apache.hadoop.mapred.MapTask$MapOutputBuffer.mergeParts(MapTask.java:1903)
+	at org.apache.hadoop.mapred.MapTask$MapOutputBuffer.flush(MapTask.java:1538)
+	at org.apache.hadoop.mapred.MapTask.runOldMapper(MapTask.java:473)
+	at org.apache.hadoop.mapred.MapTask.run(MapTask.java:350)
+	at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:178)
+	at java.base/java.security.AccessController.doPrivileged(Native Method)
+	at java.base/javax.security.auth.Subject.doAs(Subject.java:423)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+	at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:172)
+
+2026-12-22 17:14:06,831 INFO mapreduce.Job:  map 60% reduce 0%
+2026-12-22 17:14:08,841 INFO mapreduce.Job:  map 61% reduce 0%
+2026-12-22 17:14:10,861 INFO mapreduce.Job:  map 62% reduce 0%
+2026-12-22 17:14:15,941 INFO mapreduce.Job:  map 63% reduce 0%
+2026-12-22 17:14:16,949 INFO mapreduce.Job:  map 64% reduce 0%
+2026-12-22 17:14:21,988 INFO mapreduce.Job:  map 65% reduce 0%
+2026-12-22 17:14:22,201 INFO mapreduce.Job: Task Id : attempt_1797959284795_0002_m_000000_0, Status : FAILED
+Error: java.lang.RuntimeException: PipeMapRed.waitOutputThreads(): subprocess failed with code 141
+	at org.apache.hadoop.streaming.PipeMapRed.waitOutputThreads(PipeMapRed.java:326)
+	at org.apache.hadoop.streaming.PipeMapRed.mapRedFinished(PipeMapRed.java:539)
+	at org.apache.hadoop.streaming.PipeMapper.close(PipeMapper.java:129)
+	at org.apache.hadoop.mapred.MapRunner.run(MapRunner.java:61)
+	at org.apache.hadoop.streaming.PipeMapRunner.run(PipeMapRunner.java:34)
+	at org.apache.hadoop.mapred.MapTask.runOldMapper(MapTask.java:466)
+	at org.apache.hadoop.mapred.MapTask.run(MapTask.java:350)
+	at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:178)
+	at java.base/java.security.AccessController.doPrivileged(Native Method)
+	at java.base/javax.security.auth.Subject.doAs(Subject.java:423)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+	at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:172)
+
+2026-12-22 17:14:23,211 INFO mapreduce.Job:  map 55% reduce 0%
+2026-12-22 17:14:27,232 INFO mapreduce.Job:  map 57% reduce 0%
+2026-12-22 17:14:32,268 INFO mapreduce.Job:  map 58% reduce 0%
+2026-12-22 17:14:36,293 INFO mapreduce.Job:  map 59% reduce 0%
+2026-12-22 17:14:38,303 INFO mapreduce.Job:  map 60% reduce 0%
+2026-12-22 17:15:19,463 INFO mapreduce.Job: Task Id : attempt_1797959284795_0002_m_000002_0, Status : FAILED
+Error: org.apache.hadoop.util.DiskChecker$DiskErrorException: Could not find any valid local directory for output/attempt_1797959284795_0002_m_000002_0/file.out with requested size 644307499 on host worker2/172.18.0.4 as the max capacity in any directory ( /tmp/hadoop-root/nm-local-dir/usercache/root/appcache/application_1797959284795_0002 ) is 555474944
+	at org.apache.hadoop.fs.LocalDirAllocator$AllocatorPerContext.getLocalPathForWrite(LocalDirAllocator.java:572)
+	at org.apache.hadoop.fs.LocalDirAllocator.getLocalPathForWrite(LocalDirAllocator.java:171)
+	at org.apache.hadoop.fs.LocalDirAllocator.getLocalPathForWrite(LocalDirAllocator.java:152)
+	at org.apache.hadoop.mapred.YarnOutputFiles.getOutputFileForWrite(YarnOutputFiles.java:82)
+	at org.apache.hadoop.mapred.MapTask$MapOutputBuffer.mergeParts(MapTask.java:1903)
+	at org.apache.hadoop.mapred.MapTask$MapOutputBuffer.flush(MapTask.java:1538)
+	at org.apache.hadoop.mapred.MapTask.runOldMapper(MapTask.java:473)
+	at org.apache.hadoop.mapred.MapTask.run(MapTask.java:350)
+	at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:178)
+	at java.base/java.security.AccessController.doPrivileged(Native Method)
+	at java.base/javax.security.auth.Subject.doAs(Subject.java:423)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+	at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:172)
+
+Task attempt attempt_1797959284795_0002_m_000002_0 is done from TaskUmbilicalProtocol's point of view. However, it stays in finishing state for too long
+2026-12-22 17:15:39,513 INFO mapreduce.Job: Task Id : attempt_1797959284795_0002_m_000000_0, Status : FAILED
+Error: java.lang.RuntimeException: PipeMapRed.waitOutputThreads(): subprocess failed with code 141
+	at org.apache.hadoop.streaming.PipeMapRed.waitOutputThreads(PipeMapRed.java:326)
+	at org.apache.hadoop.streaming.PipeMapRed.mapRedFinished(PipeMapRed.java:539)
+	at org.apache.hadoop.streaming.PipeMapper.close(PipeMapper.java:129)
+	at org.apache.hadoop.mapred.MapRunner.run(MapRunner.java:61)
+	at org.apache.hadoop.streaming.PipeMapRunner.run(PipeMapRunner.java:34)
+	at org.apache.hadoop.mapred.MapTask.runOldMapper(MapTask.java:466)
+	at org.apache.hadoop.mapred.MapTask.run(MapTask.java:350)
+	at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:178)
+	at java.base/java.security.AccessController.doPrivileged(Native Method)
+	at java.base/javax.security.auth.Subject.doAs(Subject.java:423)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+	at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:172)
+
+Task attempt attempt_1797959284795_0002_m_000000_0 is done from TaskUmbilicalProtocol's point of view. However, it stays in finishing state for too long

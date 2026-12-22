@@ -1,0 +1,200 @@
+hadoop jar /opt/hadoop/share/hadoop/tools/lib/hadoop-streaming-3.4.2.jar -D mapreduce.job.name=PageRank-off -D mapreduce.job.reduces=2 -D mapreduce.output.fileoutputformat.compress=false -files /workspace/build/phase3/mapper,/workspace/build/phase3/reducer -mapper mapper -reducer 'reducer 4847571 0.11121425555266298' -input /sw401/phase3/failure-1797958120/input.tsv -output /sw401/phase3/failure-1797958120/off-001
+packageJobJar: [/tmp/hadoop-unjar1493034994167494820/] [] /tmp/streamjob17369682339044458168.jar tmpDir=null
+2026-12-22 16:51:10,433 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at resourcemanager/172.18.0.6:8032
+2026-12-22 16:51:10,886 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at resourcemanager/172.18.0.6:8032
+2026-12-22 16:51:11,730 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797957380400_0002
+2026-12-22 16:51:12,202 INFO mapred.FileInputFormat: Total input files to process : 1
+2026-12-22 16:51:13,120 INFO mapreduce.JobSubmitter: number of splits:5
+2026-12-22 16:51:13,499 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797957380400_0002
+2026-12-22 16:51:13,499 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-22 16:51:13,777 INFO conf.Configuration: resource-types.xml not found
+2026-12-22 16:51:13,777 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-12-22 16:51:13,850 INFO impl.YarnClientImpl: Submitted application application_1797957380400_0002
+2026-12-22 16:51:13,908 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797957380400_0002/
+2026-12-22 16:51:13,916 INFO mapreduce.Job: Running job: job_1797957380400_0002
+2026-12-22 16:51:23,457 INFO mapreduce.Job: Job job_1797957380400_0002 running in uber mode : false
+2026-12-22 16:51:23,460 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-22 16:51:50,651 INFO mapreduce.Job:  map 2% reduce 0%
+2026-12-22 16:51:56,802 INFO mapreduce.Job:  map 3% reduce 0%
+2026-12-22 16:51:57,848 INFO mapreduce.Job:  map 5% reduce 0%
+2026-12-22 16:51:58,879 INFO mapreduce.Job:  map 8% reduce 0%
+2026-12-22 16:52:03,073 INFO mapreduce.Job:  map 9% reduce 0%
+2026-12-22 16:52:04,085 INFO mapreduce.Job:  map 10% reduce 0%
+2026-12-22 16:52:09,266 INFO mapreduce.Job:  map 12% reduce 0%
+2026-12-22 16:52:20,922 INFO mapreduce.Job:  map 14% reduce 0%
+2026-12-22 16:52:27,190 INFO mapreduce.Job:  map 15% reduce 0%
+2026-12-22 16:52:28,206 INFO mapreduce.Job:  map 16% reduce 0%
+2026-12-22 16:52:29,234 INFO mapreduce.Job:  map 17% reduce 0%
+2026-12-22 16:52:33,311 INFO mapreduce.Job:  map 19% reduce 0%
+2026-12-22 16:52:34,325 INFO mapreduce.Job:  map 20% reduce 0%
+2026-12-22 16:52:35,353 INFO mapreduce.Job:  map 21% reduce 0%
+2026-12-22 16:52:39,558 INFO mapreduce.Job:  map 22% reduce 0%
+2026-12-22 16:52:45,778 INFO mapreduce.Job:  map 24% reduce 0%
+2026-12-22 16:52:46,805 INFO mapreduce.Job:  map 25% reduce 0%
+2026-12-22 16:52:47,820 INFO mapreduce.Job:  map 27% reduce 0%
+2026-12-22 16:52:51,926 INFO mapreduce.Job:  map 28% reduce 0%
+2026-12-22 16:52:52,953 INFO mapreduce.Job:  map 29% reduce 0%
+2026-12-22 16:52:58,131 INFO mapreduce.Job:  map 31% reduce 0%
+2026-12-22 16:53:04,314 INFO mapreduce.Job:  map 32% reduce 0%
+2026-12-22 16:53:05,336 INFO mapreduce.Job:  map 33% reduce 0%
+2026-12-22 16:53:06,348 INFO mapreduce.Job:  map 34% reduce 0%
+2026-12-22 16:53:09,442 INFO mapreduce.Job:  map 35% reduce 0%
+2026-12-22 16:53:10,461 INFO mapreduce.Job:  map 36% reduce 0%
+2026-12-22 16:53:11,477 INFO mapreduce.Job:  map 37% reduce 0%
+2026-12-22 16:53:16,637 INFO mapreduce.Job:  map 39% reduce 0%
+2026-12-22 16:53:21,749 INFO mapreduce.Job:  map 40% reduce 0%
+2026-12-22 16:53:22,781 INFO mapreduce.Job:  map 41% reduce 0%
+2026-12-22 16:53:23,854 INFO mapreduce.Job:  map 42% reduce 0%
+2026-12-22 16:53:26,090 INFO mapreduce.Job: Task Id : attempt_1797957380400_0002_m_000003_0, Status : FAILED
+Error: java.lang.RuntimeException: PipeMapRed.waitOutputThreads(): subprocess failed with code 141
+	at org.apache.hadoop.streaming.PipeMapRed.waitOutputThreads(PipeMapRed.java:326)
+	at org.apache.hadoop.streaming.PipeMapRed.mapRedFinished(PipeMapRed.java:539)
+	at org.apache.hadoop.streaming.PipeMapper.close(PipeMapper.java:129)
+	at org.apache.hadoop.mapred.MapRunner.run(MapRunner.java:61)
+	at org.apache.hadoop.streaming.PipeMapRunner.run(PipeMapRunner.java:34)
+	at org.apache.hadoop.mapred.MapTask.runOldMapper(MapTask.java:466)
+	at org.apache.hadoop.mapred.MapTask.run(MapTask.java:350)
+	at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:178)
+	at java.base/java.security.AccessController.doPrivileged(Native Method)
+	at java.base/javax.security.auth.Subject.doAs(Subject.java:423)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+	at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:172)
+
+2026-12-22 16:53:27,234 INFO mapreduce.Job:  map 36% reduce 0%
+2026-12-22 16:53:28,244 INFO mapreduce.Job:  map 37% reduce 0%
+2026-12-22 16:53:29,253 INFO mapreduce.Job:  map 38% reduce 0%
+2026-12-22 16:53:30,282 INFO mapreduce.Job:  map 39% reduce 0%
+2026-12-22 16:53:35,452 INFO mapreduce.Job:  map 40% reduce 0%
+2026-12-22 16:53:36,468 INFO mapreduce.Job:  map 41% reduce 0%
+2026-12-22 16:53:41,512 INFO mapreduce.Job:  map 44% reduce 0%
+2026-12-22 16:53:45,628 INFO mapreduce.Job: Task Id : attempt_1797957380400_0002_m_000002_0, Status : FAILED
+Error: java.lang.RuntimeException: PipeMapRed.waitOutputThreads(): subprocess failed with code 141
+	at org.apache.hadoop.streaming.PipeMapRed.waitOutputThreads(PipeMapRed.java:326)
+	at org.apache.hadoop.streaming.PipeMapRed.mapRedFinished(PipeMapRed.java:539)
+	at org.apache.hadoop.streaming.PipeMapper.close(PipeMapper.java:129)
+	at org.apache.hadoop.mapred.MapRunner.run(MapRunner.java:61)
+	at org.apache.hadoop.streaming.PipeMapRunner.run(PipeMapRunner.java:34)
+	at org.apache.hadoop.mapred.MapTask.runOldMapper(MapTask.java:466)
+	at org.apache.hadoop.mapred.MapTask.run(MapTask.java:350)
+	at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:178)
+	at java.base/java.security.AccessController.doPrivileged(Native Method)
+	at java.base/javax.security.auth.Subject.doAs(Subject.java:423)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+	at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:172)
+
+2026-12-22 16:53:45,630 INFO mapreduce.Job: Task Id : attempt_1797957380400_0002_m_000000_0, Status : FAILED
+Error: java.lang.RuntimeException: PipeMapRed.waitOutputThreads(): subprocess failed with code 141
+	at org.apache.hadoop.streaming.PipeMapRed.waitOutputThreads(PipeMapRed.java:326)
+	at org.apache.hadoop.streaming.PipeMapRed.mapRedFinished(PipeMapRed.java:539)
+	at org.apache.hadoop.streaming.PipeMapper.close(PipeMapper.java:129)
+	at org.apache.hadoop.mapred.MapRunner.run(MapRunner.java:61)
+	at org.apache.hadoop.streaming.PipeMapRunner.run(PipeMapRunner.java:34)
+	at org.apache.hadoop.mapred.MapTask.runOldMapper(MapTask.java:466)
+	at org.apache.hadoop.mapred.MapTask.run(MapTask.java:350)
+	at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:178)
+	at java.base/java.security.AccessController.doPrivileged(Native Method)
+	at java.base/javax.security.auth.Subject.doAs(Subject.java:423)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+	at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:172)
+
+2026-12-22 16:53:46,634 INFO mapreduce.Job:  map 28% reduce 0%
+2026-12-22 16:53:46,637 INFO mapreduce.Job: Task Id : attempt_1797957380400_0002_m_000001_0, Status : FAILED
+Error: java.lang.RuntimeException: PipeMapRed.waitOutputThreads(): subprocess failed with code 141
+	at org.apache.hadoop.streaming.PipeMapRed.waitOutputThreads(PipeMapRed.java:326)
+	at org.apache.hadoop.streaming.PipeMapRed.mapRedFinished(PipeMapRed.java:539)
+	at org.apache.hadoop.streaming.PipeMapper.close(PipeMapper.java:129)
+	at org.apache.hadoop.mapred.MapRunner.run(MapRunner.java:61)
+	at org.apache.hadoop.streaming.PipeMapRunner.run(PipeMapRunner.java:34)
+	at org.apache.hadoop.mapred.MapTask.runOldMapper(MapTask.java:466)
+	at org.apache.hadoop.mapred.MapTask.run(MapTask.java:350)
+	at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:178)
+	at java.base/java.security.AccessController.doPrivileged(Native Method)
+	at java.base/javax.security.auth.Subject.doAs(Subject.java:423)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+	at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:172)
+
+2026-12-22 16:53:47,641 INFO mapreduce.Job:  map 20% reduce 0%
+2026-12-22 16:54:42,838 INFO mapreduce.Job: Task Id : attempt_1797957380400_0002_m_000003_0, Status : FAILED
+Error: java.lang.RuntimeException: PipeMapRed.waitOutputThreads(): subprocess failed with code 141
+	at org.apache.hadoop.streaming.PipeMapRed.waitOutputThreads(PipeMapRed.java:326)
+	at org.apache.hadoop.streaming.PipeMapRed.mapRedFinished(PipeMapRed.java:539)
+	at org.apache.hadoop.streaming.PipeMapper.close(PipeMapper.java:129)
+	at org.apache.hadoop.mapred.MapRunner.run(MapRunner.java:61)
+	at org.apache.hadoop.streaming.PipeMapRunner.run(PipeMapRunner.java:34)
+	at org.apache.hadoop.mapred.MapTask.runOldMapper(MapTask.java:466)
+	at org.apache.hadoop.mapred.MapTask.run(MapTask.java:350)
+	at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:178)
+	at java.base/java.security.AccessController.doPrivileged(Native Method)
+	at java.base/javax.security.auth.Subject.doAs(Subject.java:423)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+	at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:172)
+
+Task attempt attempt_1797957380400_0002_m_000003_0 is done from TaskUmbilicalProtocol's point of view. However, it stays in finishing state for too long
+2026-12-22 16:55:02,938 INFO mapreduce.Job: Task Id : attempt_1797957380400_0002_m_000002_0, Status : FAILED
+Error: java.lang.RuntimeException: PipeMapRed.waitOutputThreads(): subprocess failed with code 141
+	at org.apache.hadoop.streaming.PipeMapRed.waitOutputThreads(PipeMapRed.java:326)
+	at org.apache.hadoop.streaming.PipeMapRed.mapRedFinished(PipeMapRed.java:539)
+	at org.apache.hadoop.streaming.PipeMapper.close(PipeMapper.java:129)
+	at org.apache.hadoop.mapred.MapRunner.run(MapRunner.java:61)
+	at org.apache.hadoop.streaming.PipeMapRunner.run(PipeMapRunner.java:34)
+	at org.apache.hadoop.mapred.MapTask.runOldMapper(MapTask.java:466)
+	at org.apache.hadoop.mapred.MapTask.run(MapTask.java:350)
+	at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:178)
+	at java.base/java.security.AccessController.doPrivileged(Native Method)
+	at java.base/javax.security.auth.Subject.doAs(Subject.java:423)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+	at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:172)
+
+Task attempt attempt_1797957380400_0002_m_000002_0 is done from TaskUmbilicalProtocol's point of view. However, it stays in finishing state for too long
+2026-12-22 16:55:02,939 INFO mapreduce.Job: Task Id : attempt_1797957380400_0002_m_000000_0, Status : FAILED
+Error: java.lang.RuntimeException: PipeMapRed.waitOutputThreads(): subprocess failed with code 141
+	at org.apache.hadoop.streaming.PipeMapRed.waitOutputThreads(PipeMapRed.java:326)
+	at org.apache.hadoop.streaming.PipeMapRed.mapRedFinished(PipeMapRed.java:539)
+	at org.apache.hadoop.streaming.PipeMapper.close(PipeMapper.java:129)
+	at org.apache.hadoop.mapred.MapRunner.run(MapRunner.java:61)
+	at org.apache.hadoop.streaming.PipeMapRunner.run(PipeMapRunner.java:34)
+	at org.apache.hadoop.mapred.MapTask.runOldMapper(MapTask.java:466)
+	at org.apache.hadoop.mapred.MapTask.run(MapTask.java:350)
+	at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:178)
+	at java.base/java.security.AccessController.doPrivileged(Native Method)
+	at java.base/javax.security.auth.Subject.doAs(Subject.java:423)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+	at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:172)
+
+Task attempt attempt_1797957380400_0002_m_000000_0 is done from TaskUmbilicalProtocol's point of view. However, it stays in finishing state for too long
+2026-12-22 16:55:02,940 INFO mapreduce.Job: Task Id : attempt_1797957380400_0002_m_000001_0, Status : FAILED
+Error: java.lang.RuntimeException: PipeMapRed.waitOutputThreads(): subprocess failed with code 141
+	at org.apache.hadoop.streaming.PipeMapRed.waitOutputThreads(PipeMapRed.java:326)
+	at org.apache.hadoop.streaming.PipeMapRed.mapRedFinished(PipeMapRed.java:539)
+	at org.apache.hadoop.streaming.PipeMapper.close(PipeMapper.java:129)
+	at org.apache.hadoop.mapred.MapRunner.run(MapRunner.java:61)
+	at org.apache.hadoop.streaming.PipeMapRunner.run(PipeMapRunner.java:34)
+	at org.apache.hadoop.mapred.MapTask.runOldMapper(MapTask.java:466)
+	at org.apache.hadoop.mapred.MapTask.run(MapTask.java:350)
+	at org.apache.hadoop.mapred.YarnChild$2.run(YarnChild.java:178)
+	at java.base/java.security.AccessController.doPrivileged(Native Method)
+	at java.base/javax.security.auth.Subject.doAs(Subject.java:423)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+	at org.apache.hadoop.mapred.YarnChild.main(YarnChild.java:172)
+
+Task attempt attempt_1797957380400_0002_m_000001_0 is done from TaskUmbilicalProtocol's point of view. However, it stays in finishing state for too long
+2026-12-22 17:08:23,220 INFO mapred.ClientServiceDelegate: Could not get Job info from RM for job job_1797957380400_0002. Redirecting to job history server.
+2026-12-22 17:08:24,124 INFO mapred.ClientServiceDelegate: Could not get Job info from RM for job job_1797957380400_0002. Redirecting to job history server.
+2026-12-22 17:08:24,286 INFO mapred.ClientServiceDelegate: Could not get Job info from RM for job job_1797957380400_0002. Redirecting to job history server.
+2026-12-22 17:08:24,441 ERROR streaming.StreamJob: Error Launching job : java.io.IOException: Unknown Job job_1797957380400_0002
+	at org.apache.hadoop.mapreduce.v2.hs.HistoryClientService$HSClientProtocolHandler.verifyAndGetJob(HistoryClientService.java:240)
+	at org.apache.hadoop.mapreduce.v2.hs.HistoryClientService$HSClientProtocolHandler.getTaskAttemptCompletionEvents(HistoryClientService.java:303)
+	at org.apache.hadoop.mapreduce.v2.api.impl.pb.service.MRClientProtocolPBServiceImpl.getTaskAttemptCompletionEvents(MRClientProtocolPBServiceImpl.java:173)
+	at org.apache.hadoop.yarn.proto.MRClientProtocol$MRClientProtocolService$2.callBlockingMethod(MRClientProtocol.java:289)
+	at org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:621)
+	at org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:589)
+	at org.apache.hadoop.ipc.ProtobufRpcEngine2$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine2.java:573)
+	at org.apache.hadoop.ipc.RPC$Server.call(RPC.java:1228)
+	at org.apache.hadoop.ipc.Server$RpcCall.run(Server.java:1246)
+	at org.apache.hadoop.ipc.Server$RpcCall.run(Server.java:1169)
+	at java.base/java.security.AccessController.doPrivileged(Native Method)
+	at java.base/javax.security.auth.Subject.doAs(Subject.java:423)
+	at org.apache.hadoop.security.UserGroupInformation.doAs(UserGroupInformation.java:1953)
+	at org.apache.hadoop.ipc.Server$Handler.run(Server.java:3198)
+
+Streaming Command Failed!

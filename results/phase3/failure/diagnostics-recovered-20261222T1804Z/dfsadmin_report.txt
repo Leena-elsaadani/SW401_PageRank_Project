@@ -1,0 +1,82 @@
+Configured Capacity: 100908072960 (93.98 GB)
+Present Capacity: 21646919595 (20.16 GB)
+DFS Remaining: 15646272388 (14.57 GB)
+DFS Used: 6000647207 (5.59 GB)
+DFS Used%: 27.72%
+Replicated Blocks:
+	Under replicated blocks: 0
+	Blocks with corrupt replicas: 0
+	Missing blocks: 0
+	Missing blocks (with replication factor 1): 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+Erasure Coded Block Groups: 
+	Low redundancy block groups: 0
+	Block groups with corrupt internal blocks: 0
+	Missing block groups: 0
+	Low redundancy blocks with highest priority to recover: 0
+	Pending deletion blocks: 0
+
+-------------------------------------------------
+Live datanodes (3):
+
+Name: 172.18.0.2:9866 (cluster-worker3-1.cluster_default)
+Hostname: worker3
+Decommission Status : Normal
+Configured Capacity: 33636024320 (31.33 GB)
+DFS Used: 3000275783 (2.79 GB)
+Non DFS Used: 23685582009 (22.06 GB)
+DFS Remaining: 5215412224 (4.86 GB)
+DFS Used%: 8.92%
+DFS Remaining%: 15.51%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Tue Dec 22 18:05:00 UTC 2026
+Last Block Report: Tue Dec 22 17:58:18 UTC 2026
+Num of Blocks: 52
+
+
+Name: 172.18.0.3:9866 (cluster-worker1-1.cluster_default)
+Hostname: worker1
+Decommission Status : Normal
+Configured Capacity: 33636024320 (31.33 GB)
+DFS Used: 1392459776 (1.30 GB)
+Non DFS Used: 25293398016 (23.56 GB)
+DFS Remaining: 5215412224 (4.86 GB)
+DFS Used%: 4.14%
+DFS Remaining%: 15.51%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Tue Dec 22 18:04:58 UTC 2026
+Last Block Report: Tue Dec 22 18:03:43 UTC 2026
+Num of Blocks: 25
+
+
+Name: 172.18.0.6:9866 (cluster-worker2-1.cluster_default)
+Hostname: worker2
+Decommission Status : Normal
+Configured Capacity: 33636024320 (31.33 GB)
+DFS Used: 1607911648 (1.50 GB)
+Non DFS Used: 25077946144 (23.36 GB)
+DFS Remaining: 5215353732 (4.86 GB)
+DFS Used%: 4.78%
+DFS Remaining%: 15.51%
+Configured Cache Capacity: 0 (0 B)
+Cache Used: 0 (0 B)
+Cache Remaining: 0 (0 B)
+Cache Used%: 100.00%
+Cache Remaining%: 0.00%
+Xceivers: 0
+Last contact: Tue Dec 22 18:04:59 UTC 2026
+Last Block Report: Tue Dec 22 17:34:32 UTC 2026
+Num of Blocks: 27
+
+

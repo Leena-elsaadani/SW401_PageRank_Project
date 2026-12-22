@@ -45,6 +45,58 @@ std::string WriteGraphFile(const std::string& name, const std::vector<std::pair<
     return path.string();
 }
 
+std::string WriteGraphText(const std::string& name, const std::string& text) {
+    const std::filesystem::path directory = "/tmp/sw401_pagerank_tests";
+    std::filesystem::create_directories(directory);
+    const auto path = directory / name;
+    std::ofstream output(path);
+    if (!output) throw std::runtime_error("Failed to create temporary graph file: " + path.string());
+    output << text;
+    return path.string();
+}
+
+void TestStrictGraphInputContract() {
+    const auto valid_path = WriteGraphText("strict_valid.txt", "# SNAP edge list\n\n0 1\n0 1\n1 1   \n");
+    sw401::sequential::Graph graph;
+    graph.LoadFromEdgeList(valid_path);
+    Assert(graph.NumNodes() == 2 && graph.NumEdges() == 3, "valid duplicate and self-loop edges must remain");
+    Assert(graph.OutDegree()[0] == 2 && graph.OutDegree()[1] == 1,
+           "directed source out-degrees must count each edge");
+    Assert(graph.RowOffsets()[1] == 0 && graph.RowOffsets()[2] == 3,
+           "incoming rows must retain direction and duplicate edges");
+
+    const std::vector<std::pair<std::string, std::string>> invalid = {
+        {"negative_source", "0 1\n-1 2\n"},
+        {"negative_destination", "0 1\n1 -2\n"},
+        {"missing_destination", "0 1\n2\n"},
+        {"missing_source", "0 1\n  2\n"},
+        {"extra_field", "0 1\n2 3 extra\n"},
+        {"inline_comment", "0 1\n2 3 # not a comment line\n"},
+        {"nonnumeric", "0 1\n2 nope\n"},
+        {"plus_sign", "0 1\n+2 3\n"},
+        {"leading_zero", "0 1\n02 3\n"},
+        {"non_ascii_digit", "0 1\n١ 2\n"},
+        {"overflow", "0 1\n2147483648 1\n"},
+        {"max_id_count_overflow", "0 1\n2147483647 1\n"},
+    };
+    for (const auto& item : invalid) {
+        const auto path = WriteGraphText(item.first + ".txt", item.second);
+        bool thrown = false;
+        try {
+            sw401::sequential::Graph bad;
+            bad.LoadFromEdgeList(path);
+        } catch (const std::runtime_error& error) {
+            thrown = std::string(error.what()).find(path + ":2:") != std::string::npos;
+        }
+        Assert(thrown, item.first + " must fail with filename and line number");
+    }
+
+    const auto empty_path = WriteGraphText("strict_empty.txt", "\n# only comment\n   \n");
+    sw401::sequential::Graph empty;
+    empty.LoadFromEdgeList(empty_path);
+    Assert(empty.NumNodes() == 0 && empty.NumEdges() == 0, "blank/comment-only input must remain an empty graph");
+}
+
 void TestSimpleGraph() {
     const auto path = WriteGraphFile("simple_graph.txt", {{0, 1}, {1, 0}, {1, 2}});
     sw401::sequential::Graph graph;
@@ -183,6 +235,7 @@ void TestMaxIterationsReturnsFinalCompletedIteration() {
 
 int main() {
     try {
+        TestStrictGraphInputContract();
         TestSimpleGraph();
         TestGraphNodeCountPreserved();
         TestDanglingNode();

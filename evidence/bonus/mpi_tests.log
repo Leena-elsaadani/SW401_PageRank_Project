@@ -1,0 +1,116 @@
+== building test_mpi_pagerank and mpi_pagerank
+In file included from /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/ompi/mpi/cxx/mpicxx.h:277,
+                 from /usr/lib/x86_64-linux-gnu/openmpi/include/mpi.h:2911,
+                 from /home/leena-wsl/SW401_Project/src/mpi/pagerank/mpi_pagerank.h:22,
+                 from /home/leena-wsl/SW401_Project/src/mpi/pagerank/mpi_pagerank.cpp:1:
+/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/ompi/mpi/cxx/op_inln.h: In member function ‘virtual void MPI::Op::Init(void (*)(const void*, void*, int, const MPI::Datatype&), bool)’:
+/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/ompi/mpi/cxx/op_inln.h:121:25: warning: cast between incompatible function types from ‘void (*)(void*, void*, int*, ompi_datatype_t**, void (*)(void*, void*, int*, ompi_datatype_t**))’ to ‘void (*)(void*, void*, int*, ompi_datatype_t**)’ [-Wcast-function-type]
+  121 |     (void)MPI_Op_create((MPI_User_function*) ompi_mpi_cxx_op_intercept,
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/ompi/mpi/cxx/op_inln.h:123:38: warning: cast between incompatible function types from ‘void (*)(const void*, void*, int, const MPI::Datatype&)’ to ‘void (*)(void*, void*, int*, ompi_datatype_t**)’ [-Wcast-function-type]
+  123 |     ompi_op_set_cxx_callback(mpi_op, (MPI_User_function*) func);
+      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/ompi/mpi/cxx/mpicxx.h:277,
+                 from /usr/lib/x86_64-linux-gnu/openmpi/include/mpi.h:2911,
+                 from /home/leena-wsl/SW401_Project/tests/phase2/mpi_pagerank/test_mpi_pagerank.cpp:11:
+/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/ompi/mpi/cxx/op_inln.h: In member function ‘virtual void MPI::Op::Init(void (*)(const void*, void*, int, const MPI::Datatype&), bool)’:
+/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/ompi/mpi/cxx/op_inln.h:121:25: warning: cast between incompatible function types from ‘void (*)(void*, void*, int*, ompi_datatype_t**, void (*)(void*, void*, int*, ompi_datatype_t**))’ to ‘void (*)(void*, void*, int*, ompi_datatype_t**)’ [-Wcast-function-type]
+  121 |     (void)MPI_Op_create((MPI_User_function*) ompi_mpi_cxx_op_intercept,
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/ompi/mpi/cxx/op_inln.h:123:38: warning: cast between incompatible function types from ‘void (*)(const void*, void*, int, const MPI::Datatype&)’ to ‘void (*)(void*, void*, int*, ompi_datatype_t**)’ [-Wcast-function-type]
+  123 |     ompi_op_set_cxx_callback(mpi_op, (MPI_User_function*) func);
+      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/ompi/mpi/cxx/mpicxx.h:277,
+                 from /usr/lib/x86_64-linux-gnu/openmpi/include/mpi.h:2911,
+                 from /home/leena-wsl/SW401_Project/src/mpi/pagerank/mpi_pagerank.h:22,
+                 from /home/leena-wsl/SW401_Project/src/mpi/pagerank/mpi_pagerank.cpp:1:
+/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/ompi/mpi/cxx/op_inln.h: In member function ‘virtual void MPI::Op::Init(void (*)(const void*, void*, int, const MPI::Datatype&), bool)’:
+/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/ompi/mpi/cxx/op_inln.h:121:25: warning: cast between incompatible function types from ‘void (*)(void*, void*, int*, ompi_datatype_t**, void (*)(void*, void*, int*, ompi_datatype_t**))’ to ‘void (*)(void*, void*, int*, ompi_datatype_t**)’ [-Wcast-function-type]
+  121 |     (void)MPI_Op_create((MPI_User_function*) ompi_mpi_cxx_op_intercept,
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/ompi/mpi/cxx/op_inln.h:123:38: warning: cast between incompatible function types from ‘void (*)(const void*, void*, int, const MPI::Datatype&)’ to ‘void (*)(void*, void*, int*, ompi_datatype_t**)’ [-Wcast-function-type]
+  123 |     ompi_op_set_cxx_callback(mpi_op, (MPI_User_function*) func);
+      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/ompi/mpi/cxx/mpicxx.h:277,
+                 from /usr/lib/x86_64-linux-gnu/openmpi/include/mpi.h:2911,
+                 from /home/leena-wsl/SW401_Project/src/mpi/pagerank/main.cpp:9:
+/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/ompi/mpi/cxx/op_inln.h: In member function ‘virtual void MPI::Op::Init(void (*)(const void*, void*, int, const MPI::Datatype&), bool)’:
+/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/ompi/mpi/cxx/op_inln.h:121:25: warning: cast between incompatible function types from ‘void (*)(void*, void*, int*, ompi_datatype_t**, void (*)(void*, void*, int*, ompi_datatype_t**))’ to ‘void (*)(void*, void*, int*, ompi_datatype_t**)’ [-Wcast-function-type]
+  121 |     (void)MPI_Op_create((MPI_User_function*) ompi_mpi_cxx_op_intercept,
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/lib/x86_64-linux-gnu/openmpi/include/openmpi/ompi/mpi/cxx/op_inln.h:123:38: warning: cast between incompatible function types from ‘void (*)(const void*, void*, int, const MPI::Datatype&)’ to ‘void (*)(void*, void*, int*, ompi_datatype_t**)’ [-Wcast-function-type]
+  123 |     ompi_op_set_cxx_callback(mpi_op, (MPI_User_function*) func);
+      |                                      ^~~~~~~~~~~~~~~~~~~~~~~~~
+== correctness suite, P=1
+PASS tiny_graph_file (cycle + dangling + self-loop) (P=1)
+PASS dangling_vertices (P=1)
+PASS all_dangling_uniform (P=1)
+PASS isolated_vertices (P=1)
+PASS self_loops (P=1)
+PASS cross_partition_edges (P=1)
+PASS everything_points_to_last_rank (P=1)
+PASS random_graph_duplicates_selfloops (P=1)
+PASS fewer_vertices_than_ranks (P=1)
+PASS empty_graph (P=1)
+PASS max_iteration_cap (P=1)
+PASS invalid_parameters (P=1)
+PASS ghost_exchange_plan (P=1)
+ALL TESTS PASSED (P=1, 13/13)
+== correctness suite, P=2
+PASS tiny_graph_file (cycle + dangling + self-loop) (P=2)
+PASS dangling_vertices (P=2)
+PASS all_dangling_uniform (P=2)
+PASS isolated_vertices (P=2)
+PASS self_loops (P=2)
+PASS cross_partition_edges (P=2)
+PASS everything_points_to_last_rank (P=2)
+PASS random_graph_duplicates_selfloops (P=2)
+PASS fewer_vertices_than_ranks (P=2)
+PASS empty_graph (P=2)
+PASS max_iteration_cap (P=2)
+PASS invalid_parameters (P=2)
+PASS ghost_exchange_plan (P=2)
+ALL TESTS PASSED (P=2, 13/13)
+== correctness suite, P=3
+PASS tiny_graph_file (cycle + dangling + self-loop) (P=3)
+PASS dangling_vertices (P=3)
+PASS all_dangling_uniform (P=3)
+PASS isolated_vertices (P=3)
+PASS self_loops (P=3)
+PASS cross_partition_edges (P=3)
+PASS everything_points_to_last_rank (P=3)
+PASS random_graph_duplicates_selfloops (P=3)
+PASS fewer_vertices_than_ranks (P=3)
+PASS empty_graph (P=3)
+PASS max_iteration_cap (P=3)
+PASS invalid_parameters (P=3)
+PASS ghost_exchange_plan (P=3)
+ALL TESTS PASSED (P=3, 13/13)
+== correctness suite, P=4
+PASS tiny_graph_file (cycle + dangling + self-loop) (P=4)
+PASS dangling_vertices (P=4)
+PASS all_dangling_uniform (P=4)
+PASS isolated_vertices (P=4)
+PASS self_loops (P=4)
+PASS cross_partition_edges (P=4)
+PASS everything_points_to_last_rank (P=4)
+PASS random_graph_duplicates_selfloops (P=4)
+PASS fewer_vertices_than_ranks (P=4)
+PASS empty_graph (P=4)
+PASS max_iteration_cap (P=4)
+PASS invalid_parameters (P=4)
+PASS ghost_exchange_plan (P=4)
+ALL TESTS PASSED (P=4, 13/13)
+== CLI contract check, P=1
+   iterations=108 error=8.7266360804250098e-11 rank_sum=1 max_abs_difference=0
+PASS cli_contract (P=1)
+== CLI contract check, P=2
+   iterations=108 error=8.7266360804250098e-11 rank_sum=1 max_abs_difference=0
+PASS cli_contract (P=2)
+== CLI contract check, P=3
+   iterations=108 error=8.7266360804250098e-11 rank_sum=1 max_abs_difference=0
+PASS cli_contract (P=3)
+== CLI contract check, P=4
+   iterations=108 error=8.7266360804250098e-11 rank_sum=1 max_abs_difference=0
+PASS cli_contract (P=4)
+== ALL MPI PAGERANK TESTS PASSED

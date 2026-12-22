@@ -132,3 +132,28 @@ counters and verification.txt (vertex count, rank sum, maximum absolute error).
 MPI is marked unavailable if its compiler or launcher is missing. The verifier
 recomputes the sequential result outside the timed job. It requires every
 vertex exactly once and a maximum absolute error of 1e-12 or less.
+
+## Optional second analysis job: top-k PageRank
+
+The brief permits a second MapReduce job to extend the analysis without
+prescribing a metric. This project interpretation selects the top K PageRank
+vertices from node-state TSV input. For Hadoop LocalJobRunner execution using
+the project-local pinned JARs:
+
+```bash
+PATH="$PWD/build/deps/jdk4py/java-runtime/bin:$PATH" \
+  scripts/phase3/run_topk.sh data/phase3/fixtures/tiny_graph_nodes.tsv 3 \
+  /tmp/top-three.tsv --local
+```
+
+Use `--pipeline` to run mapper, local sort, and reducer without Hadoop. For a
+configured cluster, set `STREAMING_JAR` and pass `--hadoop`. The global top-k
+reducer is intentionally single-reducer. See `docs/bonus_features.md` for
+record semantics and LocalJobRunner evidence.
+
+Latest verification: the existing PageRank integration suite passed 2/2 and
+the top-k LocalJobRunner suite passed 4/4 using project-local Hadoop 3.4.2
+artifacts and Java 17.0.9. Logs, actual fixture output, and artifact hashes are
+indexed in [`report/FINAL_EVIDENCE_INDEX.md`](../../report/FINAL_EVIDENCE_INDEX.md).
+These are LocalJobRunner results; distributed HDFS/YARN PageRank execution was
+not verified.

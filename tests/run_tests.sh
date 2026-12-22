@@ -15,3 +15,4 @@ mkdir -p "${ROOT_DIR}/tests"
   -o "${OUTPUT_BIN}"
 
 "${OUTPUT_BIN}"
+python3 "${ROOT_DIR}/tests/test_preprocessing.py"

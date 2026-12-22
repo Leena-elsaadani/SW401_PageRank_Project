@@ -1,0 +1,2 @@
+command: bash scripts/phase3/build_streaming.sh
+exit_status=0

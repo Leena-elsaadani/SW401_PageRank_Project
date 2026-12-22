@@ -1,0 +1,22 @@
+java -cp '/home/leena-wsl/SW401_Project/build/hadoop-lib/*' org.apache.hadoop.streaming.HadoopStreaming -D mapreduce.framework.name=local -D fs.defaultFS=file:/// -D mapreduce.job.name=PageRank-off -D mapreduce.job.reduces=2 -D mapreduce.output.fileoutputformat.compress=false -files /home/leena-wsl/SW401_Project/build/phase3/mapper,/home/leena-wsl/SW401_Project/build/phase3/reducer -mapper mapper -reducer 'reducer 7 0.2857142857142857' -input /home/leena-wsl/SW401_Project/data/phase3/fixtures/tiny_graph_nodes.tsv -output /home/leena-wsl/SW401_Project/build/phase3/hadoop-debug2/off-001
+[main] WARN org.apache.hadoop.util.NativeCodeLoader - Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+Exception in thread "main" java.lang.RuntimeException: java.io.IOException: Cannot run program "env": error=13, Permission denied
+	at org.apache.hadoop.streaming.StreamJob.init(StreamJob.java:178)
+	at org.apache.hadoop.streaming.StreamJob.run(StreamJob.java:118)
+	at org.apache.hadoop.util.ToolRunner.run(ToolRunner.java:82)
+	at org.apache.hadoop.util.ToolRunner.run(ToolRunner.java:97)
+	at org.apache.hadoop.streaming.HadoopStreaming.main(HadoopStreaming.java:50)
+Caused by: java.io.IOException: Cannot run program "env": error=13, Permission denied
+	at java.base/java.lang.ProcessBuilder.start(Unknown Source)
+	at java.base/java.lang.ProcessBuilder.start(Unknown Source)
+	at java.base/java.lang.Runtime.exec(Unknown Source)
+	at java.base/java.lang.Runtime.exec(Unknown Source)
+	at java.base/java.lang.Runtime.exec(Unknown Source)
+	at org.apache.hadoop.streaming.Environment.<init>(Environment.java:66)
+	at org.apache.hadoop.streaming.StreamJob.init(StreamJob.java:176)
+	... 4 more
+Caused by: java.io.IOException: error=13, Permission denied
+	at java.base/java.lang.ProcessImpl.forkAndExec(Native Method)
+	at java.base/java.lang.ProcessImpl.<init>(Unknown Source)
+	at java.base/java.lang.ProcessImpl.start(Unknown Source)
+	... 11 more

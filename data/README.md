@@ -4,10 +4,10 @@
 
 This project uses the SNAP LiveJournal Social Network dataset.
 
-**Official dataset page:**  
+**Official dataset page:**
 https://snap.stanford.edu/data/soc-LiveJournal1.html
 
-**Download:**  
+**Download:**
 https://snap.stanford.edu/data/soc-LiveJournal1.txt.gz
 
 ### Original Dataset Statistics
@@ -92,10 +92,14 @@ The script automatically performs the following operations:
 
 1. Reads the original dataset.
 2. Skips blank lines and comment lines.
-3. Validates edge records.
+3. Requires exactly two canonical nonnegative ASCII decimal vertex IDs per edge; malformed records abort preprocessing with file and line context.
 4. Generates the cleaned dataset.
 5. Creates the 100 MB sample.
 6. Creates the 500 MB sample.
+
+Blank lines and full-line comments beginning with `#` are ignored. Duplicate
+directed edges and self-loops are preserved. Output is written to a temporary
+file and replaces the prior cleaned output only after all input records pass.
 
 Generated files:
 
@@ -117,6 +121,13 @@ The original preprocessing run produced:
 
 Invalid records: 0.
 
+The original table above is preserved as historical reference data. The current
+preprocessor reports only accepted records actually written; the fix is covered
+by `tests/test_preprocessing.py` (5 tests) and `bash tests/run_tests.sh`.
+Captured outputs are `evidence/verification/final_preprocessing_tests.log` and
+`evidence/verification/final_full_tests.log`. The full dataset was not rescanned
+as part of this counter fix, so the historical manifest/count was not rewritten.
+
 These values are reference results from the original run. Your results should be compared against them.
 
 ## 7. Important Notes for Team Members
@@ -130,5 +141,5 @@ These values are reference results from the original run. Your results should be
 
 ---
 
-**Course:** SW401 – Parallel and Distributed Systems  
+**Course:** SW401 – Parallel and Distributed Systems
 **Project:** PageRank on LiveJournal

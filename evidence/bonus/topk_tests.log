@@ -1,0 +1,9 @@
+test_empty_input_and_zero_k (test_bonus_jobs.TopKTests.test_empty_input_and_zero_k) ... ok
+test_local_job_matches_independent_expected_topk_and_deduplicates (test_bonus_jobs.TopKTests.test_local_job_matches_independent_expected_topk_and_deduplicates) ... ok
+test_mapper_rejects_malformed_rank_row (test_bonus_jobs.TopKTests.test_mapper_rejects_malformed_rank_row) ... ok
+test_reducer_rejects_malformed_record (test_bonus_jobs.TopKTests.test_reducer_rejects_malformed_record) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.174s
+
+OK

@@ -1,0 +1,27 @@
+x-node: &node
+  image: sw401-hadoop:3.4.2
+  volumes: ["..:/workspace"]
+services:
+  namenode:
+    <<: *node
+    build: .
+    hostname: namenode
+    ports: ["9870:9870"]
+    command: bash -c "[ -d /data/name/current ] || hdfs namenode -format -nonInteractive; exec hdfs namenode"
+  resourcemanager:
+    <<: *node
+    hostname: resourcemanager
+    ports: ["8088:8088"]
+    command: bash -c "mapred --daemon start historyserver; exec yarn resourcemanager"
+  worker1:
+    <<: *node
+    hostname: worker1
+    command: bash -c "hdfs --daemon start datanode; exec yarn nodemanager"
+  worker2:
+    <<: *node
+    hostname: worker2
+    command: bash -c "hdfs --daemon start datanode; exec yarn nodemanager"
+  worker3:
+    <<: *node
+    hostname: worker3
+    command: bash -c "hdfs --daemon start datanode; exec yarn nodemanager"

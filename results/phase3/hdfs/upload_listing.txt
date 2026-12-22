@@ -1,0 +1,7 @@
+Found 3 items
+-rw-r--r--   2 root supergroup  104857589 2026-12-22 17:36 /sw401/phase3/input/livejournal_100MB.txt
+-rw-r--r--   2 root supergroup  524287992 2026-12-22 17:36 /sw401/phase3/input/livejournal_500MB.txt
+-rw-r--r--   2 root supergroup 1011604076 2026-12-22 17:36 /sw401/phase3/input/livejournal_clean.txt
+livejournal_100MB.txt 104857589 bytes
+livejournal_500MB.txt 524287992 bytes
+livejournal_clean.txt 1011604076 bytes

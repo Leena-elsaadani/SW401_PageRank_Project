@@ -1,0 +1,6 @@
+NAME                        IMAGE                COMMAND                  SERVICE           CREATED          STATUS                       PORTS
+cluster-namenode-1          sw401-hadoop:3.4.2   "/__cacert_entrypoin…"   namenode          28 minutes ago   Up 28 minutes                0.0.0.0:9870->9870/tcp, [::]:9870->9870/tcp
+cluster-resourcemanager-1   sw401-hadoop:3.4.2   "/__cacert_entrypoin…"   resourcemanager   28 minutes ago   Up 12 minutes                0.0.0.0:8088->8088/tcp, [::]:8088->8088/tcp
+cluster-worker1-1           sw401-hadoop:3.4.2   "/__cacert_entrypoin…"   worker1           28 minutes ago   Exited (137) 9 minutes ago   
+cluster-worker2-1           sw401-hadoop:3.4.2   "/__cacert_entrypoin…"   worker2           28 minutes ago   Up 28 minutes                
+cluster-worker3-1           sw401-hadoop:3.4.2   "/__cacert_entrypoin…"   worker3           28 minutes ago   Up 4 minutes                 

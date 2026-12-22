@@ -1,0 +1,6 @@
+2026-12-22 18:05:04,807 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at resourcemanager/172.18.0.5:8032
+Total Nodes:3
+         Node-Id	     Node-State	Node-Http-Address	Number-of-Running-Containers
+   worker2:45055	        RUNNING	     worker2:8042	                           0
+   worker3:42125	        RUNNING	     worker3:8042	                           0
+   worker1:37313	        RUNNING	     worker1:8042	                           0

@@ -1,0 +1,83 @@
+hadoop jar /opt/hadoop/share/hadoop/tools/lib/hadoop-streaming-3.4.2.jar -D mapreduce.job.name=PageRank-off -D mapreduce.job.reduces=2 -D mapreduce.output.fileoutputformat.compress=false -files /workspace/build/phase3/mapper,/workspace/build/phase3/reducer -mapper mapper -reducer 'reducer 7 0.2857142857142857' -input /sw401/phase3/tiny-fallback-20261222T1804/input.tsv -output /sw401/phase3/tiny-fallback-20261222T1804/off-001
+packageJobJar: [/tmp/hadoop-unjar16288572908976339674/] [] /tmp/streamjob6738444498357841142.jar tmpDir=null
+2026-12-22 18:06:11,612 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at resourcemanager/172.18.0.5:8032
+2026-12-22 18:06:11,916 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at resourcemanager/172.18.0.5:8032
+2026-12-22 18:06:12,336 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/root/.staging/job_1797961798977_0003
+2026-12-22 18:06:12,896 INFO mapred.FileInputFormat: Total input files to process : 1
+2026-12-22 18:06:13,392 INFO mapreduce.JobSubmitter: number of splits:2
+2026-12-22 18:06:13,723 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1797961798977_0003
+2026-12-22 18:06:13,724 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-22 18:06:13,974 INFO conf.Configuration: resource-types.xml not found
+2026-12-22 18:06:13,975 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-12-22 18:06:14,066 INFO impl.YarnClientImpl: Submitted application application_1797961798977_0003
+2026-12-22 18:06:14,101 INFO mapreduce.Job: The url to track the job: http://resourcemanager:8088/proxy/application_1797961798977_0003/
+2026-12-22 18:06:14,102 INFO mapreduce.Job: Running job: job_1797961798977_0003
+2026-12-22 18:06:23,320 INFO mapreduce.Job: Job job_1797961798977_0003 running in uber mode : false
+2026-12-22 18:06:23,322 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-22 18:06:32,506 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-22 18:06:42,683 INFO mapreduce.Job:  map 100% reduce 50%
+2026-12-22 18:06:44,714 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-22 18:06:44,723 INFO mapreduce.Job: Job job_1797961798977_0003 completed successfully
+2026-12-22 18:06:44,812 INFO mapreduce.Job: Counters: 55
+	File System Counters
+		FILE: Number of bytes read=469
+		FILE: Number of bytes written=1253304
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=528
+		HDFS: Number of bytes written=190
+		HDFS: Number of read operations=16
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=4
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Killed reduce tasks=1
+		Launched map tasks=2
+		Launched reduce tasks=2
+		Data-local map tasks=2
+		Total time spent by all maps in occupied slots (ms)=27758
+		Total time spent by all reduces in occupied slots (ms)=46317
+		Total time spent by all map tasks (ms)=13879
+		Total time spent by all reduce tasks (ms)=15439
+		Total vcore-milliseconds taken by all map tasks=13879
+		Total vcore-milliseconds taken by all reduce tasks=15439
+		Total megabyte-milliseconds taken by all map tasks=14212096
+		Total megabyte-milliseconds taken by all reduce tasks=23714304
+	Map-Reduce Framework
+		Map input records=7
+		Map output records=16
+		Map output bytes=425
+		Map output materialized bytes=481
+		Input split bytes=246
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=7
+		Reduce shuffle bytes=481
+		Reduce input records=16
+		Reduce output records=7
+		Spilled Records=32
+		Shuffled Maps =4
+		Failed Shuffles=0
+		Merged Map outputs=4
+		GC time elapsed (ms)=284
+		CPU time spent (ms)=2870
+		Physical memory (bytes) snapshot=1046614016
+		Virtual memory (bytes) snapshot=10787151872
+		Total committed heap usage (bytes)=911212544
+		Peak Map Physical memory (bytes)=313434112
+		Peak Map Virtual memory (bytes)=2529431552
+		Peak Reduce Physical memory (bytes)=249909248
+		Peak Reduce Virtual memory (bytes)=2867376128
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=282
+	File Output Format Counters 
+		Bytes Written=190
+2026-12-22 18:06:44,812 INFO streaming.StreamJob: Output directory: /sw401/phase3/tiny-fallback-20261222T1804/off-001

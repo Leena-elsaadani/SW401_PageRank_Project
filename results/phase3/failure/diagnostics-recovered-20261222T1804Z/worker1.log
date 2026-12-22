@@ -1,0 +1,60 @@
+worker1-1  | 2026-12-22T18:03:43.488770567Z 2026-12-22 18:03:43,487 INFO pb.RpcServerFactoryPBImpl: Adding protocol org.apache.hadoop.yarn.api.ContainerManagementProtocolPB to the server
+worker1-1  | 2026-12-22T18:03:43.490915323Z 2026-12-22 18:03:43,490 INFO ipc.Server: IPC Server Responder: starting
+worker1-1  | 2026-12-22T18:03:43.492871190Z 2026-12-22 18:03:43,492 INFO ipc.Server: IPC Server listener on 0: starting
+worker1-1  | 2026-12-22T18:03:43.509194108Z 2026-12-22 18:03:43,509 INFO security.NMContainerTokenSecretManager: Updating node address : worker1:37313
+worker1-1  | 2026-12-22T18:03:43.550761234Z 2026-12-22 18:03:43,550 INFO ipc.CallQueueManager: Using callQueue: class java.util.concurrent.LinkedBlockingQueue, queueCapacity: 500, scheduler: class org.apache.hadoop.ipc.DefaultRpcScheduler, ipcBackoff: false, ipcFailOver: false.
+worker1-1  | 2026-12-22T18:03:43.550964378Z 2026-12-22 18:03:43,550 INFO ipc.Server: Listener at 0.0.0.0:8040
+worker1-1  | 2026-12-22T18:03:43.556569247Z 2026-12-22 18:03:43,556 INFO ipc.Server: Starting Socket Reader #1 for port 8040
+worker1-1  | 2026-12-22T18:03:43.569074927Z 2026-12-22 18:03:43,568 INFO pb.RpcServerFactoryPBImpl: Adding protocol org.apache.hadoop.yarn.server.nodemanager.api.LocalizationProtocolPB to the server
+worker1-1  | 2026-12-22T18:03:43.569352183Z 2026-12-22 18:03:43,569 INFO ipc.Server: IPC Server Responder: starting
+worker1-1  | 2026-12-22T18:03:43.569592338Z 2026-12-22 18:03:43,569 INFO ipc.Server: IPC Server listener on 8040: starting
+worker1-1  | 2026-12-22T18:03:43.573142499Z 2026-12-22 18:03:43,573 INFO localizer.ResourceLocalizationService: Localizer started on port 8040
+worker1-1  | 2026-12-22T18:03:43.595377406Z 2026-12-22 18:03:43,595 INFO mapred.IndexCache: IndexCache created with max memory = 10485760
+worker1-1  | 2026-12-22T18:03:43.788854378Z 2026-12-22 18:03:43,787 INFO mapred.ShuffleHandler: mapreduce_shuffle listening on port 13562
+worker1-1  | 2026-12-22T18:03:43.791805542Z 2026-12-22 18:03:43,791 INFO containermanager.ContainerManagerImpl: ContainerManager started at worker1/172.18.0.3:37313
+worker1-1  | 2026-12-22T18:03:43.791850063Z 2026-12-22 18:03:43,791 INFO containermanager.ContainerManagerImpl: ContainerManager bound to 0.0.0.0/0.0.0.0:0
+worker1-1  | 2026-12-22T18:03:43.796140277Z 2026-12-22 18:03:43,796 INFO webapp.WebServer: Instantiating NMWebApp at 0.0.0.0:8042
+worker1-1  | 2026-12-22T18:03:43.841741283Z 2026-12-22 18:03:43,839 INFO util.log: Logging initialized @6295ms to org.eclipse.jetty.util.log.Slf4jLog
+worker1-1  | 2026-12-22T18:03:43.987076010Z 2026-12-22 18:03:43,986 WARN server.AuthenticationFilter: Unable to initialize FileSignerSecretProvider, falling back to use random secrets. Reason: Could not read signature secret file: /root/hadoop-http-auth-signature-secret
+worker1-1  | 2026-12-22T18:03:44.043325054Z 2026-12-22 18:03:44,042 INFO http.HttpServer2: Added global filter 'safety' (class=org.apache.hadoop.http.HttpServer2$QuotingInputFilter)
+worker1-1  | 2026-12-22T18:03:44.045144451Z 2026-12-22 18:03:44,045 INFO http.HttpServer2: Added filter static_user_filter (class=org.apache.hadoop.http.lib.StaticUserWebFilter$StaticUserFilter) to context node
+worker1-1  | 2026-12-22T18:03:44.045320916Z 2026-12-22 18:03:44,045 INFO http.HttpServer2: Added filter static_user_filter (class=org.apache.hadoop.http.lib.StaticUserWebFilter$StaticUserFilter) to context static
+worker1-1  | 2026-12-22T18:03:44.045434060Z 2026-12-22 18:03:44,045 INFO http.HttpServer2: Added filter static_user_filter (class=org.apache.hadoop.http.lib.StaticUserWebFilter$StaticUserFilter) to context logs
+worker1-1  | 2026-12-22T18:03:44.046316654Z 2026-12-22 18:03:44,046 INFO http.HttpServer2: Added filter authentication (class=org.apache.hadoop.security.authentication.server.AuthenticationFilter) to context node
+worker1-1  | 2026-12-22T18:03:44.046466427Z 2026-12-22 18:03:44,046 INFO http.HttpServer2: Added filter authentication (class=org.apache.hadoop.security.authentication.server.AuthenticationFilter) to context static
+worker1-1  | 2026-12-22T18:03:44.046690264Z 2026-12-22 18:03:44,046 INFO http.HttpServer2: Added filter authentication (class=org.apache.hadoop.security.authentication.server.AuthenticationFilter) to context logs
+worker1-1  | 2026-12-22T18:03:44.050259698Z 2026-12-22 18:03:44,050 INFO http.HttpServer2: ASYNC_PROFILER_HOME environment variable and async.profiler.home system property not specified. Disabling /prof endpoint.
+worker1-1  | 2026-12-22T18:03:44.553541954Z 2026-12-22 18:03:44,553 INFO webapp.WebApps: Registered webapp guice modules
+worker1-1  | 2026-12-22T18:03:44.554251723Z 2026-12-22 18:03:44,554 INFO http.HttpServer2: Jetty bound to port 8042
+worker1-1  | 2026-12-22T18:03:44.555350420Z 2026-12-22 18:03:44,555 INFO server.Server: jetty-9.4.57.v20241219; built: 2025-01-08T21:24:30.412Z; git: df524e6b29271c2e09ba9aea83c18dc9db464a31; jvm 11.0.33.1+1
+worker1-1  | 2026-12-22T18:03:44.580175820Z 2026-12-22 18:03:44,579 INFO server.session: DefaultSessionIdManager workerName=node0
+worker1-1  | 2026-12-22T18:03:44.580201902Z 2026-12-22 18:03:44,579 INFO server.session: No SessionScavenger set, using defaults
+worker1-1  | 2026-12-22T18:03:44.582479359Z 2026-12-22 18:03:44,581 INFO server.session: node0 Scavenging every 660000ms
+worker1-1  | 2026-12-22T18:03:44.597996610Z 2026-12-22 18:03:44,597 WARN server.AuthenticationFilter: Unable to initialize FileSignerSecretProvider, falling back to use random secrets. Reason: Could not read signature secret file: /root/hadoop-http-auth-signature-secret
+worker1-1  | 2026-12-22T18:03:44.600592199Z 2026-12-22 18:03:44,600 INFO handler.ContextHandler: Started o.e.j.s.ServletContextHandler@7afb1741{logs,/logs,file:///opt/hadoop/logs/,AVAILABLE}
+worker1-1  | 2026-12-22T18:03:44.601421552Z 2026-12-22 18:03:44,601 INFO handler.ContextHandler: Started o.e.j.s.ServletContextHandler@4b1a43d8{static,/static,jar:file:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-common-3.4.2.jar!/webapps/static,AVAILABLE}
+worker1-1  | 2026-12-22T18:03:44.902805615Z Dec 22, 2026 6:03:44 PM com.sun.jersey.guice.spi.container.GuiceComponentProviderFactory register
+worker1-1  | 2026-12-22T18:03:44.902849984Z INFO: Registering org.apache.hadoop.yarn.server.nodemanager.webapp.NMWebServices as a root resource class
+worker1-1  | 2026-12-22T18:03:44.902853584Z Dec 22, 2026 6:03:44 PM com.sun.jersey.guice.spi.container.GuiceComponentProviderFactory register
+worker1-1  | 2026-12-22T18:03:44.902856280Z INFO: Registering org.apache.hadoop.yarn.webapp.GenericExceptionHandler as a provider class
+worker1-1  | 2026-12-22T18:03:44.903145084Z Dec 22, 2026 6:03:44 PM com.sun.jersey.guice.spi.container.GuiceComponentProviderFactory register
+worker1-1  | 2026-12-22T18:03:44.903151453Z INFO: Registering org.apache.hadoop.yarn.server.nodemanager.webapp.JAXBContextResolver as a provider class
+worker1-1  | 2026-12-22T18:03:44.905626636Z Dec 22, 2026 6:03:44 PM com.sun.jersey.server.impl.application.WebApplicationImpl _initiate
+worker1-1  | 2026-12-22T18:03:44.905661813Z INFO: Initiating Jersey application, version 'Jersey: 1.19.4 05/24/2017 03:20 PM'
+worker1-1  | 2026-12-22T18:03:45.007757737Z Dec 22, 2026 6:03:45 PM com.sun.jersey.guice.spi.container.GuiceComponentProviderFactory getComponentProvider
+worker1-1  | 2026-12-22T18:03:45.007786582Z INFO: Binding org.apache.hadoop.yarn.server.nodemanager.webapp.JAXBContextResolver to GuiceManagedComponentProvider with the scope "Singleton"
+worker1-1  | 2026-12-22T18:03:45.219152525Z Dec 22, 2026 6:03:45 PM com.sun.jersey.guice.spi.container.GuiceComponentProviderFactory getComponentProvider
+worker1-1  | 2026-12-22T18:03:45.219183802Z INFO: Binding org.apache.hadoop.yarn.webapp.GenericExceptionHandler to GuiceManagedComponentProvider with the scope "Singleton"
+worker1-1  | 2026-12-22T18:03:45.623865748Z Dec 22, 2026 6:03:45 PM com.sun.jersey.guice.spi.container.GuiceComponentProviderFactory getComponentProvider
+worker1-1  | 2026-12-22T18:03:45.623896096Z INFO: Binding org.apache.hadoop.yarn.server.nodemanager.webapp.NMWebServices to GuiceManagedComponentProvider with the scope "Singleton"
+worker1-1  | 2026-12-22T18:03:45.671482035Z 2026-12-22 18:03:45,671 INFO handler.ContextHandler: Started o.e.j.w.WebAppContext@31881aa2{node,/,file:///tmp/jetty-0_0_0_0-8042-hadoop-yarn-common-3_4_2_jar-_-any-3496311666669222417/webapp/,AVAILABLE}{jar:file:/opt/hadoop/share/hadoop/yarn/hadoop-yarn-common-3.4.2.jar!/webapps/node}
+worker1-1  | 2026-12-22T18:03:45.681750903Z 2026-12-22 18:03:45,681 INFO server.AbstractConnector: Started ServerConnector@7bca6fac{HTTP/1.1, (http/1.1)}{0.0.0.0:8042}
+worker1-1  | 2026-12-22T18:03:45.682133465Z 2026-12-22 18:03:45,682 INFO server.Server: Started @8137ms
+worker1-1  | 2026-12-22T18:03:45.686170054Z 2026-12-22 18:03:45,686 INFO webapp.WebApps: Web app node started at 8042
+worker1-1  | 2026-12-22T18:03:45.688574105Z 2026-12-22 18:03:45,688 INFO nodemanager.NodeStatusUpdaterImpl: Node ID assigned is : worker1:37313.
+worker1-1  | 2026-12-22T18:03:45.691081540Z 2026-12-22 18:03:45,690 INFO util.JvmPauseMonitor: Starting JVM pause monitor
+worker1-1  | 2026-12-22T18:03:45.699354142Z 2026-12-22 18:03:45,699 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at resourcemanager/172.18.0.5:8031
+worker1-1  | 2026-12-22T18:03:45.749440564Z 2026-12-22 18:03:45,749 INFO nodemanager.NodeStatusUpdaterImpl: Running Applications Size : 0.
+worker1-1  | 2026-12-22T18:03:45.824516155Z 2026-12-22 18:03:45,824 INFO security.NMContainerTokenSecretManager: Rolling master-key for container-tokens, got key with id -1990386950
+worker1-1  | 2026-12-22T18:03:45.825038260Z 2026-12-22 18:03:45,824 INFO security.NMTokenSecretManagerInNM: Rolling master-key for container-tokens, got key with id -352098822
+worker1-1  | 2026-12-22T18:03:45.825140832Z 2026-12-22 18:03:45,825 INFO nodemanager.NodeStatusUpdaterImpl: Registered with ResourceManager as worker1:37313 with total resource of <memory:3072, vCores:3>

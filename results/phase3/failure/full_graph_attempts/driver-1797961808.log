@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/workspace/scripts/phase3/streaming.py", line 141, in <module>
+    main()
+  File "/workspace/scripts/phase3/streaming.py", line 112, in main
+    metrics = job(args, current, dest, mode, len(previous), mass, log)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scripts/phase3/streaming.py", line 67, in job
+    subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True,
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['hadoop', 'jar', '/opt/hadoop/share/hadoop/tools/lib/hadoop-streaming-3.4.2.jar', '-D', 'mapreduce.job.name=PageRank-off', '-D', 'mapreduce.job.reduces=2', '-D', 'mapreduce.output.fileoutputformat.compress=false', '-files', '/workspace/build/phase3/mapper,/workspace/build/phase3/reducer', '-mapper', 'mapper', '-reducer', 'reducer 4847571 0.11121425555266298', '-input', '/sw401/phase3/failure-1797961808/input.tsv', '-output', '/sw401/phase3/failure-1797961808/off-001']' returned non-zero exit status 1.

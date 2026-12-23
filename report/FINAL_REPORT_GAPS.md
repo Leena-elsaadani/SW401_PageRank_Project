@@ -1,44 +1,46 @@
 # Final Integrated Report — Gaps and Verification Status
 
-This status register is aligned with `FINAL_INTEGRATED_REPORT.md`, `FINAL_EVIDENCE_INDEX.md`, and `FINAL_EVIDENCE_INVENTORY.md`. It distinguishes verified local behavior from historical measurements and unexecuted deployment scenarios.
+This status register follows the integrated report and evidence index. It separates newly reproduced tests and measurements from historical project evidence, fixture-based validation, and unavailable deployment work.
 
 ## Completed and verified
 
-- The preprocessing edge counter now increments only after a record is parsed and written. The focused command `python3 -m unittest tests.test_preprocessing` passed 5 tests; `bash tests/run_tests.sh` passed. Logs: `evidence/verification/final_preprocessing_tests.log` and `evidence/verification/final_full_tests.log`. The regression checks ignored comments/blanks, duplicates, self-loops, output records, and the printed accepted count. The fix did not rewrite historical data or benchmark results.
-- Sequential/OpenMP regression tests passed. MPI PageRank tests and CLI checks passed at P=1, 2, 3, and 4; partitioning tests passed. Phase 3 build and two local pipeline tests passed. Current logs are linked from the evidence index.
-- The TCP/RPC-style PageRank query service is implemented. Three loopback end-to-end tests passed on the tiny fixture. It is single-threaded and loopback-only; no remote or concurrent service benchmark was performed.
-- The second MapReduce analysis is implemented as top-k PageRank. Hadoop 3.4.2 LocalJobRunner executed the job; 4/4 tests passed. The expected top-three fixture output matched, with 7 mapper outputs, 7 reducer inputs, and 3 reducer outputs. These are fixture/local results, not cluster results.
-- The original Hadoop PageRank Streaming integration ran under Hadoop 3.4.2 LocalJobRunner and passed 2/2 tests. Java 17 and nine project-pinned Hadoop artifacts were verified by SHA-256; see `evidence/bonus/hadoop_streaming/environment_verified.txt`. The Hadoop command-line installation is absent.
-- The report embeds 14 selected plots/terminal/screenshots from all three phases, including three user-supplied bonus screenshots. Its inventory catalogs 88 image paths. Complete logs and experiment artifacts remain in their historical locations.
+- **Preprocessing:** the accepted-edge counter fix is in `preprocessing/preprocess.py`; the regression test checks accepted versus rejected input and output counts. Five focused tests passed and `bash tests/run_tests.sh` passed. Logs: `evidence/verification/final_preprocessing_tests.log` and `evidence/verification/final_full_tests.log`.
+- **Sequential/OpenMP/thread pool:** regression tests pass. A C++17 persistent thread pool reuses the graph loader and is compared rank-by-rank against Sequential. The 100 MiB converged thread-pool benchmark has three runs at 1/2/4/8 workers. OpenMP static, dynamic and guided schedules were measured at several chunks; results show strong chunk dependence and are specific to the tested host/input.
+- **Memory profile:** `perf` was unavailable; gprof was run on the 100 MiB Sequential workload. It identifies sampled CPU time, not cache misses. No hardware cache-miss count is claimed.
+- **MPI:** root-only graph loading and edge-balanced contiguous destination ranges are implemented. Each rank receives only its local partition. Partitioning tests and MPI PageRank/CLI regression tests passed at P=1–4. New three-run 100 MiB strong and nested-induced-subgraph weak scaling completed at P=1/2/4/8 and verified output against Sequential. All runs were on one WSL2 host; root temporarily holds the full graph and partition payloads.
+- **TCP query bonus:** implemented as a loopback, single-threaded service. Three loopback end-to-end tests passed; see `evidence/bonus/hadoop_streaming/final_tcp_regression.log` and user screenshot `evidence/bonus/screenshots/tcp_query_tests.png`.
+- **Top-k MapReduce bonus:** implemented as a second Streaming analysis with deterministic vertex-ID tie breaking and duplicate handling. Four tests passed, including Hadoop 3.4.2 LocalJobRunner execution. Fixture counters were 7 mapper outputs, 7 reducer inputs and 3 reducer outputs; expected top-three output matched. See `evidence/bonus/hadoop_streaming/final_hadoop_topk_regression.log`, `topk_localjobrunner_verified.tsv`, and screenshots `evidence/bonus/screenshots/topk_integration_tests.png` and `topk_localjobrunner_output.png`.
+- **Original Hadoop PageRank:** Hadoop 3.4.2 LocalJobRunner integration passed 2/2 tests with actual mapper/reducer execution. Local Java/JAR dependency versions and hashes are recorded in `evidence/bonus/hadoop_streaming/environment_verified.txt`. This is not distributed Hadoop evidence.
+- **Reports:** Phase 1 and Phase 2 PDFs exist at 5 and 6 pages, respectively. The integrated report and this register retain the distinction between local tests, historical experiments and distributed work.
 
-## Partially verified or historical
+## Partial, historical, or limited evidence
 
-1. Dataset manifest counts, byte sizes and digests are historical. The full dataset validation suite was not rerun during the latest verification.
-2. Phase 1 repeated timing and memory/locality experiments, Phase 2 scaling/communication measurements, Phase 3 timing/correctness comparison, HDFS replication and YARN observations are historical records. Their environments, inputs, run counts and measurement boundaries are stated in the report.
-3. Historical MPI strong and weak scaling used a single WSL2 host. MPI P=8 was skipped by a memory guard. Every rank loads the full graph before partitioning. Weak-scaling graphs are nested vertex-prefix induced subgraphs, not independent shards. P=4 edge imbalance and communication limit the interpretation.
-4. The 100/500 MiB and full Phase 3 Hadoop comparison is a one-update, one-observation historical comparison. Hadoop wall time includes LocalJobRunner/job startup and shuffle while native figures use solver timers. It is not a fair speedup table and does not show a Hadoop crossover.
-5. Hardware cache counters were unavailable. Locality and synchronization claims rely on recorded timings and microbenchmarks, not cache-miss measurements.
-6. Hadoop-versus-Sequential per-vertex error data exist for the historical comparison. Direct equivalent per-vertex comparisons against OpenMP and MPI were not located.
-7. Project-local LocalJobRunner success is verified for both jobs, but there is no Hadoop CLI or distributed cluster execution in the current environment. No full-graph distributed Hadoop success is claimed.
+1. Dataset manifest sizes, counts and digests are historical; the full dataset validator was not rerun in the latest verification.
+2. Existing 100/500 MiB and full-graph native/Hadoop comparison values are historical one-update or phase-specific runs with different timer boundaries. Thread-pool measurements cover 100 MiB only. A fresh repeated, boundary-matched comparison of every model at all three sizes is unavailable.
+3. OpenMP schedule results and thread-pool results are single-host measurements. The selected schedule/chunk depends on the tested workload; no universal best schedule is established.
+4. MPI strong scaling is single-host process scaling, not a cluster experiment. Weak scaling uses nested induced subgraphs over vertex-ID prefixes, not independent shards. The new P=8 measurements supersede the earlier statement that P=8 was skipped, but only for the new 100 MiB experiment.
+5. MPI edge balancing improves the measured edge-count spread, but root-side temporary memory, ghost exchange, reductions and host contention remain. The communication overlap estimate is derived from different timing scopes and is approximate; total timings show no consistent nonblocking advantage.
+6. The gprof profile does not measure cache misses. Hardware counters were unavailable.
+7. Phase 3 LocalJobRunner executes real Streaming mapper and reducer processes locally. It does not establish distributed Hadoop cluster execution. Historical HDFS/YARN observations remain historical, and the four full-graph attempts failed or were incomplete.
+8. The TCP service is single-threaded and loopback-only. No remote deployment or concurrent-load benchmark is available.
 
-## Unverified, unavailable, or not demonstrated
+## Unverified or unavailable
 
-- **Official course-brief compliance: UNVERIFIED.** The official PDF file is present, and a text transcription was supplied in the conversation, but the original five pages could not be reliably rendered/visually inspected in this environment. No formal compliance claim is made from the inaccessible visual source.
-- Four historical full-graph distributed Hadoop attempts failed or remained incomplete. HDFS degraded/recovered snapshots and a seven-vertex post-recovery run exist, but there is no successful full-graph job or full-graph recovery correctness result.
-- No multi-node MPI run, MPI P=8 result, successful full-graph distributed Hadoop run, or measured distributed Hadoop crossover is available.
-- The final presentation deck/recording was not found in the accessible repository; whether it exists elsewhere is unknown. Team full names/order, student identifiers if required, and submission date also need confirmation.
-- The final PDF was generated together with 15 page previews from the Matplotlib figure canvases; every preview for the latest PDF run was visually inspected. The title was shortened after the first final preview showed it clipped. This checks renderer layout, including visible figures, equations, tables, captions, section order and page numbers. No installed PDF rasterizer/reader (`pdftoppm`, `pdftocairo`, Ghostscript, MuPDF, or PDF Python reader) was available to independently render the encoded PDF pages, so inspection of the encoded PDF itself is not claimed.
-- The supplied `phase2_final_report_DFG_Video.pdf` is present and identified by the system as a 10-page PDF. It could not be extracted or visually inspected because PDF reader/rasterizer utilities are unavailable. Phase 2 material in the integrated report is therefore drawn from repository Markdown, plots and experiment records, with the existing data-flow diagram; no content is attributed to the unreadable PDF.
+- **Official course-brief compliance: UNVERIFIED.** The official PDF could not be reliably previewed page-by-page. The text supplied in conversation is not used to claim visual inspection or certify all requirements.
+- No successful full-graph distributed Hadoop run or full-graph recovery-correctness result is available. Current WSL does not have Docker integration, so no new worker-stop experiment could be run.
+- No multi-node MPI result is available. The new P=8 data are single-host only.
+- The project has not demonstrated a Hadoop performance crossover or a fresh all-model 100/500 MiB/full-graph comparison with matched timing boundaries.
+- The final presentation/deck/video was not found in the accessible repository. Team full names/order and submission date need confirmation before submission.
+- The supplied `phase2_final_report_DFG_Video.pdf` could not be reliably rendered or visually inspected in this environment. Its contents are not attributed as sources in the integrated report.
 
-## Remaining work for stronger evidence
+## Remaining work
 
-- Run `bash tests/phase3/data_validation/run_tests.sh` on an adequately provisioned host and retain fresh output.
-- Obtain balanced, multi-node MPI measurements including P=8 where resources allow.
-- Run and validate full-graph Hadoop on an actual cluster, including failed-worker task retries, HDFS before/after state, and full-graph correctness after recovery.
-- Collect direct per-vertex comparisons against all native implementations and repeated, boundary-matched cross-model measurements.
-- Confirm the presentation/demo and cover-page administrative details.
-- Independently rasterize the encoded PDF with a PDF utility when one is available; the current 15 renderer previews were inspected page by page.
+- Run the full dataset validation suite on a host with adequate memory.
+- Run MPI across multiple nodes and repeat the distributed tests where infrastructure permits.
+- Run the full graph on a functioning Hadoop cluster, record HDFS blocks/replication/DataNodes, stop a worker during a long job, and verify retries and output correctness. If full graph cannot finish, run and label the 100 MiB case.
+- Collect repeated, timer-boundary-matched cross-model measurements for all requested sizes and compare per-vertex outputs at a common iteration count.
+- Confirm the presentation/demo and cover-page administrative details with the team.
 
 ## PDF status
 
-The final PDF was regenerated from the current integrated Markdown by `report/render_integrated_report_pdf.py`. It has 15 pages and is 940,631 bytes (2026-12-23 00:29:38 +0200). All 15 renderer-produced page previews for this version were visually inspected; the encoded PDF could not be independently rasterized because no PDF reader/rasterizer is installed. The exact latest command and metadata are recorded in `report/FINAL_EVIDENCE_INDEX.md`; existing render logs v1–v5 are retained as historical outputs.
+The integrated PDF was regenerated from the latest Markdown using `MPLCONFIGDIR=/tmp/sw401-mpl python3 report/render_integrated_report_pdf.py --preview-dir /tmp/sw401-final-report-pages-final`. The renderer reported 16 pages and 14 figures; the PDF is 950,167 bytes, modified 2026-12-23 02:07:22 +0200. All 16 renderer-produced page previews were inspected. The PDF itself could not be independently rasterized by a separate reader utility in this environment.

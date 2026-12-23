@@ -13,6 +13,8 @@ struct Partition {
     std::size_t global_node_count = 0;
     std::size_t local_start = 0;
     std::size_t local_end = 0;
+    // Shared ownership map, including the final global_node_count boundary.
+    std::vector<std::size_t> ownership_boundaries;
     std::vector<std::size_t> row_offsets;
     std::vector<int> column_indices;
     std::vector<int> local_out_degree;

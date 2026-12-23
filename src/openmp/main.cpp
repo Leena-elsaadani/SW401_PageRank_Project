@@ -17,6 +17,8 @@ struct ProgramOptions {
     double tolerance = 1e-8;
     int max_iterations = 100;
     int num_threads = 4;
+    sw401::openmp::ScheduleType schedule = sw401::openmp::ScheduleType::Static;
+    int chunk_size = 0;
 };
 
 ProgramOptions ParseArgs(int argc, char* argv[]) {
@@ -33,8 +35,16 @@ ProgramOptions ParseArgs(int argc, char* argv[]) {
             options.max_iterations = std::stoi(argv[++index]);
         } else if (arg == "--threads" && index + 1 < argc) {
             options.num_threads = std::stoi(argv[++index]);
+        } else if (arg == "--schedule" && index + 1 < argc) {
+            const std::string value = argv[++index];
+            if (value == "static") options.schedule = sw401::openmp::ScheduleType::Static;
+            else if (value == "dynamic") options.schedule = sw401::openmp::ScheduleType::Dynamic;
+            else if (value == "guided") options.schedule = sw401::openmp::ScheduleType::Guided;
+            else throw std::invalid_argument("Schedule must be static, dynamic, or guided.");
+        } else if (arg == "--chunk" && index + 1 < argc) {
+            options.chunk_size = std::stoi(argv[++index]);
         } else if (arg == "--help") {
-            std::cout << "Usage: openmp_pagerank --graph <path> [--damping 0.85] [--tol 1e-8] [--max-iter 100] [--threads 4]\n";
+            std::cout << "Usage: openmp_pagerank --graph <path> [--damping 0.85] [--tol 1e-8] [--max-iter 100] [--threads 4] [--schedule static|dynamic|guided] [--chunk N]\n";
             std::exit(0);
         } else {
             std::cerr << "Unknown argument: " << arg << '\n';
@@ -57,7 +67,9 @@ int main(int argc, char* argv[]) {
         sw401::sequential::Graph graph;
         graph.LoadFromEdgeList(options.graph_path);
         const auto sequential_result = sw401::sequential::ComputePageRank(graph, options.damping_factor, options.tolerance, options.max_iterations);
-        const auto openmp_result = sw401::openmp::ComputePageRankOpenMP(graph, options.damping_factor, options.tolerance, options.max_iterations, options.num_threads);
+        const auto openmp_result = sw401::openmp::ComputePageRankOpenMP(
+            graph, options.damping_factor, options.tolerance, options.max_iterations,
+            options.num_threads, options.schedule, options.chunk_size);
 
         double max_diff = 0.0;
         for (std::size_t idx = 0; idx < sequential_result.ranks.size(); ++idx) {

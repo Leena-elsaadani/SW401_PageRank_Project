@@ -1,0 +1,240 @@
+{
+  "timestamp_utc": "2026-12-22T23:35:28+00:00",
+  "run_id": "20261222T233527Z",
+  "operating_system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "kernel": "6.18.58.1-microsoft-standard-WSL2",
+  "linux_distribution": "Ubuntu 24.04.5 LTS",
+  "wsl_detected": true,
+  "wsl_version": "unavailable",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i5-12450H",
+  "physical_core_count": 6,
+  "logical_processor_count": 12,
+  "smt_status": "enabled or logical count exceeds physical core count",
+  "available_system_memory_bytes": 800116736,
+  "available_system_memory_gib": 0.745,
+  "peak_rss_measurement": "Linux getrusage(RUSAGE_SELF), KiB, process high-water mark including graph load",
+  "cpu_governor": "unavailable",
+  "wsl_memory_configuration": "unavailable",
+  "compiler": "unavailable",
+  "compiler_version": "unavailable",
+  "compiler_flags": "-std=c++17 -O3 -fopenmp",
+  "python_version": "3.12.3",
+  "git": {
+    "branch": "fixes-bonus",
+    "commit": "7ae52710df7f525829b79596bd9894b782910c4e",
+    "working_tree_dirty": true
+  },
+  "omp_environment": {
+    "OMP_DYNAMIC": "FALSE",
+    "OMP_NUM_THREADS": "per-run requested team size",
+    "OMP_PLACES": "cores",
+    "OMP_PROC_BIND": "close"
+  },
+  "configuration": {
+    "thread_counts": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "repetitions": 3,
+    "warmups": 1,
+    "random_seed": 4013,
+    "damping": 0.85,
+    "tolerance": 1e-06,
+    "max_iterations": 100,
+    "comparison_tolerance": 1e-06
+  },
+  "tolerance_note": "project_default_tolerance",
+  "requested_datasets": [
+    {
+      "name": "livejournal_100MB.txt",
+      "path": "/home/leena-wsl/SW401_Project/data/samples/livejournal_100MB.txt",
+      "kind": "prefix_sample",
+      "state": "memory_aborted",
+      "bytes": 104857589,
+      "sha256": "1aca90f4a37fcb450fd0280d86e846bd97ab3100c6a3faf72f333dc3fe9cf5cf",
+      "expected_documentation": {
+        "kind": "prefix_sample",
+        "expected_edges": 8015157,
+        "expected_bytes": 104857589
+      },
+      "validation": "not_run",
+      "validation_notes": [
+        "Prefix of original edge ordering; observed node count is max ID plus one, not assumed to be the full-graph count."
+      ],
+      "resource_check": {
+        "input_bytes": 104857589,
+        "available_system_memory_bytes": 800010240,
+        "working_set_estimate_bytes": 1073741824,
+        "working_set_estimate_is_measured": false,
+        "minimum_memory_reserve_bytes": 1073741824,
+        "decision": "memory_aborted"
+      }
+    }
+  ],
+  "execution_order": [
+    {
+      "order": 1,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "warmup",
+      "repetition": 1,
+      "implementation": "openmp",
+      "threads": 8
+    },
+    {
+      "order": 2,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "warmup",
+      "repetition": 1,
+      "implementation": "openmp",
+      "threads": 4
+    },
+    {
+      "order": 3,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "warmup",
+      "repetition": 1,
+      "implementation": "openmp",
+      "threads": 1
+    },
+    {
+      "order": 4,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "warmup",
+      "repetition": 1,
+      "implementation": "openmp",
+      "threads": 2
+    },
+    {
+      "order": 5,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "warmup",
+      "repetition": 1,
+      "implementation": "sequential",
+      "threads": 1
+    },
+    {
+      "order": 6,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "measured",
+      "repetition": 1,
+      "implementation": "sequential",
+      "threads": 1
+    },
+    {
+      "order": 7,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "measured",
+      "repetition": 1,
+      "implementation": "openmp",
+      "threads": 1
+    },
+    {
+      "order": 8,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "measured",
+      "repetition": 1,
+      "implementation": "openmp",
+      "threads": 8
+    },
+    {
+      "order": 9,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "measured",
+      "repetition": 1,
+      "implementation": "openmp",
+      "threads": 4
+    },
+    {
+      "order": 10,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "measured",
+      "repetition": 1,
+      "implementation": "openmp",
+      "threads": 2
+    },
+    {
+      "order": 11,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "measured",
+      "repetition": 2,
+      "implementation": "openmp",
+      "threads": 2
+    },
+    {
+      "order": 12,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "measured",
+      "repetition": 2,
+      "implementation": "openmp",
+      "threads": 4
+    },
+    {
+      "order": 13,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "measured",
+      "repetition": 2,
+      "implementation": "sequential",
+      "threads": 1
+    },
+    {
+      "order": 14,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "measured",
+      "repetition": 2,
+      "implementation": "openmp",
+      "threads": 1
+    },
+    {
+      "order": 15,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "measured",
+      "repetition": 2,
+      "implementation": "openmp",
+      "threads": 8
+    },
+    {
+      "order": 16,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "measured",
+      "repetition": 3,
+      "implementation": "openmp",
+      "threads": 2
+    },
+    {
+      "order": 17,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "measured",
+      "repetition": 3,
+      "implementation": "openmp",
+      "threads": 4
+    },
+    {
+      "order": 18,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "measured",
+      "repetition": 3,
+      "implementation": "sequential",
+      "threads": 1
+    },
+    {
+      "order": 19,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "measured",
+      "repetition": 3,
+      "implementation": "openmp",
+      "threads": 1
+    },
+    {
+      "order": 20,
+      "dataset": "livejournal_100MB.txt",
+      "phase": "measured",
+      "repetition": 3,
+      "implementation": "openmp",
+      "threads": 8
+    }
+  ],
+  "resource_guard_override": false,
+  "report_updated_explicitly": false
+}

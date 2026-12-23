@@ -11,6 +11,8 @@
 #include "../src/openmp/pagerank_omp.h"
 #include "../src/sequential/graph.h"
 #include "../src/sequential/pagerank.h"
+#include "../src/threadpool/pagerank_threadpool.h"
+#include "../src/threadpool/thread_pool.h"
 
 namespace {
 
@@ -203,6 +205,52 @@ void TestSelfLoopAndZeroDegreeHandling() {
     Assert(std::abs(TotalRank(result.ranks) - 1.0) < 1e-9, "Self-loop graph ranks must sum to 1.0.");
 }
 
+void TestThreadPoolParallelForRanges() {
+    sw401::threadpool::ThreadPool pool(4);
+    std::vector<int> visits(17, 0);
+    pool.ParallelFor(visits.size(), [&](std::size_t begin, std::size_t end, std::size_t) {
+        for (std::size_t i = begin; i < end; ++i) ++visits[i];
+    });
+    for (int count : visits) Assert(count == 1, "Thread pool must cover each work item exactly once.");
+}
+
+void TestThreadPoolMatchesSequential() {
+    const auto path = WriteGraphFile("threadpool_graph.txt", {{0, 1}, {1, 2}, {2, 0}, {2, 3}, {4, 3}});
+    sw401::sequential::Graph graph;
+    graph.LoadFromEdgeList(path);
+    const auto reference = sw401::sequential::ComputePageRank(graph, 0.85, 1e-12, 1000);
+    for (std::size_t threads : {1U, 2U, 4U, 8U}) {
+        const auto parallel = sw401::threadpool::ComputePageRankThreadPool(graph, 0.85, 1e-12, 1000, threads);
+        Assert(parallel.iterations == reference.iterations, "Thread-pool and sequential iteration counts differ.");
+        Assert(parallel.ranks.size() == reference.ranks.size(), "Thread-pool rank vector size differs.");
+        for (std::size_t i = 0; i < reference.ranks.size(); ++i)
+            Assert(std::abs(parallel.ranks[i] - reference.ranks[i]) < 1e-11,
+                   "Thread-pool and sequential PageRank differ.");
+    }
+}
+
+void TestOpenMPSchedulesMatchSequential() {
+    const auto path = WriteGraphFile("openmp_schedule_graph.txt", {
+        {0, 1}, {0, 2}, {0, 3}, {0, 4}, {1, 2}, {2, 3}, {3, 0}, {4, 3}, {5, 1}
+    });
+    sw401::sequential::Graph graph;
+    graph.LoadFromEdgeList(path);
+    const auto reference = sw401::sequential::ComputePageRank(graph, 0.85, 1e-12, 1000);
+    for (const auto schedule : {sw401::openmp::ScheduleType::Static,
+                                sw401::openmp::ScheduleType::Dynamic,
+                                sw401::openmp::ScheduleType::Guided}) {
+        for (int chunk : {1, 2, 4}) {
+            const auto result = sw401::openmp::ComputePageRankOpenMP(
+                graph, 0.85, 1e-12, 1000, 4, schedule, chunk);
+            Assert(result.iterations == reference.iterations,
+                   "OpenMP schedule changed the convergence iteration count.");
+            for (std::size_t i = 0; i < reference.ranks.size(); ++i)
+                Assert(std::abs(result.ranks[i] - reference.ranks[i]) < 1e-10,
+                       "OpenMP schedule differs from sequential PageRank.");
+        }
+    }
+}
+
 void TestMaxIterationsReturnsFinalCompletedIteration() {
     const auto path = WriteGraphFile("max_iter_graph.txt", {{0, 1}, {0, 2}, {1, 2}, {2, 0}});
     sw401::sequential::Graph graph;
@@ -242,6 +290,9 @@ int main() {
         TestIsolatedNode();
         TestMultipleIncomingEdges();
         TestSelfLoopAndZeroDegreeHandling();
+        TestThreadPoolParallelForRanges();
+        TestThreadPoolMatchesSequential();
+        TestOpenMPSchedulesMatchSequential();
         TestMaxIterationsReturnsFinalCompletedIteration();
         std::cout << "All PageRank tests passed." << std::endl;
         return 0;

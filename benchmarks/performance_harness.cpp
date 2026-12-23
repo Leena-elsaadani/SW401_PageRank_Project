@@ -70,10 +70,10 @@ double MaxAbsoluteDifference(const std::vector<double>& left,
 }  // namespace
 
 int main(int argc, char* argv[]) {
-    if (argc != 8) {
+    if (argc != 8 && argc != 10) {
         std::cerr << "Usage: performance_harness <sequential|openmp> <graph> "
                      "<damping> <tolerance> <max_iterations> <threads> "
-                     "<comparison_tolerance>\n";
+                     "<comparison_tolerance> [<static|dynamic|guided> <chunk>]\n";
         return 2;
     }
 
@@ -88,6 +88,17 @@ int main(int argc, char* argv[]) {
         const int max_iterations = ParsePositiveInt(argv[5], "Maximum iterations");
         const int requested_threads = ParsePositiveInt(argv[6], "Thread count");
         const double comparison_tolerance = std::stod(argv[7]);
+        sw401::openmp::ScheduleType schedule = sw401::openmp::ScheduleType::Static;
+        int chunk_size = 0;
+        std::string schedule_name = "static";
+        if (argc == 10) {
+            schedule_name = argv[8];
+            if (schedule_name == "static") schedule = sw401::openmp::ScheduleType::Static;
+            else if (schedule_name == "dynamic") schedule = sw401::openmp::ScheduleType::Dynamic;
+            else if (schedule_name == "guided") schedule = sw401::openmp::ScheduleType::Guided;
+            else throw std::invalid_argument("Schedule must be static, dynamic, or guided.");
+            chunk_size = std::stoi(argv[9]);
+        }
         if (comparison_tolerance <= 0.0) {
             throw std::invalid_argument("Comparison tolerance must be positive.");
         }
@@ -139,7 +150,8 @@ int main(int argc, char* argv[]) {
             error = result.error;
         } else {
             const auto result = sw401::openmp::ComputePageRankOpenMP(
-                graph, damping, tolerance, max_iterations, requested_threads);
+                graph, damping, tolerance, max_iterations, requested_threads,
+                schedule, chunk_size);
             const auto solver_stop = std::chrono::steady_clock::now();
             solver_seconds = std::chrono::duration<double>(solver_stop - solver_start).count();
             ranks = result.ranks;
@@ -165,6 +177,8 @@ int main(int argc, char* argv[]) {
                   << "edges=" << graph.NumEdges() << '\n'
                   << "graph_load_seconds=" << graph_load_seconds << '\n'
                   << "actual_threads=" << actual_threads << '\n'
+                  << "openmp_schedule=" << schedule_name << '\n'
+                  << "openmp_chunk=" << chunk_size << '\n'
                   << "solver_iterations=" << iterations << '\n'
                   << "solver_error=" << error << '\n'
                   << "solver_converged=" << (error < tolerance ? "true" : "false") << '\n'

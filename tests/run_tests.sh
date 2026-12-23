@@ -10,6 +10,8 @@ mkdir -p "${ROOT_DIR}/tests"
   "${ROOT_DIR}/src/sequential/graph.cpp" \
   "${ROOT_DIR}/src/sequential/pagerank.cpp" \
   "${ROOT_DIR}/src/openmp/pagerank_omp.cpp" \
+  "${ROOT_DIR}/src/threadpool/thread_pool.cpp" \
+  "${ROOT_DIR}/src/threadpool/pagerank_threadpool.cpp" \
   "${ROOT_DIR}/tests/test_pagerank.cpp" \
   -I "${ROOT_DIR}" \
   -o "${OUTPUT_BIN}"

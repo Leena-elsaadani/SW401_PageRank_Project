@@ -1,0 +1,2 @@
+runs,iterations,sequential_median_s,openmp4_median_s,threadpool4_median_s,max_native_rank_error,rank_sum
+3,1,0.12,0.082,0.082606474,2.244467903634445e-17,0.99999999990854493

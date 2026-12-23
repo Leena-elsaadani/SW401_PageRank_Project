@@ -36,9 +36,10 @@ AXES_HEIGHT = 0.89
 FIGURE_MAX_HEIGHT = 0.30
 
 
-def parse_report() -> list[tuple[str, Any]]:
+def parse_report(source: Path | None = None) -> list[tuple[str, Any]]:
     """Parse the small Markdown subset used by this report."""
-    lines = SOURCE.read_text(encoding="utf-8").splitlines()
+    source = source or SOURCE
+    lines = source.read_text(encoding="utf-8").splitlines()
     blocks: list[tuple[str, Any]] = []
     paragraph: list[str] = []
     index = 0
@@ -93,7 +94,7 @@ def parse_report() -> list[tuple[str, Any]]:
         image = re.fullmatch(r"!\[([^\]]*)\]\(([^)]+)\)", line)
         if image:
             flush_paragraph()
-            image_path = (SOURCE.parent / image.group(2)).resolve()
+            image_path = (source.parent / image.group(2)).resolve()
             if not image_path.is_file():
                 raise FileNotFoundError(image_path)
             blocks.append(("image", (image.group(1), image_path)))
@@ -399,23 +400,30 @@ class ReportRenderer:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", type=Path, default=SOURCE,
+                        help="Markdown source (default: FINAL_INTEGRATED_REPORT.md)")
+    parser.add_argument("--output", type=Path, default=OUTPUT,
+                        help="output PDF path (default: FINAL_INTEGRATED_REPORT.pdf)")
     parser.add_argument("--preview-dir", type=Path,
                         help="also save per-page PNG previews here for visual review")
     args = parser.parse_args()
-    blocks = parse_report()
+    source = args.source.resolve()
+    output = args.output.resolve()
+    output.parent.mkdir(parents=True, exist_ok=True)
+    blocks = parse_report(source)
     metadata = {
         "Title": "SW401 Integrated Project: Parallel and Distributed PageRank",
         "Author": "SW401 project team",
         "Subject": "Sequential, OpenMP, MPI, Hadoop Streaming and optional bonuses",
     }
-    with PdfPages(OUTPUT, metadata=metadata) as pdf:
+    with PdfPages(output, metadata=metadata) as pdf:
         ReportRenderer(pdf, preview_dir=args.preview_dir).render(blocks)
 
-    page_count = len(re.findall(rb"/Type\s*/Page\b", OUTPUT.read_bytes()))
+    page_count = len(re.findall(rb"/Type\s*/Page\b", output.read_bytes()))
     if not PAGE_MIN <= page_count <= PAGE_MAX:
         raise RuntimeError(f"Expected {PAGE_MIN}–{PAGE_MAX} pages; rendered {page_count}")
     figure_count = sum(kind == "image" for kind, _ in blocks)
-    print(f"PDF: {OUTPUT} ({page_count} pages; {figure_count} figures)")
+    print(f"PDF: {output} ({page_count} pages; {figure_count} figures)")
 
 
 if __name__ == "__main__":

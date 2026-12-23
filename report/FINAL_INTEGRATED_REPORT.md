@@ -1,15 +1,18 @@
 # PageRank on the LiveJournal Graph
 
 **SW401 – Parallel and Distributed Data Processing**
+
 **Integrated technical project report**
+
 **Team:** Leena, Maya, Dareen, and Youssef (names verified in repository commit history; confirm preferred full names and ordering before submission)
+
 **Submission date:** To be confirmed
 
 **Official brief status:** UNVERIFIED. The uploaded course-description PDF could not be visually inspected with the available tools; no requirements are attributed to it here. Requirements in this report are taken from readable repository documentation and evidence.
 
 ## Abstract
 
-This project follows PageRank from a sequential baseline through OpenMP, MPI, and Hadoop Streaming on the SNAP LiveJournal directed graph. The available manifest describes 4,847,571 logical vertices and 68,993,773 directed edge records in the cleaned full graph. Native implementations use incoming-edge CSR and redistribute dangling rank globally. Experiments include repeated 100 MiB and 500 MiB OpenMP measurements, single-host MPI strong and nested-induced-subgraph weak scaling, communication microbenchmarks, and one-update cross-model comparisons using Hadoop LocalJobRunner. The project also implements a loopback TCP PageRank query service and a top-k PageRank Streaming job. Current regression evidence records 3/3 TCP tests, 2/2 original Hadoop PageRank LocalJobRunner tests, and 4/4 top-k tests. Measurements show useful native scaling in some configurations, but MPI balance and memory constrain process counts; Hadoop setup and shuffle dominate the measured small-input workloads. Historical HDFS/YARN work includes failed or incomplete full-graph attempts, and no successful full-graph distributed Hadoop run or full-graph recovery is established. The original official brief PDF was not reliably previewed, so formal course-brief compliance remains unverified.
+This project follows PageRank from a sequential baseline through OpenMP, a persistent C++17 thread pool, MPI, and Hadoop Streaming on the SNAP LiveJournal directed graph. The available manifest describes 4,847,571 logical vertices and 68,993,773 directed edge records in the cleaned full graph. Native implementations use incoming-edge CSR and redistribute dangling rank globally. Experiments include repeated 100 MiB and 500 MiB OpenMP measurements, a 100 MiB thread-pool benchmark, single-host MPI strong and nested-induced-subgraph weak scaling through P=8, communication microbenchmarks, and one-update cross-model comparisons using Hadoop LocalJobRunner. The project also implements a loopback TCP PageRank query service and a top-k PageRank Streaming job. Regression evidence records 3/3 TCP tests, 2/2 original Hadoop PageRank LocalJobRunner tests, and 4/4 top-k tests. Measurements show useful native scaling in some configurations, while scheduling, synchronization and MPI communication reduce efficiency; Hadoop setup and shuffle dominate the measured small-input workloads. Historical HDFS/YARN work includes failed or incomplete full-graph attempts, and no successful full-graph distributed Hadoop run or full-graph recovery is established. The original official brief PDF was not reliably previewed, so formal course-brief compliance remains unverified.
 
 ## Contents
 
@@ -21,7 +24,7 @@ This project follows PageRank from a sequential baseline through OpenMP, MPI, an
 
 PageRank assigns a score to each vertex in a directed graph by repeatedly distributing rank along outgoing edges. The work is demanding at LiveJournal scale because every iteration traverses tens of millions of edges, reads and writes several million rank values, and must aggregate the rank of dangling vertices. Parallel implementations add synchronization and communication costs; Hadoop adds job startup, shuffle, storage and materialization costs.
 
-The project implements a common PageRank workload in four forms: a C++ sequential baseline, an OpenMP shared-memory version, an MPI version with distributed destination ownership, and a C++ Hadoop Streaming pipeline. The two optional extensions expose precomputed PageRank values through TCP and select top-k vertices through a second Streaming analysis. The work evaluates numerical agreement, thread/process scaling, communication behavior, memory-related microbenchmarks, local Hadoop execution, HDFS replication and unsuccessful full-graph failure attempts. The core question is how these execution models change runtime, resource use and failure behavior as graph work is partitioned and moved.
+The project implements a common PageRank workload in five forms: a C++ sequential baseline, an OpenMP shared-memory version, a persistent C++17 `std::thread` pool, an MPI version with distributed destination ownership, and a C++ Hadoop Streaming pipeline. The two optional extensions expose precomputed PageRank values through TCP and select top-k vertices through a second Streaming analysis. The work evaluates numerical agreement, thread/process scaling, communication behavior, memory-related microbenchmarks, local Hadoop execution, HDFS replication and unsuccessful full-graph failure attempts. The core question is how these execution models change runtime, resource use and failure behavior as graph work is partitioned and moved.
 
 The intended progression is to establish a serial reference, parallelize destination updates within a shared address space, distribute ownership across MPI ranks, and express iterative updates as independent MapReduce jobs. Each transition adds a different overhead: OpenMP reductions and scheduling, MPI halo communication and replicated startup memory, or Hadoop job launch, shuffle and materialized state. The project contains real measurements for these effects, but not all requested scales or deployment modes were available.
 
@@ -63,11 +66,25 @@ The separate strong-scaling CSV provides a three-run median comparison on the 10
 
 The separate repeated Phase 1 tables are useful for showing the non-monotonic behavior at smaller input size. On the 100 MiB run, sequential time was 2.885 s and OpenMP medians for 1/2/4/8 threads were 3.150/3.445/2.840/3.107 s. On 500 MiB, sequential was 16.499 s and OpenMP medians were 18.589/18.833/14.392/12.022 s. Relative to the one-thread OpenMP baselines, 4-thread 100 MiB speedup was 1.109 (25.4% efficiency), while 8-thread 500 MiB speedup was 1.546 (17.2% efficiency). The 100 MiB experiment therefore does not show a consistent gain at all thread counts; the larger workload amortizes more of the parallel overhead. These Phase 1 medians use their own run protocol and host metadata and are not substituted for the separate three-run strong-scaling table.
 
-### 4.3 Memory and locality
+### 4.3 OpenMP scheduling and thread-pool extension
+
+The implementation accepts `static`, `dynamic`, and `guided` runtime schedules with positive chunk sizes. A three-or-more-run sweep used four threads, the same 100 MiB prefix, 29 iterations, damping 0.85 and L1 tolerance 1e-6. Values below are median solver seconds; each result passed per-vertex numerical validation. The full rows are in `results/openmp_scheduling/combined_100mb_three_runs/summary.csv`.
+
+| Schedule | chunk 1 | chunk 8 | chunk 64 | chunk 256 | Observed best |
+|---|---:|---:|---:|---:|---|
+| Static | 2.344 | 1.528 | 1.404 | 1.713 | 64 |
+| Dynamic | 12.853 | 2.633 | 1.297 | 0.997 | 256 |
+| Guided | 1.432 | 1.405* | 1.482 | 1.525 | 8* |
+
+`*` Guided chunk 8 has five recorded runs because an interrupted initial sweep captured two and a later completion sweep captured three; its reported median uses all five. For other cells there are three runs. Dynamic chunk 1 incurs high per-chunk scheduling overhead; increasing the chunk reduces dispatch overhead but may reduce load balancing. The data select dynamic chunk 256 for this particular four-thread, 100 MiB experiment. The result is not universal: the smaller fixed graph and shared-host timing variation can favor static or guided scheduling in other cases. No dynamic/guided winner is claimed for other sizes or worker counts.
+
+The added persistent `std::thread` pool reuses the existing graph loader and computes each iteration with disjoint destination ranges and reductions for dangling mass and L1 error. On the same 100 MiB prefix, its three-run converged solver medians (29 iterations, d=.85, tol=1e-6) were 3.110, 2.312, 1.685 and 1.478 seconds at 1/2/4/8 workers. Relative to the sequential median of 2.550 s from this benchmark, speedups were 0.820/1.103/1.514/1.725 and efficiencies 82.0/55.1/37.8/21.6%. The effective Karp–Flatt fraction derived at P=2 is 0.813 (within [0,1]); using this estimate gives Amdahl projections 1.163× at P=4 and 1.195× at P=8, versus measured 1.514× and 1.725×. Gustafson illustrations are 1.560× and 2.307×. These are model illustrations from fixed-size timing, not validation of scaled workloads; the high effective fraction combines algorithm work, synchronization, allocation and measurement overhead. Raw runs and summary are under `results/threadpool/20261222T231316Z/`.
+
+### 4.4 Memory and locality
 
 `results/memory/` and `plots/memory/` contain three-trial standalone CSR locality, false-sharing and synchronization experiments. Shuffled traversal was 4.48×, 3.44× and 5.50× slower than ordered traversal for 100 MiB, 500 MiB and full inputs respectively. The padded false-sharing layout had higher measured update throughput than packed counters at 1/2/4/8 threads. Barrier and reduction microbenchmark costs increased with thread count. These are isolated microbenchmarks, not direct PageRank speedups.
 
-The full graph profile reports median wall time 39.56 s and peak RSS 377.72 MiB for its profiled operation. The profile metadata identifies `/usr/bin/time`; cache references, cache misses, cycles and instructions are blank. The repository explicitly says hardware `perf` counters were unavailable. Therefore these results support time/RSS and locality discussion, not measured cache-miss claims.
+The earlier full graph profile reports median wall time 39.56 s and peak RSS 377.72 MiB for its profiled operation; its metadata identifies `/usr/bin/time`, and cache references/misses are blank. For this verification, `perf` was unavailable (`command -v perf` returned no executable), so gprof was used on the 100 MiB sequential workload. The profile shows `ComputePageRank` as the largest sampled function (49.78%) and graph loading at 16.74%; it measures sampled CPU time and call counts, not cache misses. The profile and command output are preserved in `results/memory/gprof/20261223/`. No cache-counter claim is made.
 
 ![CSR locality, false sharing and synchronization plots are stored in the memory plot directory.](../plots/memory/csr_locality.png)
 
@@ -81,11 +98,11 @@ The full graph profile reports median wall time 39.56 s and peak RSS 377.72 MiB 
 
 ### 5.1 Partitioning and communication
 
-MPI divides destination vertices into contiguous half-open ranges. Each rank stores incoming CSR rows for its owned destinations, with source IDs retained globally. Remote source dependencies form a unique ghost list with owner and out-degree metadata. A setup exchange builds request plans using collectives; each iteration posts `MPI_Irecv`/`MPI_Isend`, computes local contributions that do not require ghost values, calls `MPI_Waitall`, completes updates, and uses `MPI_Allreduce` for global error and dangling mass. Each process loads the full graph before extracting its local partition, so graph-loading memory is replicated across ranks.
+MPI divides destination vertices into contiguous half-open ranges chosen at cumulative incoming-edge targets. Rank 0 alone loads the full graph, constructs the local incoming-CSR partitions and sends each process only its own rows, out-degrees, ownership map and ghost metadata. Each rank retains source IDs globally; remote dependencies form a unique ghost list with owner and out-degree metadata. A setup exchange builds request plans using collectives; each iteration posts `MPI_Irecv`/`MPI_Isend`, computes local contributions that do not require ghost values, calls `MPI_Waitall`, completes updates, and uses `MPI_Allreduce` for global error and dangling mass. Rank 0 temporarily holds the full graph and all partition payloads during distribution; root memory can still be limiting, but full graph loading is no longer replicated P times.
 
 ![Existing MPI data-flow diagram.](phase2/figures/phase2_dataflow.png)
 
-**Figure 3.** MPI graph preparation and iteration data flow from `report/phase2/figures/phase2_dataflow.png`. It shows replicated loading, local partition extraction, ghost exchange and global reductions.
+**Figure 3.** Historic MPI data-flow figure from `report/phase2/figures/phase2_dataflow.png`; it depicts the earlier replicated-loading prototype. Current rank-0 distribution and edge-balanced boundaries are described above.
 
 ### 5.2 Strong scaling
 
@@ -100,19 +117,32 @@ The historical strong-scaling experiment uses the same 100 MiB prefix, three mea
 
 The MPI P=8 configuration was explicitly skipped by the runner’s memory guard; it has no runtime value. At P=4, reported incoming-edge balance ranged from 16,342 to 6,710,864 edges across ranks and communication occupied about 64% of MPI solver time. This imbalance limits interpretation of the speedup.
 
+The historical table above describes the earlier replicated-loading/equal-vertex implementation. A new three-run experiment after root-only graph loading and edge-balanced partitioning used the same 100 MiB prefix, d=.85, tolerance 1e-6 and 29 iterations; each run verified against Sequential. Raw logs and medians are in `results/phase2/scaling/edgebalanced_100mb_20261223/`.
+
+| MPI processes | Median solver s | Min–max s | Speedup vs P=1 | Efficiency | Edges/rank min–max | Max rank error |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1.452 | 1.357–1.482 | 1.000 | 100.0% | 8,015,157–8,015,157 | 0 |
+| 2 | 1.190 | 1.111–1.420 | 1.219 | 61.0% | 4,007,578–4,007,579 | 7.32e-17 |
+| 4 | 1.093 | 0.906–1.193 | 1.328 | 33.2% | 2,003,634–2,003,944 | 2.57e-15 |
+| 8 | 0.941 | 0.826–1.076 | 1.543 | 19.3% | 1,001,778–1,002,048 | 2.81e-15 |
+
+These P=8 measurements close the earlier memory-guard gap for the 100 MiB sample. They are still single-host process scaling. Speedup is sublinear: the global two-double reduction, ghost exchange, barriers and contention consume a growing share as local edge work shrinks. The new edge-balanced P=4 partition reduces the edge range to about 310 records rather than the multi-million-record spread in the historical equal-vertex run. The old and new values remain distinct; historical data were not overwritten.
+
 ![Strong-scaling runtime plot.](../plots/phase2/scaling/strong/20261212T104328Z/strong_runtime.png)
 
-**Figure 4.** Strong-scaling solver medians. No MPI P=8 measurement is represented.
+**Figure 4.** Historical strong-scaling comparison; this plot predates the updated edge-balanced MPI P=8 measurements reported in Table 5.
 
 ### 5.3 Weak scaling and communication experiments
 
-Weak-scaling inputs are nested induced subgraphs over vertex-ID prefixes, retaining an edge only when both endpoints are in the prefix. They are not independent shards. Edges per process are approximately two million at P=1/2/4, but vertices per process and graph density change; the P=8 workload was generated but execution was skipped by the memory guard. Median solver times are 0.1512, 0.1614 and 0.3103 s at P=1/2/4, producing weak efficiency 100%, 93.7%, and 48.7%. The report records filtered boundary edges and notes the workload limitation.
+Weak-scaling inputs are nested induced subgraphs over vertex-ID prefixes, retaining an edge only when both endpoints are in the prefix. They are not independent shards. The documented target is about two million retained edges per rank, while vertices per process and graph density change. A new three-run P=1/2/4/8 run completed with matching sequential outputs. Medians are 0.1610, 0.1773, 0.4151 and 1.4800 s, corresponding to weak efficiencies of 100.0%, 90.8%, 38.8% and 10.9%. The P=4 and especially P=8 runtimes rise as prefixes grow and message/collective costs increase; these results do not demonstrate ideal weak scaling. Raw logs and summaries are under `results/phase2/scaling/weak_edgebalanced_20261223/`.
 
-The ping-pong benchmark records 1,000 samples per message size. Median effective bandwidth peaks at 13.22 GB/s for 256 KiB and is 8.75 GB/s at 1 MiB. One-way latency is estimated as half round-trip time and is noisy for small messages. A repeated blocking/nonblocking comparison has 500 samples per mode at 16, 64 and 256 KiB; medians are respectively 1.159/1.161 ms, 1.166/1.163 ms and 1.188/1.186 ms. The measurements do not show a consistent nonblocking runtime advantage. Communication microbenchmarks were collected in a shared Codespaces environment, distinct from the WSL2 scaling host.
+The ping-pong benchmark records 1,000 samples per message size. Median effective bandwidth peaks at 13.22 GB/s for 256 KiB and is 8.75 GB/s at 1 MiB. A new RTT plot marks 1 KiB and smaller messages as latency-sensitive, the measured transition interval from 4–16 KiB, and 16 KiB and larger as bandwidth-sensitive; these are descriptive regions, not hardware thresholds. Native ghost messages contain eight bytes per requested rank value and have data-dependent sizes. The new 100 MiB P=4 one-update run reported a maximum peer message of 673,200 bytes (84,150 values); the all-reduce of L1 error and dangling mass carries 16 data bytes per rank. This halo payload lies between the 256 KiB and 1 MiB ping-pong points. One-way latency is estimated as half round-trip time and is noisy for small messages.
+
+A repeated blocking/nonblocking comparison has 500 samples per mode at 16, 64 and 256 KiB; medians are respectively 1.159/1.161 ms, 1.166/1.163 ms and 1.188/1.186 ms. A descriptive overlap estimate subtracts median nonblocking residual `MPI_Waitall` time from the blocking `MPI_Sendrecv` communication median: 1.20 µs (27.4%), 2.33 µs (26.2%) and 1.33 µs (4.6%) respectively. This difference estimates potentially hidden time; it is not a direct measurement because the blocking and nonblocking paths have different timing scopes. Total runtimes were nearly equal, so the measurements do not establish a consistent nonblocking speedup. The new chart and estimate are under `results/phase2/communication/analysis_20261223/`. These microbenchmarks were collected in shared Codespaces, distinct from the WSL2 scaling host.
 
 ![Weak-scaling runtime plot.](../plots/phase2/scaling/weak/20261212T105428Z/weak_runtime.png)
 
-**Figure 5.** Weak-scaling solver medians for measured P=1/2/4 configurations; P=8 is skipped.
+**Figure 5.** Historical weak-scaling plot for P=1/2/4. New three-run P=1/2/4/8 results are reported in Table 6 and the 2026-12-23 result directory.
 
 ## 6. Phase 3 — Hadoop Streaming
 
@@ -126,11 +156,15 @@ Because a Hadoop reducer sees only its key partition, reducer-local dangling mas
 
 Historical local comparison evidence (`results/phase3/runtime/`) records one update from uniform rank, `d=.85`, 4,847,571 logical vertices, Hadoop 3.4.2 LocalJobRunner, two reducers and combiner off. The recorded workstation used an Intel Core i7-12650H, GCC 15.3.1/C++17, MPICH 5.0.3, Temurin 17.0.9, four OpenMP threads and four local MPI processes; some validation jobs overlapped. The CSV reports all-vertex maximum absolute differences against Sequential of `2.37e-20`, `1.25e-18`, and `1.09e-17` for 100 MiB, 500 MiB and full inputs; rank sums are approximately one. These are historical results. In the current environment the repository-pinned Hadoop 3.4.2 LocalJobRunner and Java 17 were configured locally, and the existing two-test integration suite passed (fresh log in the evidence index).
 
-| Input | Serial s | OpenMP 4 s | MPI 4 s | Hadoop s | Rank sum |
-|---|---:|---:|---:|---:|---:|
-| 100 MiB prefix | 0.108 | 0.089 | 0.028623 | 47.450664 | 0.99999999989743033 |
-| 500 MiB prefix | 0.303 | 0.201 | 0.060676 | 160.377754 | 0.99999999993555238 |
-| Full cleaned graph | 0.662 | 0.423 | 0.139459 | 276.619026 | 1.0000000000006474 |
+| Input | Serial s | OpenMP 4 s | ThreadPool 4 s | MPI 4 s | Hadoop s | Rank sum |
+|---|---:|---:|---:|---:|---:|---:|
+| 100 MiB prefix | 0.108 | 0.089 | 0.0826* | 0.028623 | 47.450664 | 0.99999999989743033 |
+| 500 MiB prefix | 0.303 | 0.201 | Not measured | 0.060676 | 160.377754 | 0.99999999993555238 |
+| Full cleaned graph | 0.662 | 0.423 | Not measured | 0.139459 | 276.619026 | 1.0000000000006474 |
+
+`*` The 100 MiB thread-pool one-update value is a newly executed three-run median (runs and rank exports at `results/phase3/runtime/threadpool_100mb/`). Serial and OpenMP in that fresh one-update run had medians 0.120 and 0.082 s. The other columns are the historical single-run Phase 3 values from `results/phase3/runtime/comparison.csv`; the ThreadPool column is unavailable for 500 MiB/full graph rather than estimated.
+
+The one-update cross-model rank check uses the same 100 MiB input, `d=.85` and a single update from uniform ranks. The new native exporter checks every OpenMP and ThreadPool vertex against Sequential; MPI's `--verify` compares every output vertex against Sequential; the historical Hadoop verifier did the same. Maximum absolute errors are `2.24e-17` (OpenMP), `2.24e-17` (ThreadPool), `7.66e-18` (MPI), and `2.37e-20` (Hadoop). The evidence summary is `results/phase3/runtime/crossmodel_100mb/validation_summary.csv`. These are separate executions against the same Sequential reference, not a claim that one cluster job emitted all outputs.
 
 The native times are solver timers; Hadoop includes JVM launch, job scheduling, streaming processes, shuffle and output writing. Conversion, input inspection, upload and result verification are excluded. These unlike timing boundaries and LocalJobRunner execution do not establish Hadoop distributed speedup. The table identifies measured one-update experiments, not multi-iteration convergence.
 
@@ -147,6 +181,8 @@ On the seven-vertex fixture, one paired local run reduced reducer input from 16 
 Existing HDFS records and screenshots show 100 MiB, 500 MiB and full cleaned files uploaded under `/sw401/phase3/input/`; the UI snapshot shows configured replication 2 and 128 MiB block size. `results/phase3/hdfs/replication_experiment.csv` reports eight blocks changing average replication 2.0→3.0 with zero under-replicated blocks in both snapshots. A DataNode UI screenshot shows three nodes in service at capture time. These establish historical HDFS operations, not a successful distributed PageRank job.
 
 The YARN screenshot shows three applications, two succeeded and one failed, and one lost node. The failure report identifies four full-graph attempts, all failed or incomplete. One latest failure had partial task counters and block-read failures. HDFS diagnostics record a degraded snapshot (one live DataNode, 32 under-replicated blocks, seven missing blocks) and later healthy recovery. A seven-vertex fixture passed after recovery. There is no successful full-graph job, full-graph post-failure correctness comparison, or complete re-replication time series. The project therefore demonstrates HDFS replication observations and a small post-recovery test, but not successful full-graph failure recovery.
+
+The current WSL session could not start or inspect Docker: the Windows Docker executable is visible, but WSL reports that Docker is not integrated into this distro. No new cluster job or worker-stop experiment was attempted in this session. Earlier HDFS/YARN evidence remains historical; it does not close the requirement for a successful full-graph distributed run and verified output after worker failure.
 
 ![HDFS input directory and replication settings.](../results/phase3/hdfs/screenshots/directory.png)
 
@@ -222,32 +258,32 @@ The one-update table earlier in Phase 3 reports one observation per input, Local
 | Comparison | Input and work | Workers/configuration | Evidence and interpretation |
 |---|---|---|---|
 | Phase 1 repeated runs | 100 MiB and 500 MiB ordered prefixes; converged PageRank | Sequential; OpenMP 1/2/4/8; 5 and 3 measured repetitions | Historical tables and plots in `results/performance/`; per-model medians use each phase’s solver timers. |
-| Phase 2 strong scaling | 100 MiB prefix; 29 iterations to L1 tolerance 1e-6 | Sequential; OpenMP 1/2/4/8; MPI 1/2/4 | Three-run medians on one WSL2 host. MPI P=8 skipped. Partition edge imbalance and communication cost limit scaling. |
-| Phase 2 weak scaling | Nested induced prefix subgraphs, about 2M retained edges/rank | MPI 1/2/4; P=8 skipped | P=2 remains near P=1, but P=4 time and efficiency worsen as graph prefix composition and communication change. Not independent data sharding. |
+| Phase 2 strong scaling | 100 MiB prefix; 29 iterations to L1 tolerance 1e-6 | Sequential/OpenMP 1/2/4/8 (historical); new MPI 1/2/4/8 | Three-run medians. MPI uses edge-balanced root-distributed partitions in the new run; one WSL2 host. |
+| Phase 2 weak scaling | Nested induced prefixes; 2,000,000 target edges per process; 29 iterations | MPI 1/2/4/8 | New three-run medians; P=4/P=8 efficiency falls. Prefixes are nested, not independent shards. |
 | Phase 3 comparison | 100 MiB, 500 MiB, full graph; one update from uniform rank | Native solver timers; Hadoop LocalJobRunner, 2 reducers, combiner off | One historical run per cell. Hadoop wall time includes JVM/job/shuffle; native cells do not. No speedup ratio is claimed. |
 
-The measurements show that increasing threads/processes does not guarantee proportional acceleration. Pull updates have substantial memory traffic; parallel execution adds reductions, barriers, scheduling and (for MPI) communication. MPI’s P=4 edge distribution was highly uneven, and all ranks initially held a full graph copy. Hadoop performs more orchestration and state movement than these small-input native jobs. The data do not measure a distributed Hadoop crossover or multi-node MPI behavior.
+The measurements show that increasing threads/processes does not guarantee proportional acceleration. Pull updates have substantial memory traffic; parallel execution adds reductions, barriers, scheduling and (for MPI) communication. The new P=4/P=8 MPI partitions are well balanced by edge count, but the solver still pays for halo exchanges, global reductions and one-host contention. Rank 0 temporarily holds the full graph during distribution. Hadoop performs more orchestration and state movement than these small-input native jobs. The data do not measure a distributed Hadoop crossover or multi-node MPI behavior.
 
 ## 9. Correctness and validation
 
-The latest recorded test suite results are in `evidence/verification/` and are newly executed during remediation:
+The recorded test suite results are distinguished by date and scope. Earlier Hadoop/TCP evidence is preserved in `evidence/bonus/`; new MPI and native-model verification logs are under `results/` and `evidence/verification/` as listed in the evidence index:
 
 | Test group | Latest result | Scope |
 |---|---|---|
-| Sequential/OpenMP and preprocessing | PASS; PageRank suite plus 5 preprocessing tests | `final_core_regression.log`; `final_preprocessing_tests.log` |
-| MPI partitioning and PageRank | PASS; 13/13 at P=1/2/3/4 | `final_mpi_regression.log`; one host |
+| Sequential/OpenMP, thread pool and preprocessing | PASS in the previous verified suite; PageRank suite plus 5 preprocessing tests | `evidence/verification/final_core_regression.log`; `evidence/verification/final_preprocessing_tests.log` |
+| MPI partitioning and PageRank | PASS; 13/13 at P=1/2/3/4; additional three-run P=1/2/4/8 strong/weak checks verified | `results/phase2/scaling/edgebalanced_100mb_20261223/run.log`; `results/phase2/scaling/weak_edgebalanced_20261223/run.log` |
 | Phase 3 build and pipeline | PASS; build exit status 0 and 2 pipeline tests | `evidence/verification/final_streaming_build_20261222.log`; `final_pipeline_regression.log` |
 | TCP PageRank query service | PASS; 3 loopback end-to-end tests | `final_tcp_regression.log`; tiny fixture |
 | Original PageRank Hadoop integration | PASS; 2/2 Hadoop 3.4.2 LocalJobRunner tests | `final_hadoop_pagerank_regression.log`; no cluster claim |
 | Top-k MapReduce integration | PASS; 4/4 including LocalJobRunner; expected output matched | `evidence/bonus/hadoop_streaming/final_hadoop_topk_regression.log`; verified output and counters adjacent |
 | Existing reference tests | PASS; 7/7 | `evidence/bonus/hadoop_streaming/final_reference_tests.log` |
-| Full dataset validation | NOT RUN during latest verification | Historical manifest remains; no current full scan claim |
+| Full dataset validation | NOT RUN in this final verification | Historical manifest remains; no current full scan claim |
 
-Complete outputs are in `evidence/verification/`. `hadoop_validation.csv` records all-vertex Hadoop-versus-Sequential errors; direct per-vertex errors against OpenMP/MPI were not located. `local_correctness.csv` is a superseded snapshot. Historical benchmarks are not new runs.
+Complete outputs and the timestamped logs cited above are retained. `results/phase3/runtime/hadoop_validation.csv` records all-vertex Hadoop-versus-Sequential error. The new native exporter compares every OpenMP and ThreadPool vertex against Sequential; the MPI CLI performs the same per-vertex check. These same-iteration one-update errors are summarized in `results/phase3/runtime/crossmodel_100mb/validation_summary.csv`. `local_correctness.csv` is a superseded snapshot. Historical benchmarks are not newly rerun unless explicitly identified.
 
 ## 10. Challenges, limitations and lessons
 
-The main engineering trade-off was retaining a common numerical objective while adapting data ownership and iteration boundaries. MPI loads the full graph on each process before partitioning, so memory limits skipped P=8; despite nonblocking calls, the experiment did not find a consistent blocking/nonblocking timing advantage. The measured partition edge counts differed substantially at P=4, weakening the ideal equal-work assumption. Scaling was single-host WSL2, weak-scaling inputs were nested prefixes, and communication tests used another environment. Cache counters were unavailable, so locality discussion is based on traversal/microbenchmark timings rather than hardware miss counts.
+The main engineering trade-off was retaining a common numerical objective while adapting data ownership and iteration boundaries. The earlier MPI implementation loaded the graph on every rank, had severe P=4 edge imbalance and skipped P=8. The updated driver loads on rank 0, sends edge-balanced contiguous partitions, and passes 100 MiB strong scaling at P=1/2/4/8; root-side graph-plus-partition memory remains a constraint. Weak-scaling P=4/P=8 times increase sharply under the nested-prefix workload. Despite nonblocking calls, the communication microbenchmark did not show a consistent total-runtime advantage. All MPI scaling was single-host WSL2, and communication tests used another environment. Cache counters were unavailable, so locality discussion is based on traversal and gprof timing evidence, not hardware miss counts.
 
 For Hadoop, each iteration is a separate job and full state is materialized, scanned for dangling rank and checked at the driver. Startup and shuffle costs dominate these one-update LocalJobRunner comparisons. Dependency setup required a project-local Java runtime and checksum-pinned Hadoop 3.4.2 JARs; successful local integration tests now demonstrate actual Streaming mapper/reducer execution. This does not turn LocalJobRunner into a distributed test. Four historical full-graph distributed attempts failed or remained incomplete. HDFS eventually showed healthy diagnostics after a degraded snapshot and a tiny fixture passed post-recovery, but there is no full-graph successful output or recovery correctness check.
 
@@ -255,9 +291,9 @@ The manifest’s full dataset facts and historical experiments were not recomput
 
 ## 11. Conclusion and future work
 
-All four core models and both optional extensions are implemented. Evidence includes native performance/scaling, memory/communication studies, historical HDFS/YARN observations, actual Hadoop 3.4.2 LocalJobRunner integration, and loopback TCP queries. The top-k analysis returns the expected fixture output; the PageRank LocalJobRunner suite passes 2/2, the top-k suite 4/4, and TCP tests 3/3. The central findings are that OpenMP gains depend on input size, MPI P=4 improves over MPI P=1 but remains limited by imbalance and communication, and Hadoop’s measured one-update startup/shuffle costs far exceed native solver times at the tested sizes.
+All five core execution models and both optional extensions are implemented. Evidence includes native performance/scaling, memory/communication studies, historical HDFS/YARN observations, actual Hadoop 3.4.2 LocalJobRunner integration, and loopback TCP queries. The top-k analysis returns the expected fixture output; the PageRank LocalJobRunner suite passes 2/2, the top-k suite 4/4, and TCP tests 3/3. The central findings are that OpenMP gains depend on input size, MPI P=4 improves over MPI P=1 but remains limited by imbalance and communication, and Hadoop’s measured one-update startup/shuffle costs far exceed native solver times at the tested sizes.
 
-Next work should run the full dataset validator on adequate memory, collect balanced/multi-node MPI measurements including P=8, and run the full graph on a functioning Hadoop cluster with verified post-failure output. Direct Hadoop per-vertex comparisons against OpenMP and MPI, repeated distributed timing, and a cluster-size crossover experiment would strengthen the performance conclusions. The team should also confirm administrative cover details and provide the course presentation/demo if required. None of those missing results is inferred in this report.
+Next work should run the full dataset validator on adequate memory, repeat the full-graph measurements, and run the full graph on a functioning Hadoop cluster with verified post-failure output. The one-update native exporter now compares OpenMP and ThreadPool vectors against Sequential; the MPI CLI also performs a per-vertex Sequential comparison. Hadoop's existing three-size output was checked against Sequential at the same one-update count, although a fresh all-model three-size comparison has not completed. The team should confirm administrative cover details, obtain any required dataset approval and record the presentation/demo. None of those missing results is inferred in this report.
 
 ## References
 

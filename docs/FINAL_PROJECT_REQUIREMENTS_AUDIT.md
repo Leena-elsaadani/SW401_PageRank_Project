@@ -2,9 +2,13 @@
 
 Audit date: 2026-12-22. Repository: `main` at `8f17d16`, initially clean apart from two untracked Phase 3 review documents created in the preceding authorized review. This audit created only this file and `docs/FINAL_EVIDENCE_INVENTORY.md`.
 
+> **Update (2026-12-23):** This is a historical audit snapshot. Subsequent work added the C++17 thread-pool model, OpenMP scheduling sweep, edge-balanced root-distributed MPI partitions and P=8 strong/weak measurements, and refreshed report PDFs. The official brief is present but its original pages remain unverified visually. Current status is recorded in the addendum at the end of this file and in `report/FINAL_REPORT_GAPS.md`.
+
 ## Verdict
 
 **NOT READY – MAJOR ISSUES REMAIN.** The repository contains substantial implementation and experiment evidence for Sequential/OpenMP, MPI, and local Hadoop Streaming. Phase 2 scaling data and communication experiments are comparatively well documented and honest about single-host limits. Phase 3 includes successful LocalJobRunner size comparisons, fixture checks, HDFS upload/replication records, and a failure/recovery report. However, the complete official course PDF is absent, there is no final 6–8 page all-phase report, presentation, or recording, and no successful distributed full-graph Hadoop result is documented. Phase 2 P=8 scaling was skipped. Independent reproduction here was not attempted for expensive experiments; the documented historic evidence is evaluated on its own terms.
+
+This verdict and the requirement matrix below describe the 2026-12-22 audit snapshot. The official brief is now present in the workspace, but its pages still could not be visually inspected. Current status follows in the addendum at the end of this file.
 
 ## Scope and assignment baseline
 
@@ -110,6 +114,8 @@ Phase 3 runtime CSV and screenshot match. Hadoop rank-sum/error values match the
 
 ## Current-state update — 2026-12-23
 
-This audit's main matrix and verdict are a 2026-12-22 snapshot. Later evidence changes the status of the local tests and report deliverable: the integrated report PDF now exists at `report/FINAL_INTEGRATED_REPORT.pdf` (15 pages), and current logs record preprocessing 5 tests plus wrapper suite pass, MPI P=1–4 pass, Phase 3 build/pipeline and reference tests pass, TCP loopback 3/3, original PageRank LocalJobRunner 2/2, and top-k LocalJobRunner 4/4. See `report/FINAL_EVIDENCE_INDEX.md` for commands and exact logs. Both optional bonuses are implemented; the new screenshots are inventoried as Figures 12–14 in `report/FINAL_EVIDENCE_INVENTORY.md`.
+This audit's matrix and verdict above are a 2026-12-22 snapshot. Current changes add a C++17 thread pool; an OpenMP static/dynamic/guided sweep at 4 chunks; gprof profiling; rank-0 MPI graph loading with contiguous edge-balanced partition distribution; verified 100 MiB strong and nested weak MPI runs at P=1/2/4/8; and a same-one-update native cross-model exporter. Phase 1 and Phase 2 PDFs were regenerated at 5 and 6 pages. The integrated PDF remains due for regeneration after final Markdown updates.
 
-The official course PDF is now present at the repository root but could not be previewed reliably. Exact official compliance therefore remains UNVERIFIED. LocalJobRunner success does not establish distributed Hadoop execution; no successful full-graph distributed job or full-graph recovery is available. The current PDF has 15 pages, while the user-provided transcription described a 6–8 page deliverable; because the original brief is not inspectable, page-count compliance is not claimed. No final presentation/deck/recording was located. The 2026-12-22 matrix above remains useful as a historical audit, but its dated “missing/not run” findings must be read with this update.
+The latest core wrapper suite passed and its log is `evidence/verification/task_gaps_20261223/phase1_preprocessing.log`. MPI's 13/13 tests and CLI checks passed at P=1/2/3/4; saved log is `evidence/verification/task_gaps_20261223/mpi_regression.log`. New 100 MiB strong and weak runs each have three verified repetitions at P=1/2/4/8. Both optional bonuses remain implemented; their 3/3 and 4/4 local test evidence is in existing logs/screenshots. See `report/FINAL_EVIDENCE_INDEX.md` for exact paths.
+
+The official PDF is present but could not be previewed reliably; official compliance remains UNVERIFIED. Docker is not integrated with this WSL distro, so no new real-cluster experiment ran. Historical evidence still establishes neither successful full-graph distributed Hadoop execution nor full-graph post-failure correctness. Videos/deck remain team-only work. The dated rows above remain historical and must not be read as the current P=8 or local-test verdict.

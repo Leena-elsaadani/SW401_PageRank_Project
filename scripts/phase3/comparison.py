@@ -11,9 +11,12 @@ FIELDS = ["dataset", "model", "workers", "iterations", "scope", "seconds", "rank
 MANIFEST = Path("data/phase3/manifests/dataset_manifest.csv")
 
 
-def native(data, mpi):
+def native(data, mpi, work):
     name, path = data["dataset_name"], data["relative_path"]
-    n, edges, serial, omp, s1, s2 = check_output(["build/phase3/baselines", path], text=True).split()
+    rank_dir = work / (name + "-native-ranks")
+    output = check_output(["build/phase3/native_export", path, str(rank_dir)], text=True)
+    values = dict(line.split("=", 1) for line in output.splitlines() if "=" in line)
+    n, edges = values["nodes"], values["edges"]
 
     def record(model, workers, seconds, total, count=n, size=edges):
         if count != data["logical_vertex_count"] or size != data["edge_count"]:
@@ -22,12 +25,14 @@ def native(data, mpi):
             raise ValueError("rank sum mismatch")
         return [name, model, workers, 1, "solver", seconds, total, "measured"]
 
-    yield record("Serial", 1, serial, s1)
-    yield record("OpenMP", 4, omp, s2)
+    yield record("Serial", 1, values["sequential_seconds"], values["rank_sum"])
+    yield record("OpenMP", 4, values["openmp_seconds"], values["rank_sum"])
+    yield record("ThreadPool", 4, values["threadpool_seconds"], values["rank_sum"])
     if mpi:
+        mpi_ranks = work / (name + "-mpi.tsv")
         output = check_output(["mpirun", "-np", "4", "build/phase3/mpi", "--graph", path,
                                "--damping", "0.85", "--tol", "1e-8", "--max-iter", "1",
-                               "--verify"], text=True)
+                               "--verify", "--output", str(mpi_ranks)], text=True)
         result = dict(line.split("=", 1) for line in output.splitlines() if "=" in line)
         if not float(result["max_abs_difference"]) <= 1e-12:
             raise ValueError("MPI verification failed")
@@ -91,7 +96,7 @@ def main():
             with open(path, "rb") as source:
                 if hashlib.file_digest(source, "sha256").hexdigest() != data["sha256"]:
                     raise ValueError(path)
-            writer.writerows(native(data, args.mpi))
+        writer.writerows(native(data, args.mpi, work))
             f.flush()
         for data in datasets:
             if args.local or args.hdfs:

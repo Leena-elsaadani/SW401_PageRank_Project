@@ -134,19 +134,24 @@ bars and the coefficient of variation (CV) in `summary.csv`.
 - All ranks run on **one host**. The report must call this *single-host
   multi-process scaling*, not multi-node scaling.
 
-**Memory guard.** Member 1's `BuildPartition` takes a full `sequential::Graph`,
-so for now every rank loads the whole input. The runner estimates memory as
-2.5 × input bytes × P. It skips any configuration that would leave less than
-1 GiB free and records it as `memory_skipped`, unless `--allow-low-memory` is
-given.
+**Memory guard.** Rank 0 loads the full `sequential::Graph`, builds contiguous
+edge-balanced destination partitions, and sends each rank only its local
+incoming CSR and ghost metadata. Other ranks do not read the full input. The
+runner uses `memory_factor × input bytes` as a host-wide heuristic (default
+factor 2.5) for root's graph plus temporary partition payloads. It skips a
+configuration if this estimate plus the 1 GiB reserve exceeds reported free
+memory, unless `--allow-low-memory` is given. This remains an estimate; it does
+not guarantee that every MPI or OS allocation will succeed.
 
-| Input | Size | P = 8 estimate |
+| Input | Size | Default estimate (factor 2.5) |
 |---|---|---|
-| 100 MiB sample | 104.9 MB | ≈ 2 GiB |
-| 500 MiB sample | 524 MB | ≈ 10 GiB |
-| Full graph | 1.01 GB | ≈ 19 GiB |
+| 100 MiB sample | 104.9 MB | ≈ 0.25 GiB |
+| 500 MiB sample | 524 MB | ≈ 1.22 GiB |
+| Full graph | 1.01 GB | ≈ 2.36 GiB |
 
-If rank 0 later reads and scatters partitions instead, lower `--memory-factor`.
+The process count does not multiply this host-wide estimate because one graph
+load is partitioned across ranks. Root-side temporary allocations and MPI
+buffers may still increase actual peak memory.
 
 ### Strong scaling workload
 

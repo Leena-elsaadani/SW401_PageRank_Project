@@ -10,7 +10,7 @@ The sequential graph representation is incoming-edge CSR. For an edge `u -> v`, 
 
 | Component | Responsibility | Main files |
 |---|---|---|
-| Graph partitioning and local graph preparation (Member 1) | Contiguous balanced vertex ownership; local incoming CSR rows; local out-degrees; unique remote-source (ghost) metadata | `src/mpi/partitioning/partition.h`, `partitioner.h`, `partitioner.cpp` |
+| Graph partitioning and local graph preparation (Member 1) | Edge-balanced contiguous destination ownership; local incoming CSR rows; local out-degrees; unique remote-source (ghost) metadata | `src/mpi/partitioning/partition.h`, `partitioner.h`, `partitioner.cpp` |
 | Distributed PageRank (Member 2) | Ghost exchange planning, iterative distributed PageRank, global result gathering, CLI and comparison with the Phase 1 solver | `src/mpi/pagerank/mpi_pagerank.h`, `mpi_pagerank.cpp`, `main.cpp` |
 | MPI communication experiments (Member 3) | Ping-pong latency/bandwidth and blocking/nonblocking communication comparison | `benchmarks/phase2/communication/`, `scripts/phase2/run_communication.sh` |
 | Scaling experiments | Strong and weak scaling runners, dataset generation, result analysis and plots. The repository documentation describes this workstream but does not name its owner explicitly. | `benchmarks/phase2/scaling/`, `scripts/phase2/run_scaling.sh` |
@@ -20,13 +20,13 @@ Integration is shared across these components: the MPI solver consumes Member 1'
 
 ## Partitioning interface
 
-`CalculateOwnershipRange(N, P, rank)` returns the rank's half-open contiguous interval `[local_start, local_end)`. The first `N % P` ranks own one additional vertex. Empty graphs and ranks with no vertices are supported.
+`CalculateOwnershipRange(N, P, rank)` remains the uniform-vertex helper for existing callers and tests. The production MPI driver uses `BuildEdgeBalancedBoundaries(graph, P)` and `BuildEdgeBalancedPartition(...)` to set contiguous destination boundaries at cumulative incoming-edge targets. Rows are not split, so exceptionally high-degree rows can still create imbalance. Empty graphs and empty ranges are supported.
 
 `DetermineOwnerRank(N, P, global_vertex)` maps a valid global ID to its owner. `BuildPartition(graph, P, rank)` copies only the incoming CSR rows for locally owned destination vertices. The partition keeps global source IDs in `column_indices`; row `i` corresponds to global destination `local_start + i`. `local_out_degree` follows this same local vertex order.
 
 Remote source vertices used by local rows appear once in `ghost_vertices`. Matching positions in `ghost_owner_ranks` and `ghost_out_degree` provide their owners and global out-degrees. Member 2 maps global source IDs to local or ghost slots for iteration access.
 
-The current interface receives a complete `sequential::Graph`. The MPI driver has each rank read the graph before building its partition. This keeps the partitioner independent of MPI communication, but means graph loading memory is replicated across ranks. It is an integration/resource limitation, not a missing operation in the assigned partitioner interface.
+The partition builder accepts a complete `sequential::Graph`, but the current driver loads it on rank 0 only. Rank 0 builds partitions and sends each process only its local CSR arrays, ownership boundaries and ghost metadata. Root temporarily retains the full graph and partition payloads during distribution; other ranks do not read the full input file.
 
 ## Distributed PageRank
 
@@ -46,9 +46,9 @@ Raw CSVs, summaries, and plots are under `results/phase2/communication/`.
 
 ### Scaling
 
-The repository provides strong and weak scaling runners and an analysis pipeline for MPI process counts 1, 2, 4, and 8. The current `results/phase2/scaling/` directory contains only its placeholder; no scaling run results are checked in. Scaling conclusions should be added after running those experiments on the selected host. The documented runs are single-host multi-process experiments, not multi-node scaling.
+The repository provides strong and weak scaling runners and an analysis pipeline for MPI process counts 1, 2, 4, and 8. Historical equal-vertex runs and new edge-balanced 100 MiB strong/weak experiments are preserved in `results/phase2/scaling/edgebalanced_100mb_20261223/` and `results/phase2/scaling/weak_edgebalanced_20261223/`. The new runs contain three repetitions at all four process counts, including P=8. All are single-host multi-process experiments, not multi-node scaling.
 
-The scaling guide estimates memory as approximately 2.5 times the input file size per rank, reflecting full-graph loading at every rank. It also warns that contiguous equal-vertex partitions may have unequal edge counts when graph degree distribution is skewed.
+The scaling guide estimates root-side host memory at approximately 2.5 times the input file size rather than multiplying that estimate by P. Edge-balanced contiguous partitions reduce (but cannot eliminate) unequal edge counts because a destination CSR row remains indivisible.
 
 ## Build, run, and validation
 

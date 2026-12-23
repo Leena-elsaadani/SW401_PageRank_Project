@@ -112,4 +112,13 @@ This audit is a 2026-12-22 snapshot; its statement that fresh MPI/Phase 3/Hadoop
 
 Hadoop tests used project-local Hadoop Streaming 3.4.2 artifacts with verified hashes and Java 17.0.9; `evidence/bonus/hadoop_streaming/environment_verified.txt` records provenance. They establish LocalJobRunner behavior only. The Hadoop CLI/distributed cluster tests were not run, and no successful full-graph distributed PageRank run or full-graph failure recovery is established. Both optional bonuses are implemented: TCP service 3/3 loopback tests and top-k 4/4 tests plus actual fixture output. Current final report, evidence index, and gaps status are in `report/FINAL_INTEGRATED_REPORT.md`, `report/FINAL_EVIDENCE_INDEX.md`, and `report/FINAL_REPORT_GAPS.md`.
 
-The official course PDF is now present at repository root, but could not be previewed reliably; compliance remains unverified. The integrated report PDF exists at 15 pages. No final presentation/deck/recording was located.
+The official course PDF is now present at repository root, but could not be previewed reliably; compliance remains unverified. At the time of this audit addendum, an earlier integrated PDF existed at 15 pages. No final presentation/deck/recording was located.
+
+### Implementation and experiments added after the audit
+
+- `src/threadpool/` adds a persistent C++17 worker pool and PageRank; 100 MiB converged runs are under `results/threadpool/20261222T231316Z/`.
+- OpenMP now supports static, dynamic and guided runtime schedules with positive chunks. `results/openmp_scheduling/combined_100mb_three_runs/` has 3+ runs for each schedule/chunk case.
+- `perf` was unavailable. `results/memory/gprof/20261223/` records a 100 MiB gprof run; gprof does not report cache misses.
+- MPI rank 0 now loads the graph and distributes edge-balanced contiguous destination partitions. New three-run strong/weak P=1/2/4/8 measurements are in `results/phase2/scaling/edgebalanced_100mb_20261223/` and `results/phase2/scaling/weak_edgebalanced_20261223/`.
+- The one-update native exporter checks OpenMP and ThreadPool per-vertex vectors against Sequential; MPI `--verify` and historical Hadoop validation use the same Sequential reference. Summary is `results/phase3/runtime/crossmodel_100mb/validation_summary.csv`.
+- Phase 1 and Phase 2 PDFs were regenerated at 5 and 6 pages. The integrated PDF was subsequently regenerated at 16 pages from the latest Markdown; all 16 renderer previews were inspected. WSL Docker integration is unavailable, so no new distributed Hadoop/failure experiment was run.

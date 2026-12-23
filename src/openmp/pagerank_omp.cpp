@@ -14,7 +14,9 @@ PageRankResult ComputePageRankOpenMP(const sequential::Graph& graph,
                                      double damping_factor,
                                      double tolerance,
                                      int max_iterations,
-                                     int num_threads) {
+                                     int num_threads,
+                                     ScheduleType schedule,
+                                     int chunk_size) {
     PageRankResult result;
     const std::size_t node_count = graph.NumNodes();
     if (node_count == 0) {
@@ -33,6 +35,14 @@ PageRankResult ComputePageRankOpenMP(const sequential::Graph& graph,
     if (num_threads <= 0) {
         throw std::invalid_argument("Thread count must be positive.");
     }
+    if (chunk_size < 0 || (schedule != ScheduleType::Static && chunk_size == 0)) {
+        throw std::invalid_argument("Dynamic/guided schedules need a positive chunk size; chunk size cannot be negative.");
+    }
+
+    omp_sched_t omp_schedule = omp_sched_static;
+    if (schedule == ScheduleType::Dynamic) omp_schedule = omp_sched_dynamic;
+    else if (schedule == ScheduleType::Guided) omp_schedule = omp_sched_guided;
+    omp_set_schedule(omp_schedule, chunk_size);
 
     const double base_rank = (1.0 - damping_factor) / static_cast<double>(node_count);
     std::vector<double> previous(node_count, 1.0 / static_cast<double>(node_count));
@@ -42,7 +52,7 @@ PageRankResult ComputePageRankOpenMP(const sequential::Graph& graph,
 
     for (int iteration = 1; iteration <= max_iterations; ++iteration) {
         double dangling_rank = 0.0;
-#pragma omp parallel for reduction(+ : dangling_rank) num_threads(num_threads)
+#pragma omp parallel for reduction(+ : dangling_rank) num_threads(num_threads) schedule(runtime)
         for (std::size_t node = 0; node < node_count; ++node) {
             if (graph.OutDegree()[node] == 0) {
                 dangling_rank += previous[node];
@@ -53,7 +63,7 @@ PageRankResult ComputePageRankOpenMP(const sequential::Graph& graph,
 
 #pragma omp parallel num_threads(num_threads)
         {
-#pragma omp for nowait
+#pragma omp for nowait schedule(runtime)
             for (std::size_t node = 0; node < node_count; ++node) {
                 double incoming_sum = 0.0;
                 const std::size_t begin = graph.RowOffsets()[node];
@@ -71,7 +81,7 @@ PageRankResult ComputePageRankOpenMP(const sequential::Graph& graph,
         }
 
         double error = 0.0;
-#pragma omp parallel for reduction(+ : error) num_threads(num_threads)
+#pragma omp parallel for reduction(+ : error) num_threads(num_threads) schedule(runtime)
         for (std::size_t node = 0; node < node_count; ++node) {
             error += std::abs(current[node] - previous[node]);
         }

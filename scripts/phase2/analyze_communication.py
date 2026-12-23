@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import csv
+import argparse
 import statistics
 from collections import defaultdict
 from pathlib import Path
@@ -9,7 +10,8 @@ import matplotlib.pyplot as plt
 
 
 ROOT = Path(__file__).resolve().parents[2]
-RESULTS = ROOT / "results" / "phase2" / "communication"
+SOURCE_RESULTS = ROOT / "results" / "phase2" / "communication"
+RESULTS = SOURCE_RESULTS
 
 
 def read_csv(path):
@@ -30,7 +32,7 @@ def percentile(values, percentage):
 
 
 def analyze_ping_pong():
-    rows = read_csv(RESULTS / "ping_pong.csv")
+    rows = read_csv(SOURCE_RESULTS / "ping_pong.csv")
     grouped = defaultdict(lambda: defaultdict(list))
 
     for row in rows:
@@ -95,11 +97,40 @@ def analyze_ping_pong():
     plt.savefig(RESULTS / "ping_pong_bandwidth.png", dpi=200)
     plt.close()
 
+    # One report-ready view that separates the small-message latency region
+    # from the larger-message bandwidth region. Zero-byte measurements remain
+    # in the CSV/table but are omitted on the logarithmic x-axis.
+    nonzero = [i for i, size in enumerate(sizes) if size > 0]
+    x_sizes = [sizes[i] for i in nonzero]
+    rtt_us = [median(grouped[sizes[i]]["round_trip_seconds"]) * 1e6 for i in nonzero]
+    bw_gbs = [median(grouped[sizes[i]]["effective_bandwidth_bytes_per_second"]) / 1e9
+              for i in nonzero]
+    figure, left = plt.subplots(figsize=(8.4, 4.8))
+    left.axvspan(1, 1024, color="#dceaf7", alpha=0.75, label="Latency-sensitive (≤1 KiB)")
+    left.axvspan(16384, max(x_sizes), color="#e4f2df", alpha=0.65,
+                 label="Bandwidth-sensitive (≥16 KiB)")
+    left.plot(x_sizes, rtt_us, marker="o", color="#1f4e79", label="Round-trip time")
+    left.set_xscale("log", base=2)
+    left.set_xlabel("Message size (bytes; log₂ scale)")
+    left.set_ylabel("Median round-trip time (µs)")
+    left.grid(True, which="both", alpha=0.25)
+    right = left.twinx()
+    right.plot(x_sizes, bw_gbs, marker="s", linestyle="--", color="#b04a3a",
+               label="Effective bandwidth")
+    right.set_ylabel("Effective bandwidth (GB/s)")
+    lines, labels = left.get_legend_handles_labels()
+    lines2, labels2 = right.get_legend_handles_labels()
+    left.legend(lines + lines2, labels + labels2, loc="upper left", fontsize=8)
+    left.set_title("MPI ping-pong: latency and bandwidth regions")
+    figure.tight_layout()
+    figure.savefig(RESULTS / "ping_pong_regions.png", dpi=200)
+    plt.close(figure)
+
     print(f"Ping-pong summary: {output}")
 
 
 def analyze_overlap(input_name, summary_name, plot_name=None):
-    path = RESULTS / input_name
+    path = SOURCE_RESULTS / input_name
     if not path.exists():
         print(f"Skipping missing file: {path}")
         return
@@ -195,7 +226,42 @@ def analyze_overlap(input_name, summary_name, plot_name=None):
     print(f"Overlap summary: {output}")
 
 
+def analyze_hidden_communication():
+    rows = read_csv(SOURCE_RESULTS / "overlap_repeat.csv")
+    grouped = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
+    for row in rows:
+        if row["communication_only_seconds"]:
+            grouped[int(row["message_bytes"])][row["mode"]]["blocking_communication"].append(
+                float(row["communication_only_seconds"]))
+        if row["wait_seconds"]:
+            grouped[int(row["message_bytes"])][row["mode"]]["nonblocking_wait"].append(
+                float(row["wait_seconds"]))
+    output = RESULTS / "overlap_hidden_estimate.csv"
+    with output.open("w", newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["message_bytes", "blocking_communication_median_s", "nonblocking_wait_median_s",
+                         "estimated_hidden_s", "estimated_hidden_fraction", "interpretation"])
+        for size in sorted(grouped):
+            blocking = grouped[size]["blocking"]["blocking_communication"]
+            wait = grouped[size]["nonblocking"]["nonblocking_wait"]
+            if not blocking or not wait:
+                continue
+            base = median(blocking)
+            residual = median(wait)
+            hidden = max(0.0, base - residual)
+            writer.writerow([size, base, residual, hidden, hidden / base if base else "",
+                             "estimate: blocking Sendrecv communication median minus nonblocking residual wait"])
+    print(f"Overlap estimate: {output}")
+
+
 def main():
+    global RESULTS
+    parser = argparse.ArgumentParser(description="Analyze preserved MPI communication CSV evidence.")
+    parser.add_argument("--output-dir", type=Path,
+                        help="new output directory; defaults to the historical communication directory")
+    args = parser.parse_args()
+    if args.output_dir:
+        RESULTS = args.output_dir.resolve()
     RESULTS.mkdir(parents=True, exist_ok=True)
 
     analyze_ping_pong()
@@ -210,13 +276,17 @@ def main():
         "overlap_repeat.csv",
         "overlap_repeat_summary.csv",
     )
+    analyze_hidden_communication()
 
     print("\nAnalysis complete. Generated files:")
     for path in sorted(RESULTS.glob("*summary.csv")):
         print(f"  {path.name}")
+    if (RESULTS / "overlap_hidden_estimate.csv").exists():
+        print("  overlap_hidden_estimate.csv")
     for name in (
         "ping_pong_latency.png",
         "ping_pong_bandwidth.png",
+        "ping_pong_regions.png",
         "overlap_comparison.png",
     ):
         path = RESULTS / name

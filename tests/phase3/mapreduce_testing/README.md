@@ -11,9 +11,13 @@ Run on Windows from the repository root with:
 python -m unittest discover -s tests/phase3/mapreduce_testing -p "test_*.py" -v
 ```
 
-The current checkout has no mapper, reducer, Combiner, job driver, or local
-Streaming-style launcher. Consequently these tests do **not** claim to test
-production mapper/reducer behavior. Local pipeline, mapper, reducer, and
-Combiner validation are blocked until Member 4 supplies the implementation
-paths and interface described in
-`report/phase3_member2_interface_checklist.md`.
+These tests are an independent reference-model suite; they do **not** test
+production mapper/reducer behavior. The former handoff statement that
+production components were absent reflects the checkout inspected by Member 2
+and is retained in that historical report. The
+production Streaming implementation and local launcher were added later.
+Current production pipeline tests are in `tests/phase3/streaming/`, and the
+PageRank and top-k LocalJobRunner results are logged under
+`evidence/bonus/hadoop_streaming/`. The latest 7/7 reference result is
+`evidence/bonus/hadoop_streaming/final_reference_tests.log`; current scope and
+limitations are summarized in `report/FINAL_EVIDENCE_INDEX.md`.

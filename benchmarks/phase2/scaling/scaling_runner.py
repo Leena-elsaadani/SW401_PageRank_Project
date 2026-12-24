@@ -462,9 +462,10 @@ def plan_configs(args: argparse.Namespace, datasets: list[Dataset]) -> list[Conf
 
 
 def memory_estimate(config: Config, factor: float) -> int:
-    # With the agreed partitioner every MPI rank builds the full sequential::Graph
-    # before extracting its partition, so memory grows with P. Heuristic only.
-    return int(config.dataset.bytes * factor * config.processes)
+    # Rank 0 loads the full graph and temporarily keeps all local partition
+    # payloads while distributing them. Other ranks receive only their local
+    # partition, so host-wide memory no longer multiplies by process count.
+    return int(config.dataset.bytes * factor)
 
 
 def detect_toolchain(args: argparse.Namespace) -> dict[str, str]:

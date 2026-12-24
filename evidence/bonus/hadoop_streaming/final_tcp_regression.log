@@ -1,0 +1,8 @@
+test_end_to_end_query_uses_computed_rank (test_query_service.QueryServiceTests.test_end_to_end_query_uses_computed_rank) ... ok
+test_incomplete_request_times_out_safely (test_query_service.QueryServiceTests.test_incomplete_request_times_out_safely) ... ok
+test_malformed_and_unavailable_requests (test_query_service.QueryServiceTests.test_malformed_and_unavailable_requests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 11.511s
+
+OK

@@ -10,6 +10,7 @@
 #include <sys/resource.h>
 
 #include <algorithm>
+#include <climits>
 #include <cmath>
 #include <cstdint>
 #include <cstdlib>
@@ -85,14 +86,6 @@ ProgramOptions ParseArgs(int argc, char* argv[]) {
     return options;
 }
 
-// True on every rank only if ok is true on every rank.
-bool AllRanksOk(bool ok, MPI_Comm comm) {
-    int local = ok ? 1 : 0;
-    int global = 0;
-    MPI_Allreduce(&local, &global, 1, MPI_INT, MPI_MIN, comm);
-    return global == 1;
-}
-
 double MaxAcrossRanks(double value, MPI_Comm comm) {
     double result = 0.0;
     MPI_Allreduce(&value, &result, 1, MPI_DOUBLE, MPI_MAX, comm);
@@ -103,6 +96,62 @@ long PeakRssKib() {
     rusage usage{};
     getrusage(RUSAGE_SELF, &usage);
     return usage.ru_maxrss;  // KiB on Linux
+}
+
+int CheckedMpiCount(std::size_t count) {
+    if (count > static_cast<std::size_t>(INT_MAX))
+        throw std::overflow_error("partition payload exceeds MPI's int count limit");
+    return static_cast<int>(count);
+}
+
+void SendPartition(const sw401::mpi::Partition& p, int target, MPI_Comm comm) {
+    const std::uint64_t header[] = {p.global_node_count, p.local_start, p.local_end,
+        p.row_offsets.size(), p.column_indices.size(), p.local_out_degree.size(),
+        p.ghost_vertices.size(), p.ownership_boundaries.size()};
+    MPI_Send(header, 8, MPI_UINT64_T, target, 710, comm);
+    auto send_u64 = [&](const auto& values, int tag) {
+        std::vector<std::uint64_t> converted(values.begin(), values.end());
+        MPI_Send(converted.data(), CheckedMpiCount(converted.size()), MPI_UINT64_T, target, tag, comm);
+    };
+    auto send_int = [&](const std::vector<int>& values, int tag) {
+        MPI_Send(values.data(), CheckedMpiCount(values.size()), MPI_INT, target, tag, comm);
+    };
+    send_u64(p.ownership_boundaries, 711);
+    send_u64(p.row_offsets, 712);
+    send_int(p.column_indices, 713);
+    send_int(p.local_out_degree, 714);
+    send_int(p.ghost_vertices, 715);
+    send_int(p.ghost_owner_ranks, 716);
+    send_int(p.ghost_out_degree, 717);
+}
+
+sw401::mpi::Partition ReceivePartition(int rank, int size, MPI_Comm comm) {
+    std::uint64_t header[8]{};
+    MPI_Recv(header, 8, MPI_UINT64_T, 0, 710, comm, MPI_STATUS_IGNORE);
+    sw401::mpi::Partition p;
+    p.rank = rank;
+    p.process_count = size;
+    p.global_node_count = static_cast<std::size_t>(header[0]);
+    p.local_start = static_cast<std::size_t>(header[1]);
+    p.local_end = static_cast<std::size_t>(header[2]);
+    const auto receive_u64 = [&](std::vector<std::size_t>& values, std::uint64_t count, int tag) {
+        values.resize(static_cast<std::size_t>(count));
+        std::vector<std::uint64_t> converted(values.size());
+        MPI_Recv(converted.data(), CheckedMpiCount(converted.size()), MPI_UINT64_T, 0, tag, comm, MPI_STATUS_IGNORE);
+        std::copy(converted.begin(), converted.end(), values.begin());
+    };
+    const auto receive_int = [&](std::vector<int>& values, std::uint64_t count, int tag) {
+        values.resize(static_cast<std::size_t>(count));
+        MPI_Recv(values.data(), CheckedMpiCount(values.size()), MPI_INT, 0, tag, comm, MPI_STATUS_IGNORE);
+    };
+    receive_u64(p.ownership_boundaries, header[7], 711);
+    receive_u64(p.row_offsets, header[3], 712);
+    receive_int(p.column_indices, header[4], 713);
+    receive_int(p.local_out_degree, header[5], 714);
+    receive_int(p.ghost_vertices, header[6], 715);
+    receive_int(p.ghost_owner_ranks, header[6], 716);
+    receive_int(p.ghost_out_degree, header[6], 717);
+    return p;
 }
 
 }  // namespace
@@ -130,36 +179,55 @@ int main(int argc, char* argv[]) {
         return 0;
     }
 
-    // Load: Member 1's BuildPartition takes a full sequential::Graph, so each
-    // rank reads the input file (see README memory note).
+    // Rank 0 alone parses the graph and distributes each rank's edge-balanced
+    // local incoming-CSR partition. Other ranks never load the source file.
     sw401::sequential::Graph graph;
     std::string failure;
     double phase_start = MPI_Wtime();
-    try {
-        graph.LoadFromEdgeList(options.graph_path);
-    } catch (const std::exception& error) {
-        failure = error.what();
+    if (root) {
+        try { graph.LoadFromEdgeList(options.graph_path); }
+        catch (const std::exception& error) { failure = error.what(); }
     }
-    if (!AllRanksOk(failure.empty(), comm)) {
-        if (!failure.empty()) std::cerr << "Error (rank " << rank << "): " << failure << '\n';
+    int load_ok = root && failure.empty() ? 1 : (root ? 0 : 0);
+    MPI_Bcast(&load_ok, 1, MPI_INT, 0, comm);
+    if (!load_ok) {
+        if (root) std::cerr << "Error loading graph: " << failure << '\n';
         MPI_Finalize();
         return 1;
     }
-    const double load_seconds = MaxAcrossRanks(MPI_Wtime() - phase_start, comm);
-    const std::size_t node_count = graph.NumNodes();
-    const std::size_t edge_count = graph.NumEdges();
+    const double load_seconds_local = MPI_Wtime() - phase_start;
+    std::uint64_t graph_sizes[2] = {root ? graph.NumNodes() : 0, root ? graph.NumEdges() : 0};
+    MPI_Bcast(graph_sizes, 2, MPI_UINT64_T, 0, comm);
+    const double load_seconds = load_seconds_local;
+    const std::size_t node_count = static_cast<std::size_t>(graph_sizes[0]);
+    const std::size_t edge_count = static_cast<std::size_t>(graph_sizes[1]);
 
     phase_start = MPI_Wtime();
     sw401::mpi::Partition partition;
-    try {
-        partition = sw401::mpi::BuildPartition(graph, size, rank);
-    } catch (const std::exception& error) {
-        failure = error.what();
+    std::vector<sw401::mpi::Partition> root_partitions;
+    int partition_ok = 1;
+    if (root) {
+        try {
+            const auto boundaries = sw401::mpi::BuildEdgeBalancedBoundaries(graph, size);
+            root_partitions.reserve(static_cast<std::size_t>(size));
+            for (int target = 0; target < size; ++target)
+                root_partitions.push_back(sw401::mpi::BuildEdgeBalancedPartition(graph, boundaries, target));
+        } catch (const std::exception& error) {
+            failure = error.what();
+            partition_ok = 0;
+        }
     }
-    if (!AllRanksOk(failure.empty(), comm)) {
-        if (!failure.empty()) std::cerr << "Error (rank " << rank << "): " << failure << '\n';
+    MPI_Bcast(&partition_ok, 1, MPI_INT, 0, comm);
+    if (!partition_ok) {
+        if (root) std::cerr << "Error partitioning graph: " << failure << '\n';
         MPI_Finalize();
         return 1;
+    }
+    if (root) {
+        partition = std::move(root_partitions[0]);
+        for (int target = 1; target < size; ++target) SendPartition(root_partitions[target], target, comm);
+    } else {
+        partition = ReceivePartition(rank, size, comm);
     }
     const double partition_seconds = MaxAcrossRanks(MPI_Wtime() - phase_start, comm);
     if (!(options.verify && root)) {
@@ -186,6 +254,12 @@ int main(int argc, char* argv[]) {
     MPI_Reduce(&local_edges, &edges_min, 1, MPI_UINT64_T, MPI_MIN, 0, comm);
     MPI_Reduce(&local_edges, &edges_max, 1, MPI_UINT64_T, MPI_MAX, 0, comm);
     MPI_Reduce(&local_ghosts, &ghosts_total, 1, MPI_UINT64_T, MPI_SUM, 0, comm);
+    std::vector<std::uint64_t> ghosts_per_owner(static_cast<std::size_t>(size), 0);
+    for (int owner : partition.ghost_owner_ranks) ++ghosts_per_owner[static_cast<std::size_t>(owner)];
+    const std::uint64_t local_max_peer_ghosts = ghosts_per_owner.empty()
+        ? 0 : *std::max_element(ghosts_per_owner.begin(), ghosts_per_owner.end());
+    std::uint64_t max_peer_ghosts = 0;
+    MPI_Reduce(&local_max_peer_ghosts, &max_peer_ghosts, 1, MPI_UINT64_T, MPI_MAX, 0, comm);
 
     // Optional reference check on rank 0, after (and outside) the timed loop.
     double max_abs_difference = 0.0;
@@ -224,6 +298,9 @@ int main(int argc, char* argv[]) {
                   << "local_edges_min=" << edges_min << '\n'
                   << "local_edges_max=" << edges_max << '\n'
                   << "ghost_vertices_total=" << ghosts_total << '\n'
+                  << "max_ghost_peer_values=" << max_peer_ghosts << '\n'
+                  << "max_ghost_peer_message_bytes=" << max_peer_ghosts * sizeof(double) << '\n'
+                  << "allreduce_error_dangling_payload_bytes=16\n"
                   << "peak_rss_kib=" << peak_rss << '\n';
         if (options.verify) {
             std::cout << "max_abs_difference=" << max_abs_difference << '\n';

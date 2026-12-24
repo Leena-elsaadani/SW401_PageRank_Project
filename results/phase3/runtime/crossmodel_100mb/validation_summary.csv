@@ -1,0 +1,6 @@
+model,worker_count,iterations,comparison_reference,max_abs_difference,source
+Sequential,1,1,self,0,results/phase3/runtime/threadpool_100mb/run1/ranks/sequential.tsv
+OpenMP,4,1,Sequential,2.244467903634445e-17,results/phase3/runtime/threadpool_100mb/run1/native_export.log
+ThreadPool,4,1,Sequential,2.244467903634445e-17,results/phase3/runtime/threadpool_100mb/run1/native_export.log
+MPI,4,1,Sequential,7.660565974967892e-18,results/phase3/runtime/crossmodel_100mb/mpi_one_update.log
+Hadoop LocalJobRunner,2 reducers,1,Sequential,2.3716922523120409e-20,results/phase3/runtime/hadoop_validation.csv

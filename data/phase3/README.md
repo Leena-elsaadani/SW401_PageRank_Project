@@ -15,9 +15,12 @@ each Phase 3 edge-list input.
 - `data/processed/livejournal_clean.txt` contains all cleaned edge records and
   is the full dataset input. The raw source is not duplicated in Phase 3.
 
-`preprocessing/preprocess.py` skips blank/comment lines, accepts records with
-two integer fields, writes each accepted source and destination pair unchanged,
-and creates the samples by reading the beginning of the cleaned file. The
+`preprocessing/preprocess.py` skips blank lines and full-line comments, accepts
+exactly two canonical nonnegative ASCII decimal IDs per record, rejects extra
+fields and malformed/out-of-range IDs with a file and line error, preserves
+each directed pair including duplicates and self-loops, and creates samples by
+reading the beginning of the cleaned file. Preprocessing writes to a temporary
+file and replaces the cleaned output only after a complete successful scan. The
 manifest values above were measured from the files currently present; they
 were not copied from the historical expected-count table.
 

@@ -80,6 +80,24 @@ void CheckExhaustiveOwnership() {
     }
 }
 
+void CheckEdgeBalancedRanges() {
+    const auto graph = MakeGraph(8, {{0,0},{1,0},{2,0},{3,0},{4,0},{5,1},{6,1},{7,2}});
+    const auto boundaries = sw401::mpi::BuildEdgeBalancedBoundaries(graph, 2);
+    Check(boundaries.size() == 3 && boundaries.front() == 0 && boundaries.back() == 8,
+          "edge-balanced boundaries must cover all destination vertices");
+    const auto first = sw401::mpi::BuildEdgeBalancedPartition(graph, boundaries, 0);
+    const auto second = sw401::mpi::BuildEdgeBalancedPartition(graph, boundaries, 1);
+    Check(first.LocalEdgeCount() == 5 && second.LocalEdgeCount() == 3,
+          "edge-balanced partition must keep whole incoming rows and balance this fixture");
+    for (int vertex = 0; vertex < 8; ++vertex) {
+        const int owner = sw401::mpi::DetermineOwnerRank(boundaries, static_cast<std::size_t>(vertex));
+        const auto& part = owner == 0 ? first : second;
+        Check(static_cast<std::size_t>(vertex) >= part.local_start &&
+              static_cast<std::size_t>(vertex) < part.local_end,
+              "edge-balanced owner lookup must match the partition range");
+    }
+}
+
 void CheckLocalRowsAndGhostConsistency(const sw401::sequential::Graph& graph,
                                        int process_count) {
     const auto& original_offsets = graph.RowOffsets();
@@ -255,6 +273,7 @@ int main() {
     try {
         CheckRanges();
         CheckExhaustiveOwnership();
+        CheckEdgeBalancedRanges();
         CheckExtractionAndGhosts();
         CheckLocalRowsAndGhostConsistency(MakeGraph(8, {{0,3},{0,4},{1,3},{3,3},{5,3},{7,1}}), 5);
         CheckLocalRowsAndGhostConsistency(sw401::sequential::Graph{}, 4);

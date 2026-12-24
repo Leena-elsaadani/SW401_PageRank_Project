@@ -1,47 +1,64 @@
 
 from pathlib import Path
+import os
+import tempfile
 
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 
 INPUT_FILE = PROJECT_DIR / "data/raw/soc-LiveJournal1.txt"
 OUTPUT_FILE = PROJECT_DIR / "data/processed/livejournal_clean.txt"
 SAMPLES_DIR = PROJECT_DIR / "data/samples"
+MAX_VERTEX_ID = 2**31 - 2
+
+
+def parse_edge_record(line, path, line_number):
+    parts = line.split()
+    if len(parts) != 2:
+        raise ValueError(f"{path}:{line_number}: expected exactly two vertex IDs")
+    for field, token in (("source", parts[0]), ("destination", parts[1])):
+        if not token or (token != "0" and (token[0] < "1" or token[0] > "9")) or not token.isascii() or not token.isdecimal():
+            raise ValueError(f"{path}:{line_number}: {field} vertex ID must be canonical ASCII decimal")
+    source_node, destination_node = map(int, parts)
+    if source_node < 0 or destination_node < 0:
+        raise ValueError(f"{path}:{line_number}: vertex IDs must be nonnegative")
+    if source_node > MAX_VERTEX_ID or destination_node > MAX_VERTEX_ID:
+        raise ValueError(f"{path}:{line_number}: vertex ID exceeds supported graph range")
+    return source_node, destination_node
+
+
+def is_ignored_record(line):
+    stripped = line.strip()
+    return not stripped or stripped.startswith("#")
 
 
 def preprocess():
     edge_count = 0
-    invalid_count = 0
 
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
 
-    with open(INPUT_FILE, "r") as source, \
-         open(OUTPUT_FILE, "w") as destination:
-
-        for line in source:
-            line = line.strip()
-
-            if not line or line.startswith("#"):
-                continue
-
-            parts = line.split()
-
-            if len(parts) != 2:
-                invalid_count += 1
-                continue
-
-            try:
-                source_node = int(parts[0])
-                destination_node = int(parts[1])
-            except ValueError:
-                invalid_count += 1
-                continue
-
-            destination.write(f"{source_node} {destination_node}\n")
-            edge_count += 1
+    temp_path = None
+    try:
+        with tempfile.NamedTemporaryFile("w", dir=OUTPUT_FILE.parent, prefix=OUTPUT_FILE.name + ".",
+                                         suffix=".tmp", delete=False) as destination:
+            temp_path = Path(destination.name)
+            with open(INPUT_FILE, "r") as source:
+                for line_number, line in enumerate(source, start=1):
+                    if is_ignored_record(line):
+                        continue
+                    source_node, destination_node = parse_edge_record(line.strip(), INPUT_FILE, line_number)
+                    destination.write(f"{source_node} {destination_node}\n")
+                    edge_count += 1
+            destination.flush()
+            os.fsync(destination.fileno())
+        os.replace(temp_path, OUTPUT_FILE)
+    except Exception:
+        if temp_path is not None:
+            temp_path.unlink(missing_ok=True)
+        raise
 
     print("Preprocessing completed!")
     print(f"Valid edges: {edge_count:,}")
-    print(f"Invalid records: {invalid_count:,}")
+    print("Invalid records: 0 (processing fails at the first invalid record)")
     print(f"Output size: {OUTPUT_FILE.stat().st_size:,} bytes")
 
 

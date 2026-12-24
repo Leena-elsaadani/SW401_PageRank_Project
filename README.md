@@ -179,6 +179,109 @@ The sequential and OpenMP implementations use the same damping factor, tolerance
 
 All team members contribute to the implementation, testing, performance evaluation, and final project documentation.
 
+## 9. Reproduction guide for all phases and bonuses
+
+Run from the repository root on Linux/WSL. The commands below use existing local
+dependencies; the optional Hadoop setup downloads pinned project-local Java and
+Hadoop Streaming dependencies, but does not configure a distributed cluster.
+
+### Phase 1: preprocessing, native models, schedules and measurements
+
+```bash
+python3 tests/test_preprocessing.py
+bash tests/run_tests.sh
+python3 benchmarks/run_performance.py --dataset data/samples/livejournal_100MB.txt --repetitions 3
+python3 benchmarks/run_thread_pool_benchmark.py data/samples/livejournal_100MB.txt --repetitions 3
+python3 benchmarks/run_openmp_scheduling.py data/samples/livejournal_100MB.txt --threads 4 --repetitions 3
+```
+
+The OpenMP scheduling runner measures static/dynamic/guided with chunks 1, 8,
+64 and 256. Each benchmark creates a unique result directory. Review the
+runner's memory guard before requesting 500 MiB or the full graph; a blocked
+configuration is recorded, not treated as a timing.
+
+### Phase 2: MPI, scaling and communication
+
+```bash
+benchmarks/phase2/scaling/benchmark_mpi.sh
+tests/phase2/mpi_pagerank/run_tests.sh 1 2 3 4
+NP=4 GRAPH=data/samples/livejournal_100MB.txt scripts/phase2/run_mpi.sh --verify
+scripts/phase2/run_communication.sh
+python3 scripts/phase2/analyze_communication.py --output-dir results/phase2/communication/my-analysis
+```
+
+`scripts/phase2/hostfile` defaults to `localhost slots=8`. `NP` accepts 1, 2,
+4 or 8. Current MPI launches have rank 0 load and distribute edge-balanced
+contiguous destination partitions; all ranks still share one host unless the
+hostfile is deliberately changed to real hosts with MPI credentials. The
+communication results in this repository were collected separately from the
+current WSL2 PageRank scaling host.
+
+### Phase 3: Hadoop Streaming / LocalJobRunner
+
+```bash
+scripts/phase3/setup_local.sh
+export PATH="$PWD/build/deps/jdk4py/java-runtime/bin:$PATH"
+scripts/phase3/build_streaming.sh
+python3 -m unittest discover -s tests/phase3/mapreduce_testing -v
+python3 tests/phase3/streaming/test_pipeline.py
+python3 tests/phase3/streaming/test_hadoop.py
+```
+
+The Hadoop tests execute with LocalJobRunner. To run a fixture PageRank job,
+use a fresh output and evidence directory:
+
+```bash
+run_dir=$(mktemp -d "$PWD/build/phase3/page-rank-XXXXXX")
+scripts/phase3/run_streaming.sh data/phase3/fixtures/tiny_graph_nodes.tsv \
+  "$run_dir/output" --local --reducers 2 --evidence "$run_dir/evidence" \
+  --expected data/phase3/fixtures/expected_one_iteration.tsv
+```
+
+The end-to-end three-size comparison command is
+`scripts/phase3/run_comparison.sh --local --mpi`; it uses the manifest's 100
+MiB, 500 MiB and full cleaned datasets, runs one update, validates per-vertex
+Hadoop output against Sequential, and now exports one-update Sequential,
+OpenMP and thread-pool rank files. MPI is included when `mpic++` and `mpirun`
+are present. Native timers measure solver work; Hadoop timing includes job
+startup, Streaming execution, shuffle and output. LocalJobRunner is not a
+distributed-cluster measurement.
+
+### Optional TCP query service
+
+```bash
+bash scripts/phase2/build_query_service.sh
+build/query/pagerank_query_server --graph data/samples/livejournal_100MB.txt --port 4010
+python3 scripts/phase2/query_client.py 127.0.0.1 4010 0
+python3 -m unittest discover -s tests/phase2 -p 'test_query_service.py' -v
+```
+
+The service computes PageRank once at startup and accepts loopback `GET <id>`
+requests. The regression suite uses a tiny graph and loopback sockets.
+
+### Optional top-k PageRank job
+
+```bash
+TOPK_OUT=$(mktemp "$PWD/build/phase3/topk-XXXXXX.tsv")
+scripts/phase3/run_topk.sh data/phase3/fixtures/tiny_graph_nodes.tsv 3 "$TOPK_OUT" --local
+cat "$TOPK_OUT"
+PATH="$PWD/build/deps/jdk4py/java-runtime/bin:$PATH" \
+  python3 -m unittest discover -s tests/phase3/streaming -p 'test_bonus_jobs.py' -v
+```
+
+The local command invokes Hadoop Streaming/LocalJobRunner when the pinned
+runtime is configured. `--pipeline` is a Python local pipeline check and does
+not count as Hadoop execution. The top-k job and query service have no
+distributed-cluster test claim.
+
+### Demo and presentation material
+
+The Phase 1 two-minute video script, existing Phase 2 script and final
+presentation/demo outline are in `report/phase1/video_script.md`,
+`report/phase2/demo_two_minutes.md` and `report/final_presentation_outline.md`.
+They are scripts/outlines, not recordings. The team must record and present the
+actual demos.
+
 
 **Project:** PageRank on LiveJournal  
 **Course:** SW401 – Parallel and Distributed Systems

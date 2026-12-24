@@ -1,0 +1,6 @@
+dataset,dataset_kind,implementation,threads,successful_repetitions,attempted_repetitions,required_repetitions,median_seconds,minimum_seconds,maximum_seconds,coefficient_of_variation,median_peak_rss_kib,minimum_peak_rss_kib,maximum_peak_rss_kib,unstable,complete,status,failed_outcomes,nodes,edges,sequential_speedup,openmp_self_speedup,efficiency,karp_flatt_p2,karp_flatt_status,amdahl_prediction_from_p2,amdahl_prediction_difference,gustafson_illustration_from_p2
+livejournal_100MB.txt,prefix_sample,sequential,1,0,3,3,,,,,,,,False,False,memory_aborted,['memory_aborted'],,,,,,,unavailable,,,
+livejournal_100MB.txt,prefix_sample,openmp,1,0,3,3,,,,,,,,False,False,memory_aborted,['memory_aborted'],,,,,,,unavailable,,,
+livejournal_100MB.txt,prefix_sample,openmp,2,0,3,3,,,,,,,,False,False,memory_aborted,['memory_aborted'],,,,,,,unavailable,,,
+livejournal_100MB.txt,prefix_sample,openmp,4,0,3,3,,,,,,,,False,False,memory_aborted,['memory_aborted'],,,,,,,unavailable,,,
+livejournal_100MB.txt,prefix_sample,openmp,8,0,3,3,,,,,,,,False,False,memory_aborted,['memory_aborted'],,,,,,,unavailable,,,

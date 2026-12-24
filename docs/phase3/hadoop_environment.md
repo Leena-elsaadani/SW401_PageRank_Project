@@ -58,3 +58,14 @@ for per-attempt outcomes and recovery diagnostics.
 After recovery at 2026-12-22T18:04Z, all three DataNodes and all three YARN
 NodeManagers were registered. HDFS fsck reported 0 under-replicated, corrupt,
 or missing blocks. No successful full-graph result or metrics are claimed.
+
+## Later local integration verification — 2026-12-23
+
+This cluster record above describes the historical Codespaces multi-container
+attempts and their failures. Separately, project-local Java 17.0.9 and
+SHA-verified Hadoop Streaming 3.4.2 artifacts were later used for LocalJobRunner
+integration tests. The original PageRank suite passed 2/2 and the top-k suite
+passed 4/4; the top-k fixture output matched its expected result. Logs and
+dependency verification are indexed in `report/FINAL_EVIDENCE_INDEX.md`.
+LocalJobRunner is not HDFS/YARN cluster execution, and the later test results do
+not establish a successful full-graph distributed run or recovery.

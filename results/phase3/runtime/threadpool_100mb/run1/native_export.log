@@ -1,0 +1,9 @@
+nodes=4847571
+edges=8015157
+iterations=1
+sequential_seconds=0.26100000000000001
+openmp_seconds=0.40600000000000003
+threadpool_seconds=1.4417593099999999
+openmp_max_abs_difference=2.244467903634445e-17
+threadpool_max_abs_difference=2.244467903634445e-17
+rank_sum=0.99999999990854493

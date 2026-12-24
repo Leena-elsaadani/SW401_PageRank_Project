@@ -1,0 +1,32 @@
+command: NP=4 GRAPH=data/samples/livejournal_100MB.txt scripts/phase2/run_mpi.sh -- --damping 0.85 --tol 1e-8 --max-iter 1 --verify --output results/phase3/runtime/crossmodel_100mb/mpi.tsv
+processes=4
+nodes=4847571
+edges=8015157
+iterations=1
+error=0.029922121216191269
+converged=false
+rank_sum=0.99999999992142996
+solver_seconds=0.024722977999999785
+load_seconds=2.7925994730000001
+partition_seconds=1.3391924669999997
+communication_seconds=0.020480386000000017
+computation_seconds=0.024340835000000283
+local_edges_min=2003634
+local_edges_max=2003944
+ghost_vertices_total=279192
+max_ghost_peer_values=84150
+max_ghost_peer_message_bytes=673200
+allreduce_error_dangling_payload_bytes=16
+peak_rss_kib=374484
+max_abs_difference=7.6605659749678923e-18
+top_ranked_nodes:
+27909: 0.000018573182
+2678: 0.000016222030
+1860: 0.000011755566
+23608: 0.000007665670
+134: 0.000007491636
+30305: 0.000006459888
+65677: 0.000006343142
+2914: 0.000006319662
+15761: 0.000005620699
+38906: 0.000005235077

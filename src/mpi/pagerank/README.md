@@ -1,6 +1,6 @@
 # Phase 2 – Distributed MPI PageRank (Member 2)
 
-Distributed PageRank over MPI, built on Member 1's 1-D block partitioning
+Distributed PageRank over MPI, using edge-balanced contiguous destination ranges
 (`src/mpi/partitioning`). It produces the same vector as the Phase 1
 `sequential::ComputePageRank` (same formula, damping, L1 convergence test and
 iteration count). The tests check this to 1e-12 per vertex; the runs recorded
@@ -67,7 +67,9 @@ sudo apt install -y openmpi-bin libopenmpi-dev       # once
 # Build (the official Phase 2 build script; output: build/phase2/mpi_pagerank)
 benchmarks/phase2/scaling/benchmark_mpi.sh
 
-# Run
+# Run the documented one-host command (localhost slots=8)
+NP=4 GRAPH=tests/data/tiny_graph.txt scripts/phase2/run_mpi.sh --verify
+# Or launch directly
 mpirun -np 4 build/phase2/mpi_pagerank --graph tests/data/tiny_graph.txt \
     --damping 0.85 --tol 1e-6 --max-iter 100 --verify
 #   optional: --output ranks.txt   (rank 0 writes "<vertex> <rank>" for every vertex)
@@ -90,16 +92,19 @@ test script adds the flag automatically when it is supported.
 
 It then prints the ten highest-ranked vertices.
 
-## Known limitations
+## Current distribution and known limitations
 
-- **Every rank loads the whole graph.** Member 1's `BuildPartition` takes a full
-  `sequential::Graph`, so each rank reads the input file. Each rank releases the
-  graph after partitioning (rank 0 keeps it only for `--verify`).
-  Peak memory during loading still grows with P. Member 4's runner already has a
-  memory guard for this.
-- **Load balance.** Partitions are contiguous vertex blocks with equal vertex
-  counts. On graphs whose in-edges are skewed toward low vertex IDs, edges per
-  rank can be very uneven. `local_edges_min` and `local_edges_max` show this.
+- **Root-side loading and distribution.** Only rank 0 reads the full graph.
+  It constructs the contiguous destination ranges and sends each rank only its
+  local incoming CSR arrays, ownership boundaries, and ghost metadata. Rank 0
+  temporarily retains the full graph and all local partition payloads while
+  distributing them; non-root ranks do not load the graph file.
+- **Load balance.** Destination row boundaries are selected from cumulative
+  incoming-edge counts. A row cannot be split, so a high-degree destination
+  can still cause imbalance. `local_edges_min` and `local_edges_max` expose
+  the observed range.
+- **Cluster scope.** Current runs use one host. A hostfile enables reproducible
+  local launches but does not constitute multi-node evidence.
 - **Timings on a 4-core laptop under WSL.** With no MPI at all, four
   independent single-rank copies running together were each about 3.4× slower
   than one copy alone. On that machine, shared hardware limits the MPI speedup,

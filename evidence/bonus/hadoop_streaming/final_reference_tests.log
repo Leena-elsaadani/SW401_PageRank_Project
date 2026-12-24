@@ -1,0 +1,12 @@
+test_all_dangling_reference_redistributes_all_rank (test_reference_correctness.Phase3ReferenceCorrectness.test_all_dangling_reference_redistributes_all_rank) ... ok
+test_fixture_preserves_documented_graph_semantics (test_reference_correctness.Phase3ReferenceCorrectness.test_fixture_preserves_documented_graph_semantics) ... ok
+test_fixture_reference_matches_independent_calculation_per_vertex (test_reference_correctness.Phase3ReferenceCorrectness.test_fixture_reference_matches_independent_calculation_per_vertex) ... ok
+test_global_dangling_mass_is_redistributed_to_every_vertex (test_reference_correctness.Phase3ReferenceCorrectness.test_global_dangling_mass_is_redistributed_to_every_vertex) ... ok
+test_reference_ranks_are_finite_nonnegative_and_conserve_rank (test_reference_correctness.Phase3ReferenceCorrectness.test_reference_ranks_are_finite_nonnegative_and_conserve_rank) ... ok
+test_single_dangling_vertex_reference (test_reference_correctness.Phase3ReferenceCorrectness.test_single_dangling_vertex_reference) ... ok
+test_single_vertex_self_loop_is_not_dangling (test_reference_correctness.Phase3ReferenceCorrectness.test_single_vertex_self_loop_is_not_dangling) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+OK

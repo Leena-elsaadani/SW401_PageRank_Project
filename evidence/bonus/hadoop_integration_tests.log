@@ -1,0 +1,53 @@
+Traceback (most recent call last):
+  File "/home/leena-wsl/SW401_Project/scripts/phase3/streaming.py", line 141, in <module>
+    main()
+  File "/home/leena-wsl/SW401_Project/scripts/phase3/streaming.py", line 112, in main
+    metrics = job(args, current, dest, mode, len(previous), mass, log)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leena-wsl/SW401_Project/scripts/phase3/streaming.py", line 67, in job
+    subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True,
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['java', '-cp', '/home/leena-wsl/SW401_Project/build/hadoop-lib/*', 'org.apache.hadoop.streaming.HadoopStreaming', '-D', 'mapreduce.framework.name=local', '-D', 'fs.defaultFS=file:///', '-D', 'mapreduce.job.name=PageRank-off', '-D', 'mapreduce.job.reduces=2', '-D', 'mapreduce.output.fileoutputformat.compress=false', '-files', '/home/leena-wsl/SW401_Project/build/phase3/mapper,/home/leena-wsl/SW401_Project/build/phase3/reducer', '-mapper', 'mapper', '-reducer', 'reducer 7 0.2857142857142857', '-input', '/home/leena-wsl/SW401_Project/data/phase3/fixtures/tiny_graph_nodes.tsv', '-output', '/tmp/tmpcmq53khv/tiny/off-001']' returned non-zero exit status 1.
+ETraceback (most recent call last):
+  File "/home/leena-wsl/SW401_Project/scripts/phase3/streaming.py", line 141, in <module>
+    main()
+  File "/home/leena-wsl/SW401_Project/scripts/phase3/streaming.py", line 112, in main
+    metrics = job(args, current, dest, mode, len(previous), mass, log)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leena-wsl/SW401_Project/scripts/phase3/streaming.py", line 67, in job
+    subprocess.run(command, stdout=stream, stderr=subprocess.STDOUT, check=True,
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['java', '-cp', '/home/leena-wsl/SW401_Project/build/hadoop-lib/*', 'org.apache.hadoop.streaming.HadoopStreaming', '-D', 'mapreduce.framework.name=local', '-D', 'fs.defaultFS=file:///', '-D', 'mapreduce.job.name=PageRank-off', '-D', 'mapreduce.job.reduces=2', '-D', 'mapreduce.output.fileoutputformat.compress=false', '-files', '/home/leena-wsl/SW401_Project/build/phase3/mapper,/home/leena-wsl/SW401_Project/build/phase3/reducer', '-mapper', 'mapper', '-reducer', 'reducer 2 1', '-input', '/tmp/tmp7uo71ty6/isolates.tsv', '-output', '/tmp/tmp7uo71ty6/stable/off-001']' returned non-zero exit status 1.
+E
+======================================================================
+ERROR: test_global_mass_and_repeated_jobs (__main__.Hadoop.test_global_mass_and_repeated_jobs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/leena-wsl/SW401_Project/tests/phase3/streaming/test_hadoop.py", line 28, in test_global_mass_and_repeated_jobs
+    rows = self.experiment("tiny", FIX / "tiny_graph_nodes.tsv",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leena-wsl/SW401_Project/tests/phase3/streaming/test_hadoop.py", line 21, in experiment
+    subprocess.run([ROOT / "scripts/phase3/run_combiner_experiment.sh", source, out,
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '[PosixPath('/home/leena-wsl/SW401_Project/scripts/phase3/run_combiner_experiment.sh'), PosixPath('/home/leena-wsl/SW401_Project/data/phase3/fixtures/tiny_graph_nodes.tsv'), PosixPath('/tmp/tmpcmq53khv/tiny'), '--local', '--reducers', '2', '--iterations', '3', '--evidence', PosixPath('/tmp/tmpcmq53khv/tiny-logs'), '--expected', PosixPath('/home/leena-wsl/SW401_Project/data/phase3/fixtures/expected_one_iteration.tsv')]' returned non-zero exit status 1.
+
+======================================================================
+ERROR: test_uniform_all_dangling_stops_after_one_job (__main__.Hadoop.test_uniform_all_dangling_stops_after_one_job)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/leena-wsl/SW401_Project/tests/phase3/streaming/test_hadoop.py", line 58, in test_uniform_all_dangling_stops_after_one_job
+    rows = self.experiment("stable", source)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/leena-wsl/SW401_Project/tests/phase3/streaming/test_hadoop.py", line 21, in experiment
+    subprocess.run([ROOT / "scripts/phase3/run_combiner_experiment.sh", source, out,
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '[PosixPath('/home/leena-wsl/SW401_Project/scripts/phase3/run_combiner_experiment.sh'), PosixPath('/tmp/tmp7uo71ty6/isolates.tsv'), PosixPath('/tmp/tmp7uo71ty6/stable'), '--local', '--reducers', '2', '--iterations', '3', '--evidence', PosixPath('/tmp/tmp7uo71ty6/stable-logs')]' returned non-zero exit status 1.
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.981s
+
+FAILED (errors=2)

@@ -1,0 +1,4 @@
+message_bytes,blocking_communication_median_s,nonblocking_wait_median_s,estimated_hidden_s,estimated_hidden_fraction,interpretation
+16384,4.3854999999800005e-06,3.18300000002e-06,1.2024999999600005e-06,0.27419906509303027,estimate: blocking Sendrecv communication median minus nonblocking residual wait
+65536,8.90549999999e-06,6.57600000009e-06,2.3294999998999996e-06,0.2615799225088558,estimate: blocking Sendrecv communication median minus nonblocking residual wait
+262144,2.8865000000000002e-05,2.753599999995e-05,1.3290000000500024e-06,0.0460419192811364,estimate: blocking Sendrecv communication median minus nonblocking residual wait
